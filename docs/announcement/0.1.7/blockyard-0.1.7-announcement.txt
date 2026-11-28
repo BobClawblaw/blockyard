@@ -1,6 +1,6 @@
 # [ANN] BlockYard 0.1.7 — The Block Explorer Overhaul
 
-![BlockYard v0.1.7 Release Banner](IMAGE-URL-FOR:01-hero-banner.jpg)
+![BlockYard v0.1.7 Release Banner](https://talkimg.com/images/2026/11/28/adwlDj.jpg)
 
 **3D/2D Block X-Ray · Local Block Audit · Mempool CPFP/ETA · Bidirectional Sankey · Address QR & Balance History · Multi-Node Parity · Local Weather & Offline OSM Maps**
 
@@ -29,7 +29,7 @@ Every mined block page (`#explorer/block/<height>`) now shows the anatomy of the
 - **Local Template Match Block Audit:** BlockYard retains a rolling cache of the last 32 pre-block templates assembled from your own mempool. When a block lands, it scores the miner's actual block against your node's local template — showing **Template Match %**, fee delta vs. your template, unexpected/out-of-band transactions, and omitted high-fee transactions with their fee rates.
 - **One-Click Multi-Node Parity Check:** Running **Bitcoin Core** alongside **Bitcoin Machine Code (bmc)** (or any two nodes)? Click **compare nodes** on any block or transaction page to query every configured node simultaneously and verify hash, tx count, confirmations, fee agreement, and RPC latency side by side.
 
-![Block #977,953 with Core vs bmc parity check and 97.4% Template Match Audit](IMAGE-URL-FOR:02-explorer-block.jpg)
+![Block #977,953 with Core vs bmc parity check and 97.4% Template Match Audit](https://talkimg.com/images/2026/11/28/adwOo2.jpg)
 
 ## 2. Embedded 3D & 2D Goggles Block X-Ray
 
@@ -40,7 +40,7 @@ Right below the block summary sits an interactive **Block X-Ray** powered by Blo
 - **Click any stone or rectangle** in either 3D or 2D mode to jump straight into that transaction.
 - Filter and sort the transaction table underneath by **Block order**, **Fee rate**, **Fee**, **Value**, or **Size**.
 
-![Block #977,953 inside the embedded 3D Block X-Ray](IMAGE-URL-FOR:03-explorer-block-xray.jpg)
+![Block #977,953 inside the embedded 3D Block X-Ray](https://talkimg.com/images/2026/11/28/adwq6P.jpg)
 
 ## 3. Transaction Forensics, Mempool CPFP/ETA & Bidirectional Sankey
 
@@ -49,7 +49,7 @@ Right below the block summary sits an interactive **Block X-Ray** powered by Blo
 - **Bidirectional Sankey Flow:** Inline address & BTC labels right inside the flow bands, a gold fee stream, and **synchronized hover highlighting** — hover any Sankey band and the matching input/output row lights up below (and vice versa).
 - **Expandable Script, Witness & OP_RETURN Inspector:** Click **Details (scripts & witness)** to inspect full outpoints, `nSequence`, `scriptSig` ASM, witness stack counts and hex previews, **Taproot spend path** (`key-path` vs. `script-path`), decoded UTF-8 `OP_RETURN` messages, coinbase graffiti, and interpreted locktime — plus one-click **Copy JSON**.
 
-![Mainnet transaction forensics with bidirectional Sankey and script/witness details](IMAGE-URL-FOR:04-explorer-tx.jpg)
+![Mainnet transaction forensics with bidirectional Sankey and script/witness details](https://talkimg.com/images/2026/11/28/adwWlc.jpg)
 
 ## 4. Address QR Codes, Balance History Chart & CSV Export
 
@@ -57,7 +57,7 @@ Right below the block summary sits an interactive **Block X-Ray** powered by Blo
 - **Balance History Over Time:** BlockYard's local address indexer now captures up to 120 chronological balance checkpoints during its single disk scan (zero extra I/O) to plot an interactive **Balance history** area chart across confirmed block height.
 - **Received/Sent Filters & CSV Export:** Filter address transactions by **All / Received (+) / Sent (−)** and export the history straight to CSV.
 
-![Satoshi Genesis address with QR code and 67-checkpoint balance history chart](IMAGE-URL-FOR:05-explorer-address.jpg)
+![Satoshi Genesis address with QR code and 67-checkpoint balance history chart](https://talkimg.com/images/2026/11/28/adw0Vq.jpg)
 
 ## 5. Unified Mempool → Chain Timeline, Search Shortcuts & Mining Pool Pages
 
@@ -65,8 +65,8 @@ Right below the block summary sits an interactive **Block X-Ray** powered by Blo
 - **Smart Search Shortcuts:** Type `tip`, `latest`, `genesis`, `halving` / `halving1`–`halving4`, `segwit`, `taproot`, or any **mining pool name** right into the search bar.
 - **Dedicated Mining Pool Pages (`#explorer/pool/<name>`):** Click any miner pill to inspect blocks mined in the recent window, observed share %, coinbase tags, total/average fees earned, average weight, and recent attributed blocks — zero extra RPC calls.
 
-![Explorer Home with quick-jump bar and isometric block cubes](IMAGE-URL-FOR:06-explorer-home.jpg)
-![Dedicated Foundry USA mining pool page](IMAGE-URL-FOR:07-explorer-pool.jpg)
+![Explorer Home with quick-jump bar and isometric block cubes](https://talkimg.com/images/2026/11/28/adA2nG.jpg)
+![Dedicated Foundry USA mining pool page](https://talkimg.com/images/2026/11/28/adAUkD.jpg)
 
 ---
 
@@ -78,11 +78,11 @@ Right below the block summary sits an interactive **Block X-Ray** powered by Blo
 - **Full UI & Chart Polish:** Crisp right-aligned table headers, frosted Finder menus, pill toggle switches, edge-flipping 2D tooltips, sub-sat/vB Y-axis labels, and gzipped static text assets.
 - **GitHub Pages Explorer Comparison Site:** https://bobclawblaw.github.io/blockyard/
 
-![Overview](IMAGE-URL-FOR:08-overview.jpg)
-![Local Weather tab](IMAGE-URL-FOR:09-weather.jpg)
-![Wall Kiosk](IMAGE-URL-FOR:10-kiosk.jpg)
-![Markets & Order-Book Depth](IMAGE-URL-FOR:11-markets.jpg)
-![Display Settings](IMAGE-URL-FOR:12-settings.jpg)
+![Overview](https://talkimg.com/images/2026/11/28/adAagf.jpg)
+![Local Weather tab](https://talkimg.com/images/2026/11/28/adAAxw.jpg)
+![Wall Kiosk](https://talkimg.com/images/2026/11/28/adAduZ.jpg)
+![Markets & Order-Book Depth](https://talkimg.com/images/2026/11/28/adAuF8.jpg)
+![Display Settings](https://talkimg.com/images/2026/11/28/adAwo3.jpg)
 
 ### Visual fun is still one toggle away (WebGL2 & Software renderers)
 
