@@ -1,0 +1,117 @@
+# [ANN] BlockYard 0.1.7 — The Block Explorer Overhaul
+
+![BlockYard v0.1.7 Release Banner](IMAGE-URL-FOR:01-hero-banner.jpg)
+
+**3D/2D Block X-Ray · Local Block Audit · Mempool CPFP/ETA · Bidirectional Sankey · Address QR & Balance History · Multi-Node Parity · Local Weather & Offline OSM Maps**
+
+- **GitHub:** https://github.com/BobClawblaw/blockyard
+- **Release v0.1.7:** https://github.com/BobClawblaw/blockyard/releases/tag/v0.1.7
+- **Project & Comparison Site:** https://bobclawblaw.github.io/blockyard/
+- **Install:** `git clone https://github.com/BobClawblaw/blockyard.git`
+- **Runtime Deps:** 0 | **Unit Tests:** 1,606 | **Licence:** Apache-2.0
+
+---
+
+**BlockYard 0.1.7** is out — covering both **0.1.7** (a ground-up overhaul of the built-in Block Explorer) and **0.1.6** (which brought the Finder-style menu bar, opt-in local weather with a self-hosted OpenStreetMap street extractor, the block-being-built elapsed clock, a full UI/chart polish pass, and our new GitHub Pages comparison site).
+
+If you are new to the thread: **BlockYard** is a self-hosted, multi-user web monitor, 3D block-space visualizer, block explorer, markets cockpit, and kiosk display for your own **Bitcoin Core** or **Bitcoin Machine Code (bmc)** node. One Node.js process, **zero npm dependencies**, no database daemon, no Electrum server, no CDN, no telemetry, read-only toward your node, and hardened out of the box (loopback bind, scrypt sign-in, auto-generated HTTPS certificate, strict CSP).
+
+This release pushes the built-in explorer into full forensic territory — built directly on your own node's RPC, your local block template, and BlockYard's native ~124 GB address index.
+
+---
+
+## 1. Block Anatomy, Local Block Audit & Multi-Node Parity Check
+
+Every mined block page (`#explorer/block/<height>`) now shows the anatomy of the block at a glance:
+
+- **Block Weight & SegWit Composition:** Stacked bar splitting base transaction weight, SegWit witness data, and remaining free space against the 4.00 MWU consensus limit.
+- **Fee Rate Spectrum:** Colour-coded percentile pills (`min`, `p10`, `p25`, `p50`, `p75`, `p90`, `max`) across the entire block.
+- **Local Template Match Block Audit:** BlockYard retains a rolling cache of the last 32 pre-block templates assembled from your own mempool. When a block lands, it scores the miner's actual block against your node's local template — showing **Template Match %**, fee delta vs. your template, unexpected/out-of-band transactions, and omitted high-fee transactions with their fee rates.
+- **One-Click Multi-Node Parity Check:** Running **Bitcoin Core** alongside **Bitcoin Machine Code (bmc)** (or any two nodes)? Click **compare nodes** on any block or transaction page to query every configured node simultaneously and verify hash, tx count, confirmations, fee agreement, and RPC latency side by side.
+
+![Block #977,953 with Core vs bmc parity check and 97.4% Template Match Audit](IMAGE-URL-FOR:02-explorer-block.jpg)
+
+## 2. Embedded 3D & 2D Goggles Block X-Ray
+
+Right below the block summary sits an interactive **Block X-Ray** powered by BlockYard's own 3D and 2D treemap engines:
+
+- Toggle live between **3D** (zero-GPU-idle Simple renderer by default, or Software/WebGL2) and **2D Goggles** treemap.
+- Highlight transactions across the block by feature: **All**, **Taproot**, **SegWit**, **RBF**, **OP_RETURN**, **Consolidation**, or **Unexpected**.
+- **Click any stone or rectangle** in either 3D or 2D mode to jump straight into that transaction.
+- Filter and sort the transaction table underneath by **Block order**, **Fee rate**, **Fee**, **Value**, or **Size**.
+
+![Block #977,953 inside the embedded 3D Block X-Ray](IMAGE-URL-FOR:03-explorer-block-xray.jpg)
+
+## 3. Transaction Forensics, Mempool CPFP/ETA & Bidirectional Sankey
+
+- **Unconfirmed Mempool Status Banner:** Unconfirmed transactions show their projected confirmation block (`Next block (in current template)` or `Projected +N blocks`), **effective CPFP / package fee rate**, first-seen time, BIP125 RBF badge, ancestor/descendant counts, clickable unconfirmed parent/child links, and automatic 10-second live refresh until confirmed.
+- **Efficiency & Privacy Heuristics:** Instant badges for SegWit weight savings %, heuristic likely change output, batch payment detection, address reuse warning, and dust output count.
+- **Bidirectional Sankey Flow:** Inline address & BTC labels right inside the flow bands, a gold fee stream, and **synchronized hover highlighting** — hover any Sankey band and the matching input/output row lights up below (and vice versa).
+- **Expandable Script, Witness & OP_RETURN Inspector:** Click **Details (scripts & witness)** to inspect full outpoints, `nSequence`, `scriptSig` ASM, witness stack counts and hex previews, **Taproot spend path** (`key-path` vs. `script-path`), decoded UTF-8 `OP_RETURN` messages, coinbase graffiti, and interpreted locktime — plus one-click **Copy JSON**.
+
+![Mainnet transaction forensics with bidirectional Sankey and script/witness details](IMAGE-URL-FOR:04-explorer-tx.jpg)
+
+## 4. Address QR Codes, Balance History Chart & CSV Export
+
+- **Scannable BIP21 QR Codes:** Promoted BlockYard's pure, zero-dependency ISO/IEC 18004 QR encoder (`public/js/qr.js`) to render crisp address QR codes right beside the address hero card.
+- **Balance History Over Time:** BlockYard's local address indexer now captures up to 120 chronological balance checkpoints during its single disk scan (zero extra I/O) to plot an interactive **Balance history** area chart across confirmed block height.
+- **Received/Sent Filters & CSV Export:** Filter address transactions by **All / Received (+) / Sent (−)** and export the history straight to CSV.
+
+![Satoshi Genesis address with QR code and 67-checkpoint balance history chart](IMAGE-URL-FOR:05-explorer-address.jpg)
+
+## 5. Unified Mempool → Chain Timeline, Search Shortcuts & Mining Pool Pages
+
+- **Unified Timeline & Ergonomics:** Projected mempool blocks (`+2`, `+1`) and the live `being built` cube sit beside the confirmed isometric block strip across a `⇄` divider, with quick-jump & recent-search pills, breadcrumbs, static zero-GPU skeleton loading, and keyboard shortcuts (`/` search, `Esc` blur, `[` / `]` step blocks).
+- **Smart Search Shortcuts:** Type `tip`, `latest`, `genesis`, `halving` / `halving1`–`halving4`, `segwit`, `taproot`, or any **mining pool name** right into the search bar.
+- **Dedicated Mining Pool Pages (`#explorer/pool/<name>`):** Click any miner pill to inspect blocks mined in the recent window, observed share %, coinbase tags, total/average fees earned, average weight, and recent attributed blocks — zero extra RPC calls.
+
+![Explorer Home with quick-jump bar and isometric block cubes](IMAGE-URL-FOR:06-explorer-home.jpg)
+![Dedicated Foundry USA mining pool page](IMAGE-URL-FOR:07-explorer-pool.jpg)
+
+---
+
+## 6. Also Shipped Since 0.1.5 (Highlights from v0.1.6)
+
+- **Finder-Style 28 px Menu Bar:** One non-wrapping top menu bar with keys `1–9` jumping straight to each page.
+- **Opt-In Local Weather & Self-Hosted OpenStreetMap Street Extractor:** Multi-city weather ribbons on Overview and Kiosk with deep-contrast skies, plus a Weather tab with a 3D globe, RainViewer radar, 48-hour Open-Meteo forecasts, and one-click **Build street map** (PMTiles v3 + MVT written from scratch, zero dependencies; off until opted in).
+- **Kiosk Block-Being-Built Clock & Rectangular 3D Boards:** Large minutes:seconds elapsed clock on the block being assembled and rectangular 3D block-space grids.
+- **Full UI & Chart Polish:** Crisp right-aligned table headers, frosted Finder menus, pill toggle switches, edge-flipping 2D tooltips, sub-sat/vB Y-axis labels, and gzipped static text assets.
+- **GitHub Pages Explorer Comparison Site:** https://bobclawblaw.github.io/blockyard/
+
+![Overview](IMAGE-URL-FOR:08-overview.jpg)
+![Local Weather tab](IMAGE-URL-FOR:09-weather.jpg)
+![Wall Kiosk](IMAGE-URL-FOR:10-kiosk.jpg)
+![Markets & Order-Book Depth](IMAGE-URL-FOR:11-markets.jpg)
+![Display Settings](IMAGE-URL-FOR:12-settings.jpg)
+
+### Visual fun is still one toggle away (WebGL2 & Software renderers)
+
+- https://talkimg.com/images/2026/09/22/U02Krw.jpg
+- https://talkimg.com/images/2026/09/22/U02bO9.jpg
+- https://talkimg.com/images/2026/09/22/U024iG.jpg
+- https://talkimg.com/images/2026/09/22/U029Nf.jpg
+
+---
+
+## Installing & Upgrading
+
+```bash
+git clone https://github.com/BobClawblaw/blockyard.git
+cd blockyard
+npm test          # optional: 1,606 built-in unit tests
+npm run setup     # reads bitcoin.conf, checks RPC, writes config/local.json
+npm start         # opens https://127.0.0.1:21000
+```
+
+Upgrading an existing checkout: `git pull` and restart — no config migration needed.
+
+## Links
+
+- **Project & Explorer Comparison Site:** https://bobclawblaw.github.io/blockyard/
+- **GitHub Repository:** https://github.com/BobClawblaw/blockyard
+- **Release v0.1.7:** https://github.com/BobClawblaw/blockyard/releases/tag/v0.1.7
+- **Changelog:** https://github.com/BobClawblaw/blockyard/blob/main/CHANGELOG.md
+- **Getting Started:** https://github.com/BobClawblaw/blockyard/blob/main/docs/GETTING-STARTED.md
+- **Bitcoin Machine Code:** https://github.com/BobClawblaw/bitcoinmachinecode
+
+Apache-2.0. Run your own node.
