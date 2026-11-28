@@ -2,9 +2,9 @@
 [img width=800]https://talkimg.com/images/2026/11/28/adwlDj.jpg[/img]
 
 [size=16pt][b][ANN] BlockYard 0.1.7 — The Block Explorer Overhaul[/b][/size]
-[size=11pt][b]3D/2D Block X-Ray · Local Block Audit · Mempool CPFP/ETA · Bidirectional Sankey · Address QR &amp; Balance History · Multi-Node Parity · Local Weather &amp; Offline OSM Maps[/b][/size]
+[size=11pt][b]3D/2D Block X-Ray · Local Block Audit · Mempool CPFP/ETA · Bidirectional Sankey · Address QR & Balance History · Multi-Node Parity · Local Weather & Offline OSM Maps[/b][/size]
 
-[b]GitHub:[/b] [url=https://github.com/BobClawblaw/blockyard]github.com/BobClawblaw/blockyard[/url]  |  [b]Release v0.1.7:[/b] [url=https://github.com/BobClawblaw/blockyard/releases/tag/v0.1.7]Download Tarball[/url]  |  [b]Project &amp; Comparison Site:[/b] [url=https://bobclawblaw.github.io/blockyard/]bobclawblaw.github.io/blockyard[/url]
+[b]GitHub:[/b] [url=https://github.com/BobClawblaw/blockyard]github.com/BobClawblaw/blockyard[/url]  |  [b]Release v0.1.7:[/b] [url=https://github.com/BobClawblaw/blockyard/releases/tag/v0.1.7]Download Tarball[/url]  |  [b]Project & Comparison Site:[/b] [url=https://bobclawblaw.github.io/blockyard/]bobclawblaw.github.io/blockyard[/url]
 [b]Install:[/b] [tt]git clone https://github.com/BobClawblaw/blockyard.git[/tt]  |  [b]Runtime Deps:[/b] 0  |  [b]Unit Tests:[/b] 1,606  |  [b]Licence:[/b] Apache-2.0
 [/center]
 
@@ -18,12 +18,12 @@ This release pushes the built-in explorer into full forensic territory — built
 
 [hr]
 
-[size=13pt][b][color=#f7931a]1. Block Anatomy, Local Block Audit &amp; Multi-Node Parity Check[/color][/b][/size]
+[size=13pt][b][color=#f7931a]1. Block Anatomy, Local Block Audit & Multi-Node Parity Check[/color][/b][/size]
 
-Every mined block page ([tt]#explorer/block/&lt;height&gt;[/tt]) now shows the anatomy of the block at a glance:
+Every mined block page ([tt]#explorer/block/<height>[/tt]) now shows the anatomy of the block at a glance:
 
 [list]
-[*][b]Block Weight &amp; SegWit Composition:[/b] Stacked bar splitting base transaction weight, SegWit witness data, and remaining free space against the 4.00 MWU consensus limit.
+[*][b]Block Weight & SegWit Composition:[/b] Stacked bar splitting base transaction weight, SegWit witness data, and remaining free space against the 4.00 MWU consensus limit.
 [*][b]Fee Rate Spectrum:[/b] Colour-coded percentile pills ([tt]min[/tt], [tt]p10[/tt], [tt]p25[/tt], [tt]p50[/tt], [tt]p75[/tt], [tt]p90[/tt], [tt]max[/tt]) across the entire block.
 [*][b]Local Template Match Block Audit:[/b] BlockYard retains a rolling cache of the last 32 pre-block templates assembled from your own mempool. When a block lands, it scores the miner's actual block against your node's local template — showing [b]Template Match %[/b], fee delta vs. your template, unexpected/out-of-band transactions, and omitted high-fee transactions with their fee rates.
 [*][b]One-Click Multi-Node Parity Check:[/b] Running [b]Bitcoin Core[/b] alongside [b]Bitcoin Machine Code (bmc)[/b] (or any two nodes)? Click [b]compare nodes[/b] on any block or transaction page to query every configured node simultaneously and verify hash, tx count, confirmations, fee agreement, and RPC latency side by side.
@@ -34,7 +34,7 @@ Every mined block page ([tt]#explorer/block/&lt;height&gt;[/tt]) now shows the a
 [i][size=9pt]Live mainnet Block #977,953: Core vs. Bitcoin Machine Code parity check ("Nodes agree", 251 ms on bmc), SegWit weight composition (99.8%), fee spectrum, and a 97.4% local Template Match audit.[/size][/i]
 [/center]
 
-[size=13pt][b][color=#f7931a]2. Embedded 3D &amp; 2D Goggles Block X-Ray[/color][/b][/size]
+[size=13pt][b][color=#f7931a]2. Embedded 3D & 2D Goggles Block X-Ray[/color][/b][/size]
 
 Right below the block summary sits an interactive [b]Block X-Ray[/b] powered by BlockYard's own 3D and 2D treemap engines:
 
@@ -50,13 +50,13 @@ Right below the block summary sits an interactive [b]Block X-Ray[/b] powered by 
 [i][size=9pt]Block #977,953 inside the embedded 3D Block X-Ray (400 template-matched transactions coloured by fee rate) above the filterable, sortable transaction table.[/size][/i]
 [/center]
 
-[size=13pt][b][color=#f7931a]3. Transaction Forensics, Mempool CPFP/ETA &amp; Bidirectional Sankey[/color][/b][/size]
+[size=13pt][b][color=#f7931a]3. Transaction Forensics, Mempool CPFP/ETA & Bidirectional Sankey[/color][/b][/size]
 
 [list]
 [*][b]Unconfirmed Mempool Status Banner:[/b] Unconfirmed transactions show their projected confirmation block ([tt]Next block (in current template)[/tt] or [tt]Projected +N blocks[/tt]), [b]effective CPFP / package fee rate[/b], first-seen time, BIP125 RBF badge, ancestor/descendant counts, clickable unconfirmed parent/child links, and automatic 10-second live refresh until confirmed.
-[*][b]Efficiency &amp; Privacy Heuristics:[/b] Instant badges for SegWit weight savings %, heuristic likely change output, batch payment detection, address reuse warning, and dust output count.
-[*][b]Bidirectional Sankey Flow:[/b] Inline address &amp; BTC labels right inside the flow bands, a gold fee stream, and [b]synchronized hover highlighting[/b] — hover any Sankey band and the matching input/output row lights up below (and vice versa).
-[*][b]Expandable Script, Witness &amp; OP_RETURN Inspector:[/b] Click [b]Details (scripts &amp; witness)[/b] to inspect full outpoints, [tt]nSequence[/tt], [tt]scriptSig[/tt] ASM, witness stack counts and hex previews, [b]Taproot spend path[/b] ([tt]key-path[/tt] vs. [tt]script-path[/tt]), decoded UTF-8 [tt]OP_RETURN[/tt] messages, coinbase graffiti, and interpreted locktime — plus one-click [b]Copy JSON[/b].
+[*][b]Efficiency & Privacy Heuristics:[/b] Instant badges for SegWit weight savings %, heuristic likely change output, batch payment detection, address reuse warning, and dust output count.
+[*][b]Bidirectional Sankey Flow:[/b] Inline address & BTC labels right inside the flow bands, a gold fee stream, and [b]synchronized hover highlighting[/b] — hover any Sankey band and the matching input/output row lights up below (and vice versa).
+[*][b]Expandable Script, Witness & OP_RETURN Inspector:[/b] Click [b]Details (scripts & witness)[/b] to inspect full outpoints, [tt]nSequence[/tt], [tt]scriptSig[/tt] ASM, witness stack counts and hex previews, [b]Taproot spend path[/b] ([tt]key-path[/tt] vs. [tt]script-path[/tt]), decoded UTF-8 [tt]OP_RETURN[/tt] messages, coinbase graffiti, and interpreted locktime — plus one-click [b]Copy JSON[/b].
 [/list]
 
 [center]
@@ -64,12 +64,12 @@ Right below the block summary sits an interactive [b]Block X-Ray[/b] powered by 
 [i][size=9pt]Mainnet transaction forensics: heuristics strip (SegWit 42% savings, likely change, address reuse), bidirectional-hover Sankey flow with inline labels, and expanded script/witness details.[/size][/i]
 [/center]
 
-[size=13pt][b][color=#f7931a]4. Address QR Codes, Balance History Chart &amp; CSV Export[/color][/b][/size]
+[size=13pt][b][color=#f7931a]4. Address QR Codes, Balance History Chart & CSV Export[/color][/b][/size]
 
 [list]
 [*][b]Scannable BIP21 QR Codes:[/b] Promoted BlockYard's pure, zero-dependency ISO/IEC 18004 QR encoder ([tt]public/js/qr.js[/tt]) to render crisp address QR codes right beside the address hero card.
 [*][b]Balance History Over Time:[/b] BlockYard's local address indexer now captures up to 120 chronological balance checkpoints during its single disk scan (zero extra I/O) to plot an interactive [b]Balance history[/b] area chart across confirmed block height.
-[*][b]Received/Sent Filters &amp; CSV Export:[/b] Filter address transactions by [b]All / Received (+) / Sent (−)[/b] and export the history straight to CSV.
+[*][b]Received/Sent Filters & CSV Export:[/b] Filter address transactions by [b]All / Received (+) / Sent (−)[/b] and export the history straight to CSV.
 [/list]
 
 [center]
@@ -77,12 +77,12 @@ Right below the block summary sits an interactive [b]Block X-Ray[/b] powered by 
 [i][size=9pt]Satoshi's Genesis address (1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa) served from BlockYard's local address index: 67,606 transactions, scannable QR code, and 67-checkpoint balance history chart.[/size][/i]
 [/center]
 
-[size=13pt][b][color=#f7931a]5. Unified Mempool → Chain Timeline, Search Shortcuts &amp; Mining Pool Pages[/color][/b][/size]
+[size=13pt][b][color=#f7931a]5. Unified Mempool → Chain Timeline, Search Shortcuts & Mining Pool Pages[/color][/b][/size]
 
 [list]
-[*][b]Unified Timeline &amp; Ergonomics:[/b] Projected mempool blocks ([tt]+2[/tt], [tt]+1[/tt]) and the live [tt]being built[/tt] cube sit beside the confirmed isometric block strip across a [tt]⇄[/tt] divider, with quick-jump &amp; recent-search pills, breadcrumbs, static zero-GPU skeleton loading, and keyboard shortcuts ([tt]/[/tt] search, [tt]Esc[/tt] blur, [tt][[/tt] / [tt]][/tt] step blocks).
+[*][b]Unified Timeline & Ergonomics:[/b] Projected mempool blocks ([tt]+2[/tt], [tt]+1[/tt]) and the live [tt]being built[/tt] cube sit beside the confirmed isometric block strip across a [tt]⇄[/tt] divider, with quick-jump & recent-search pills, breadcrumbs, static zero-GPU skeleton loading, and keyboard shortcuts ([tt]/[/tt] search, [tt]Esc[/tt] blur, [tt][[/tt] / [tt]][/tt] step blocks).
 [*][b]Smart Search Shortcuts:[/b] Type [tt]tip[/tt], [tt]latest[/tt], [tt]genesis[/tt], [tt]halving[/tt] / [tt]halving1[/tt]–[tt]halving4[/tt], [tt]segwit[/tt], [tt]taproot[/tt], or any [b]mining pool name[/b] right into the search bar.
-[*][b]Dedicated Mining Pool Pages ([tt]#explorer/pool/&lt;name&gt;[/tt]):[/b] Click any miner pill to inspect blocks mined in the recent window, observed share %, coinbase tags, total/average fees earned, average weight, and recent attributed blocks — zero extra RPC calls.
+[*][b]Dedicated Mining Pool Pages ([tt]#explorer/pool/<name>[/tt]):[/b] Click any miner pill to inspect blocks mined in the recent window, observed share %, coinbase tags, total/average fees earned, average weight, and recent attributed blocks — zero extra RPC calls.
 [/list]
 
 [center]
@@ -100,9 +100,9 @@ Right below the block summary sits an interactive [b]Block X-Ray[/b] powered by 
 
 [list]
 [*][b]Finder-Style 28 px Menu Bar:[/b] One non-wrapping top menu bar ([b]Monitor[/b], [b]Explore[/b], [b]Node[/b], [b]Kiosk[/b], [b]Diversions[/b]) with keys [tt]1–9[/tt] jumping straight to each page — freeing up vertical screen real estate for data.
-[*][b]Opt-In Local Weather &amp; Self-Hosted OpenStreetMap Street Extractor:[/b] Multi-city weather ribbons (up to 3 places) on Overview and Kiosk with deep-contrast skies, plus a Weather tab with a 3D globe, RainViewer radar, 48-hour Open-Meteo forecasts, and one-click [b]Build street map[/b] that cuts streets, buildings, and labels for your area from Protomaps' planet archive (PMTiles v3 + MVT written from scratch, zero dependencies; completely off until opted in).
-[*][b]Kiosk Block-Being-Built Clock &amp; Rectangular 3D Boards:[/b] Large minutes:seconds elapsed clock on the block being assembled (40 px on Kiosk), and rectangular 3D block-space grids that adapt cleanly to widescreen and portrait monitors.
-[*][b]Full UI &amp; Chart Polish:[/b] Crisp right-aligned table headers, frosted Finder menus, pill toggle switches in Display Settings, dynamic-width edge-flipping 2D chart tooltips, adaptive sub-sat/vB Y-axis labels, and gzipped static text assets.
+[*][b]Opt-In Local Weather & Self-Hosted OpenStreetMap Street Extractor:[/b] Multi-city weather ribbons (up to 3 places) on Overview and Kiosk with deep-contrast skies, plus a Weather tab with a 3D globe, RainViewer radar, 48-hour Open-Meteo forecasts, and one-click [b]Build street map[/b] that cuts streets, buildings, and labels for your area from Protomaps' planet archive (PMTiles v3 + MVT written from scratch, zero dependencies; completely off until opted in).
+[*][b]Kiosk Block-Being-Built Clock & Rectangular 3D Boards:[/b] Large minutes:seconds elapsed clock on the block being assembled (40 px on Kiosk), and rectangular 3D block-space grids that adapt cleanly to widescreen and portrait monitors.
+[*][b]Full UI & Chart Polish:[/b] Crisp right-aligned table headers, frosted Finder menus, pill toggle switches in Display Settings, dynamic-width edge-flipping 2D chart tooltips, adaptive sub-sat/vB Y-axis labels, and gzipped static text assets.
 [*][b]GitHub Pages Explorer Comparison Site:[/b] An honest side-by-side comparison of BlockYard vs. mempool.space, BTC RPC Explorer, Blockstream Esplora, and Bitcoin Core GUI at [url=https://bobclawblaw.github.io/blockyard/]bobclawblaw.github.io/blockyard[/url].
 [/list]
 
@@ -116,10 +116,10 @@ Right below the block summary sits an interactive [b]Block X-Ray[/b] powered by 
 [img width=800]https://talkimg.com/images/2026/11/28/adAuF8.jpg[/img]
 
 [img width=800]https://talkimg.com/images/2026/11/28/adAwo3.jpg[/img]
-[i][size=9pt]Overview (with Finder menu bar &amp; deep-sky weather ribbons), Weather tab with self-hosted OSM streets, Wall Kiosk, Markets with order-book depth, and Display Settings.[/size][/i]
+[i][size=9pt]Overview (with Finder menu bar & deep-sky weather ribbons), Weather tab with self-hosted OSM streets, Wall Kiosk, Markets with order-book depth, and Display Settings.[/size][/i]
 [/center]
 
-[size=12pt][b]Visual fun is still one toggle away (WebGL2 &amp; Software renderers)[/b][/size]
+[size=12pt][b]Visual fun is still one toggle away (WebGL2 & Software renderers)[/b][/size]
 
 BlockYard still ships on [b]Simple[/b] mode by default (zero idle GPU frames), while [b]WebGL2[/b] and [b]Software[/b] unlock the procedural SDO 171 Å Sun, Spiral Galaxy, TNG50 Formation, live Earth, chrome/neon/satin block finishes, and 34 idle effects:
 
@@ -156,7 +156,7 @@ BlockYard still ships on [b]Simple[/b] mode by default (zero idle GPU frames), w
 [td]2 (Rust/RocksDB + web)[/td]
 [/tr]
 [tr]
-[td]Block X-Ray &amp; Mempool visual[/td]
+[td]Block X-Ray & Mempool visual[/td]
 [td]  |  [/td]
 [td][b]3D + 2D Goggles + filters[/b][/td]
 [td]  |  [/td]
@@ -167,7 +167,7 @@ BlockYard still ships on [b]Simple[/b] mode by default (zero idle GPU frames), w
 [td]Minimal bar[/td]
 [/tr]
 [tr]
-[td]Block Audit &amp; CPFP/ETA[/td]
+[td]Block Audit & CPFP/ETA[/td]
 [td]  |  [/td]
 [td][b]Local template audit + CPFP[/b][/td]
 [td]  |  [/td]
@@ -178,7 +178,7 @@ BlockYard still ships on [b]Simple[/b] mode by default (zero idle GPU frames), w
 [td]Basic[/td]
 [/tr]
 [tr]
-[td]Address Index, QR &amp; Chart[/td]
+[td]Address Index, QR & Chart[/td]
 [td]  |  [/td]
 [td][b]Built-in (~124 GB) + QR + Chart[/b][/td]
 [td]  |  [/td]
@@ -200,7 +200,7 @@ BlockYard still ships on [b]Simple[/b] mode by default (zero idle GPU frames), w
 [td]Single node[/td]
 [/tr]
 [tr]
-[td]Node Ops, Kiosk &amp; Depth[/td]
+[td]Node Ops, Kiosk & Depth[/td]
 [td]  |  [/td]
 [td][b]Full cockpit + Kiosk + Weather[/b][/td]
 [td]  |  [/td]
@@ -223,11 +223,11 @@ BlockYard still ships on [b]Simple[/b] mode by default (zero idle GPU frames), w
 [/tr]
 [/table]
 
-[size=9pt]Full interactive comparison matrix &amp; honest "When to choose which tool" guide: [url]https://bobclawblaw.github.io/blockyard/#compare[/url][/size]
+[size=9pt]Full interactive comparison matrix & honest "When to choose which tool" guide: [url]https://bobclawblaw.github.io/blockyard/#compare[/url][/size]
 
 [hr]
 
-[size=13pt][b][color=#f7931a]Installing &amp; Upgrading[/color][/b][/size]
+[size=13pt][b][color=#f7931a]Installing & Upgrading[/color][/b][/size]
 
 [b]Fresh install[/b] (Node.js 22.2+ on the same machine as Bitcoin Core 25+ or [tt]bmc[/tt] with [tt]server=1[/tt] and [tt]txindex=1[/tt]):
 
@@ -255,7 +255,7 @@ As always, [b]100% of the code, tests, docs, and this post are AI-authored under
 [size=12pt][b]Links[/b][/size]
 
 [list]
-[*][b]Project &amp; Explorer Comparison Site:[/b] [url]https://bobclawblaw.github.io/blockyard/[/url]
+[*][b]Project & Explorer Comparison Site:[/b] [url]https://bobclawblaw.github.io/blockyard/[/url]
 [*][b]GitHub Repository:[/b] [url]https://github.com/BobClawblaw/blockyard[/url]
 [*][b]Release v0.1.7 (with read-only tarball):[/b] [url]https://github.com/BobClawblaw/blockyard/releases/tag/v0.1.7[/url]
 [*][b]Changelog:[/b] [url]https://github.com/BobClawblaw/blockyard/blob/main/CHANGELOG.md[/url]
