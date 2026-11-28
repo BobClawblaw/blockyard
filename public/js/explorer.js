@@ -43,6 +43,7 @@ const usdOf = (s, usd) => (s == null || !usd ? null : (s / 1e8) * usd);
 const dollars = (v) => (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2));
 const usdFmt = (v) => (v == null ? '' : `<b class="xusd">$${dollars(v)}</b>`);
 const rate = (v) => (v == null ? '–' : `${v >= 10 ? Math.round(v) : v.toFixed(2)} <small>sat/vB</small>`);
+const rateNum = (v) => (v == null ? '–' : v === 0 ? '0' : v < 1 ? v.toFixed(2) : v < 10 ? (Number.isInteger(v) ? String(v) : v.toFixed(1)) : String(Math.round(v)));
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const FEAT = { segwit: 'SegWit', taproot: 'Taproot', rbf: 'RBF', consolidation: 'Consolidation', op_return: 'OP_RETURN' };
 const feats = (list) => (list ?? []).map((f) => `<span class="xf xf-${f}">${FEAT[f] ?? f}</span>`).join('');
@@ -201,7 +202,7 @@ export function homeHtml(s, fmt) {
   const med = (b) => (Array.isArray(b.p) ? b.p[2] : b.avgFeerate ?? null);
   const cubes = recent.slice(0, 8).map((b) => `<a class="xblk f${feeBand(med(b))}" href="#explorer/block/${b.height}">
       <span class="xblk-h">${fmt.num(b.height)}</span>
-      <span class="xblk-face"><b>~${med(b) ?? '–'} sat/vB</b>${Array.isArray(b.p) ? `<small>${b.p[0]} – ${b.p[4]} sat/vB</small>` : '<small></small>'}<em>${b.size != null ? fmt.bytes(b.size, 1) : '–'}</em><small>${fmt.num(b.txs)} transactions</small><small>${b.time ? fmt.ago(b.time * 1000) : ''}</small></span>
+      <span class="xblk-face"><b>~${rateNum(med(b))} sat/vB</b>${Array.isArray(b.p) ? `<small>${rateNum(b.p[0])} – ${rateNum(b.p[4])} sat/vB</small>` : '<small></small>'}<em>${b.size != null ? fmt.bytes(b.size, 1) : '–'}</em><small>${fmt.num(b.txs)} transactions</small><small>${b.time ? fmt.ago(b.time * 1000) : ''}</small></span>
       <span class="xblk-pool">${fmt.esc(pools.get(b.height) ?? '')}</span></a>`).join('');
   const rows = recent.slice(0, 15).map((b) => `<tr><td>${blockLink(b.height, fmt.num(b.height))}</td>
     <td>${b.time ? fmt.ago(b.time * 1000) : '–'}</td><td>${fmt.esc(pools.get(b.height) ?? '–')}</td>

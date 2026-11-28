@@ -71,6 +71,25 @@ export function satPerVb(btcPerKvB, dp = 2) {
   return (btcPerKvB * 1e8 / 1000).toFixed(dp);
 }
 
+// Adaptive sat/vB axis label so sub-1-sat/vB fee charts don't collapse every tick to "0".
+export function satPerVbAxis(btcPerKvB) {
+  if (btcPerKvB == null || !Number.isFinite(btcPerKvB)) return '–';
+  const s = btcPerKvB * 1e8 / 1000;
+  if (s === 0) return '0';
+  if (Math.abs(s) < 1) return s.toFixed(2);
+  if (Math.abs(s) < 10) return s.toFixed(1);
+  return s.toFixed(0);
+}
+
+// Clean sat/vB display for already-converted numbers (blocks/mempool).
+export function feeRate(satVb) {
+  if (satVb == null || !Number.isFinite(satVb)) return '–';
+  if (satVb === 0) return '0';
+  if (satVb < 1) return satVb.toFixed(2);
+  if (satVb < 10) return Number.isInteger(satVb) ? String(satVb) : satVb.toFixed(1);
+  return String(Math.round(satVb));
+}
+
 // `n` is already in EH/s, so each step up is a THOUSAND of them: 1e3 EH/s is a zettahash and 1e6
 // is a yottahash. Both labels were one prefix too low (2026-09-12) -- 1112 EH/s printed as
 // "1.11 EH/s" -- which stayed hidden while the estimator that feeds this was itself out by 2^32

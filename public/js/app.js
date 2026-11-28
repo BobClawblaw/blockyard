@@ -407,7 +407,7 @@ function renderOverview(s) {
       { label: 'next block', color: COL.accent, points: feeS.f1 ?? [] },
       { label: '6 blocks', color: COL.info, points: feeS.f6 ?? [] },
       { label: '144 blocks', color: COL.purple, points: feeS.f144 ?? [] },
-    ], { fmtY: (v) => F.satPerVb(v, 0), fmtTip: (v) => F.satPerVb(v) + ' sat/vB', legend: true }),
+    ], { fmtY: (v) => F.satPerVbAxis(v), fmtTip: (v) => F.satPerVb(v) + ' sat/vB', legend: true }),
     placeholder: 'the fee estimator has no data yet',
   });
 
@@ -424,7 +424,7 @@ function renderOverview(s) {
       <td class="r">${b.size == null ? '–' : F.bytes(b.size, 0)}</td>
       <td class="r">${b.weight == null ? '–' : F.bytes(Math.round(b.weight / 4), 0)}</td>
       <td class="r">${b.totalfee == null ? '–' : F.btc(b.totalfee)}</td>
-      <td class="r">${b.p?.[1] == null ? '–' : b.p[1] + ' s/vB'}</td>
+      <td class="r">${b.p?.[1] == null ? '–' : F.feeRate(b.p[1]) + ' s/vB'}</td>
       <td class="w faint tiny">${b.viaPeer ? F.esc(b.viaPeer) : '<span class="faint">–</span>'}</td>
     </tr>`).join('') || `<tr><td colspan="9" class="faint">no block statistics loaded yet</td></tr>`;
   }

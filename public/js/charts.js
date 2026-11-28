@@ -233,9 +233,14 @@ export function lineChart(canvas, series, opts = {}) {
     }
     ctx.stroke();
     const last = sorted[sorted.length - 1];
+    const lx = X(last.t), ly = clampN(yOf(last.v), L.top, L.top + plotH);
+    if (L.left > 0) {
+      ctx.fillStyle = hexA(color, 0.25);
+      ctx.beginPath(); ctx.arc(lx, ly, 4.5, 0, 7); ctx.fill();
+    }
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.arc(X(last.t), clampN(yOf(last.v), L.top, L.top + plotH), 2.2, 0, 7);
+    ctx.arc(lx, ly, 2.3, 0, 7);
     ctx.fill();
   }
 
@@ -256,7 +261,7 @@ export function lineChart(canvas, series, opts = {}) {
 
   canvas.__hasData = true;
   canvas.__since = t1;
-  canvas.__chart = { kind: 'line', t0, t1, X, Y, Y2, series: pts, L, plotW, plotH, opts, w, h };
+  canvas.__chart = { kind: 'line', t0, t1, X, Y, Y2, lo, hi, logY: !!opts.logY, series: pts, L, plotW, plotH, opts, w, h };
   canvas.__chart.redrawWith = () => lineChart(canvas, series, opts);
   attachLineTip(canvas, opts);
   // Freshness pill: if the newest sample is old, say so rather than let the
@@ -275,18 +280,35 @@ function logY(v, lo, hi, L, plotH) {
 
 function drawLegend(ctx, series, L, w) {
   ctx.font = '10px system-ui, sans-serif';
-  let x = L.left + 2;
-  const y = L.top + 7;
-  for (const s of series.slice(0, 5)) {
+  const items = [];
+  let totalW = 6;
+  for (const s of series.slice(0, 6)) {
     const label = s.label ?? '';
     const wid = ctx.measureText(label).width;
-    ctx.fillStyle = s.color ?? COL.accent;
-    ctx.fillRect(x, y - 4, 7, 2);
-    ctx.fillStyle = COL.text;
-    ctx.textAlign = 'left';
-    ctx.fillText(label, x + 10, y - 3);
-    x += wid + 20;
-    if (x > w - 40) break;
+    const itemW = 10 + wid + 10;
+    if (L.left + totalW + itemW > w - L.right - 2) break;
+    items.push({ label, color: s.color ?? COL.accent, wid, itemW });
+    totalW += itemW;
+  }
+  if (!items.length) { ctx.font = '10px ui-monospace, monospace'; return; }
+  const px = L.left + 3, py = Math.max(2, L.top - 2), ph = 15, pw = totalW - 4;
+  ctx.fillStyle = INK.tip;
+  ctx.strokeStyle = INK.grid;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(px, py, pw, ph, 4);
+  else ctx.rect(px, py, pw, ph);
+  ctx.fill();
+  ctx.stroke();
+  let x = px + 6;
+  const cy = py + ph / 2;
+  ctx.textAlign = 'left';
+  for (const it of items) {
+    ctx.fillStyle = it.color;
+    ctx.fillRect(x, cy - 1.5, 7, 2.5);
+    ctx.fillStyle = INK.label;
+    ctx.fillText(it.label, x + 10, cy + 0.5);
+    x += it.itemW;
   }
   ctx.font = '10px ui-monospace, monospace';
 }
@@ -311,36 +333,64 @@ function attachLineTip(canvas, opts) {
         if (d < bd) { bd = d; best = p; }
       }
       if (best) {
-        rows.push({ label: s.label ?? '', v: best.v, color: s.color ?? COL.accent, axis: s.axis });
-        nearX = c.X(best.t);
+        const yOf = s.axis === 'right' ? c.Y2 : (c.logY ? (v) => logY(v, c.lo, c.hi, c.L, c.plotH) : c.Y);
+        const px = c.X(best.t);
+        const py = clampN(yOf(best.v), c.L.top, c.L.top + c.plotH);
+        rows.push({ label: s.label ?? '', v: best.v, color: s.color ?? COL.accent, axis: s.axis, px, py });
+        nearX = px;
       }
     }
     if (!rows.length) return hideTip(canvas);
     redraw(canvas);
     const { ctx } = ctxOf(canvas);
     ctx.strokeStyle = INK.faintLine;
-    ctx.beginPath(); ctx.moveTo(nearX, c.L.top); ctx.lineTo(nearX, c.L.top + c.plotH); ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.moveTo(Math.round(nearX) + 0.5, c.L.top); ctx.lineTo(Math.round(nearX) + 0.5, c.L.top + c.plotH); ctx.stroke();
+    ctx.setLineDash([]);
+    // highlight the hovered data point on every series curve
+    for (const row of rows) {
+      if (!Number.isFinite(row.py)) continue;
+      ctx.fillStyle = hexA(row.color, 0.28);
+      ctx.beginPath(); ctx.arc(row.px, row.py, 5.5, 0, 7); ctx.fill();
+      ctx.fillStyle = row.color;
+      ctx.strokeStyle = INK.panel;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(row.px, row.py, 3, 0, 7); ctx.fill(); ctx.stroke();
+    }
     const fmt = opts.fmtTip ?? ((v, s) => short(v));
-    const boxW = 118;
-    const boxH = 14 + rows.length * 12;
-    const bx = Math.min(c.w - boxW - 4, nearX + 8);
-    const by = c.L.top + 4;
+    const hdr = String((opts.fmtTipX ?? clock)(t));
+    let maxW = ctx.measureText(hdr).width + 14;
+    const formatted = rows.map((row) => {
+      const label = (row.label || '').slice(0, 16);
+      const val = String(fmt(row.v, row));
+      const rowW = 20 + ctx.measureText(label).width + (label ? 12 : 0) + ctx.measureText(val).width + 10;
+      if (rowW > maxW) maxW = rowW;
+      return { ...row, label, val };
+    });
+    const boxW = Math.min(c.w - 8, Math.max(122, Math.ceil(maxW)));
+    const boxH = 18 + formatted.length * 14;
+    const bx = nearX + 10 + boxW <= c.w - 4 ? nearX + 10 : Math.max(4, nearX - boxW - 10);
+    const by = Math.min(c.L.top + 4, Math.max(2, c.h - boxH - 4));
     ctx.fillStyle = INK.tip;
     ctx.strokeStyle = INK.tipLine;
-    ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, 5); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') ctx.roundRect(bx, by, boxW, boxH, 6);
+    else ctx.rect(bx, by, boxW, boxH);
+    ctx.fill(); ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = COL.text;
-    ctx.fillText((opts.fmtTipX ?? clock)(t), bx + 6, by + 8);   // fmtTipX: an x that is not a time (a block height)
-    rows.forEach((row, i) => {
-      const y = by + 20 + i * 12;
+    ctx.fillText(hdr, bx + 7, by + 9);   // fmtTipX: an x that is not a time (a block height)
+    formatted.forEach((row, i) => {
+      const y = by + 23 + i * 14;
       ctx.fillStyle = row.color;
-      ctx.fillRect(bx + 6, y - 3, 6, 2);
+      ctx.beginPath(); ctx.arc(bx + 10, y - 1, 2.5, 0, 7); ctx.fill();
       ctx.fillStyle = INK.tipText;
-      const label = (row.label || '').slice(0, 12);
-      ctx.fillText(label, bx + 16, y - 2);
+      if (row.label) ctx.fillText(row.label, bx + 18, y - 1);
       ctx.textAlign = 'right';
       ctx.fillStyle = INK.bright;
-      ctx.fillText(fmt(row.v, row), bx + boxW - 6, y - 2);
+      ctx.fillText(row.val, bx + boxW - 7, y - 1);
       ctx.textAlign = 'left';
     });
   });
@@ -405,7 +455,16 @@ export function histogram(canvas, values, opts = {}) {
     g.addColorStop(0, col);
     g.addColorStop(1, hexA(col, 0.42));
     ctx.fillStyle = g;
-    ctx.fillRect(x + Math.min(1.5, bw * 0.12), L.top + plotH - bh, Math.max(1, bw - Math.min(3, bw * 0.24)), bh);
+    const bx = x + Math.min(1.5, bw * 0.12);
+    const barW = Math.max(1, bw - Math.min(3, bw * 0.24));
+    const by = L.top + plotH - bh;
+    if (barW >= 5 && bh >= 4 && typeof ctx.roundRect === 'function') {
+      ctx.beginPath();
+      ctx.roundRect(bx, by, barW, bh, [2, 2, 0, 0]);
+      ctx.fill();
+    } else {
+      ctx.fillRect(bx, by, barW, bh);
+    }
   }
 
   if (edges && edges.length) {
@@ -510,16 +569,17 @@ export function meter(canvas, { value, max, label, danger = 0.9, fmt }) {
   const pct = Math.min(1.15, value / max);
   const a0 = Math.PI;
   const a1 = Math.PI * 2;
-  ctx.lineWidth = Math.max(7, r * 0.34);
-  ctx.lineCap = 'butt';
-  ctx.strokeStyle = INK.panel;
+  ctx.lineWidth = Math.max(7, r * 0.32);
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = INK.grid;
   ctx.beginPath(); ctx.arc(cx, cy, r, a0, a1); ctx.stroke();
   // the region past which the node starts feerate-evicting
-  ctx.strokeStyle = hexA(COL.bad, 0.5);
+  ctx.strokeStyle = hexA(COL.bad, 0.45);
   ctx.beginPath(); ctx.arc(cx, cy, r, a0 + Math.PI * danger, a1); ctx.stroke();
   const col = pct >= danger ? COL.bad : pct > 0.75 ? COL.warn : COL.ok;
   ctx.strokeStyle = col;
   ctx.beginPath(); ctx.arc(cx, cy, r, a0, a0 + Math.PI * Math.min(1, pct)); ctx.stroke();
+  ctx.lineCap = 'butt';
   ctx.fillStyle = INK.bright;
   ctx.textAlign = 'center';
   ctx.font = '600 17px ui-monospace, monospace';

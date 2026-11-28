@@ -206,7 +206,17 @@ export function drawDepth(canvas, ser, { zoom = 0.05, hover = null, compact = fa
   }
   ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
 
-  // readout: the pointer's price, or the sums near the mid
+  // readout: the pointer's price, or the sums near the mid (fit to width so nothing clips mid-word)
+  const fitText = (text, maxW) => {
+    if (!ctx.measureText || ctx.measureText(text).width <= maxW) return text;
+    let lo = 0, hi = text.length;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (ctx.measureText(`${text.slice(0, mid)}…`).width <= maxW) lo = mid; else hi = mid - 1;
+    }
+    return lo > 0 ? `${text.slice(0, lo)}…` : '';
+  };
+  const availW = Math.max(80, w - PAD.left - 8);
   ctx.textAlign = 'left'; ctx.fillStyle = INK.bright;
   if (hover && hover.x >= PAD.left && hover.x <= w - PAD.right) {
     const p = pmin + ((hover.x - PAD.left) / plotW) * (pmax - pmin);
@@ -219,14 +229,19 @@ export function drawDepth(canvas, ser, { zoom = 0.05, hover = null, compact = fa
     line(x, PAD.top, x, PAD.top + plotH);
     ctx.setLineDash([]);
     const part = bidSide ? ser.bidPart[i] : ser.askPart[i];
-    ctx.fillText(`$${money(ser.prices[i])} · ${bidSide ? 'bid at or above' : 'asked at or below'}: ${part ? 'at least ' : ''}${btc(cum)} BTC${ser.change ? ` · change here ${ser.change[i] > 0 ? '+' : ''}${btc(ser.change[i])} BTC` : ''}${per ? `   (${per})` : ''}`, PAD.left + 2, 12);
+    const hoverTxt = `$${money(ser.prices[i])} · ${bidSide ? 'bid at or above' : 'asked at or below'}: ${part ? 'at least ' : ''}${btc(cum)} BTC${ser.change ? ` · change here ${ser.change[i] > 0 ? '+' : ''}${btc(ser.change[i])} BTC` : ''}${per ? `   (${per})` : ''}`;
+    ctx.fillText(fitText(hoverTxt, availW), PAD.left + 2, 12);
   } else {
     const s1 = depthSums(ser, 0.01), s5 = depthSums(ser, 0.05);
     const al = (s) => (s.atLeast ? '≥ ' : '');
-    ctx.fillText(compact
-      ? `mid $${money(ser.mid)} · 1%: ${al(s1)}${btc(s1.bids)} / ${btc(s1.asks)} BTC`
-      : `mid $${money(ser.mid)} · within 1%: ${al(s1)}bids ${btc(s1.bids)} / asks ${btc(s1.asks)} BTC · within 5%: ${al(s5)}bids ${btc(s5.bids)} / asks ${btc(s5.asks)} BTC   (dotted: a book has ended, so at least)`,
-      PAD.left + 2, compact ? 8 : 12);
+    if (compact) {
+      ctx.fillText(fitText(`mid $${money(ser.mid)} · 1%: ${al(s1)}${btc(s1.bids)} / ${btc(s1.asks)} BTC`, availW), PAD.left + 2, 8);
+    } else {
+      const full = `mid $${money(ser.mid)} · within 1%: ${al(s1)}bids ${btc(s1.bids)} / asks ${btc(s1.asks)} BTC · within 5%: ${al(s5)}bids ${btc(s5.bids)} / asks ${btc(s5.asks)} BTC   (dotted: a book has ended, so at least)`;
+      const medium = `mid $${money(ser.mid)} · 1%: ${al(s1)}${btc(s1.bids)}/${btc(s1.asks)} BTC · 5%: ${al(s5)}${btc(s5.bids)}/${btc(s5.asks)} BTC · dotted = partial`;
+      const pick = !ctx.measureText || ctx.measureText(full).width <= availW ? full : fitText(medium, availW);
+      ctx.fillText(pick, PAD.left + 2, 12);
+    }
   }
   return { pmin, pmax, vmax, F };
 }

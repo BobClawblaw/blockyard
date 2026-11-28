@@ -245,7 +245,7 @@ export function renderMempool(s, state, h, detail) {
       { label: '24', color: COL.purple, points: feeS.f24 ?? [] },
       { label: '144', color: COL.ok, points: feeS.f144 ?? [] },
       { label: 'pool min', color: COL.bad, points: feeS.min ?? [] },
-    ], { fmtY: (v) => fmt.satPerVb(v, 0), fmtTip: (v) => fmt.satPerVb(v) + ' sat/vB' }),
+    ], { fmtY: (v) => fmt.satPerVbAxis(v), fmtTip: (v) => fmt.satPerVb(v) + ' sat/vB' }),
     placeholder: 'the fee estimator has no data yet',
   });
 
