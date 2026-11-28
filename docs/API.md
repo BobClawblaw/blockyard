@@ -181,6 +181,8 @@ HTML pages get a per-response script nonce (`script-src 'self' 'nonce-...'`). `S
 | GET | `/api/x/tx` | any | [8](#8-explorer-apix) |
 | GET | `/api/x/block` | any | [8](#8-explorer-apix) |
 | GET | `/api/x/address` | any | [8](#8-explorer-apix) |
+| GET | `/api/x/pool` | any | [8](#8-explorer-apix) |
+| GET | `/api/x/compare` | any | [8](#8-explorer-apix) |
 | GET | `/api/mining` | any | [9](#9-mining) |
 | GET | `/api/nextblock` | any | [9](#9-mining) |
 | GET | `/api/peers` | any | [10](#10-peers-and-network) |
@@ -686,13 +688,15 @@ Conventions for all four:
 
 | Query | Meaning |
 |---|---|
-| `q` | A height, block hash, txid or address. |
+| `q` | A height, block hash, txid, address, mining pool name, or shortcut (`tip`, `latest`, `genesis`, `halving` / `halving1`–`halving4`, `segwit`, `taproot`). |
 
 Classification:
 
+- Named shortcuts (`tip`, `latest`, `genesis`, `halving1`–`halving4`, `segwit`, `taproot`): resolved directly to the corresponding block height.
 - 1–9 digits: a block (no node call).
 - 64 hex: `getblockheader` decides between `block` and `tx`.
-- 14–100 alphanumerics: `validateaddress`.
+- 14–100 alphanumerics: `validateaddress` (if valid, `address`).
+- Otherwise matched case-insensitively against recently observed mining pool labels (`pool`).
 
 ```json
 { "ok": true, "type": "block", "id": "966000" }
@@ -703,7 +707,7 @@ Classification:
   "hint": "a height is digits; a block hash or txid is 64 hex characters; an address starts 1, 3 or bc1" }
 ```
 
-`type` is `block`, `tx` or `address`. A hex `id` is returned lowercased.
+`type` is `block`, `tx`, `address` or `pool`. A hex `id` is returned lowercased.
 
 ### `GET /api/x/tx`
 
@@ -745,9 +749,12 @@ Uses `getrawtransaction` verbosity 2, which carries the fee and every prevout. T
 }
 ```
 
-- A coinbase input is `{ "coinbase": true, "sequence": ... }`, and a coinbase transaction has `fee: 0`.
+- A coinbase input is `{ "coinbase": true, "coinbaseHex": "...", "coinbaseText": "...", "sequence": ... }`, and a coinbase transaction has `fee: 0`.
+- Inputs include `scriptSigAsm`, `witnessCount`, `witnessPreview`, and `taprootPath` (`"key-path"` or `"script-path"`). Outputs include `scriptAsm`, `scriptHex`, and decoded printable `opReturnText`.
+- `tx.locktimeInfo` gives an interpreted locktime string; `tx.heuristics` holds `{ segwitSavingsPct, changeGuess, batchPayment, addressReuse, dustOutputs }`.
 - `features` can contain `segwit`, `taproot`, `rbf` (some input sequence below `0xfffffffe`), `consolidation` (5 or more inputs, 2 or fewer outputs) and `op_return`.
-- `confirmations: 0` means the transaction is in the mempool.
+- `confirmations: 0` means the transaction is in the mempool, in which case `mempool` carries `{ firstSeen, ancestorCount, ancestorSize, ancestorFeeSat, descendantCount, descendantSize, descendantFeeSat, effectiveFeerate, depends, spentby, bip125Replaceable, projectedBlock }`.
+- `viaPeer` names the peer that relayed the confirming block when observed.
 
 ### `GET /api/x/block`
 
@@ -755,6 +762,8 @@ Uses `getrawtransaction` verbosity 2, which carries the fee and every prevout. T
 |---|---|---|
 | `id` | height or 64 hex | Required. |
 | `page` | int ≥ 0 | 25 transactions per page. Default 0. |
+| `sort` | string | `order` (default), `feerate`, `fee`, `vsize`, or `value`. |
+| `filter` | string | `all` (default), `segwit`, `taproot`, `rbf`, `op_return`, or `consolidation`. |
 
 ```json
 {
@@ -787,7 +796,7 @@ Uses `getrawtransaction` verbosity 2, which carries the fee and every prevout. T
 }
 ```
 
-`pool` is set only when mining attribution has a row for that height. A transaction the node could not return appears as `{ "txid": "...", "missing": true }`.
+`pool` is set only when mining attribution has a row for that height. `audit` is populated when the monitor captured a pre-block template snapshot for that height (`matchPct`, `expectedCount`, `matchedCount`, `unexpectedCount`, `missingCount`, `unexpected`, `missing`, `feeDeltaPct`). `visual` and `visualScope` (`"block"` or `"page"`) provide the transaction cells for the embedded 3D/2D Block X-Ray. `viaPeer` names the relaying peer when observed. A transaction the node could not return appears as `{ "txid": "...", "missing": true }`.
 
 ### `GET /api/x/address`
 
@@ -857,6 +866,7 @@ or `sort` (buckets); `rows` is the count so far, `eta` a short duration string o
 follower starts and the next request answers `indexed: true`.
 
 - `type` is `witness v<N>`, `script` or `legacy`.
+- `history` (on local-index replies) is up to 120 chronological `{ height, balance }` checkpoints collected during the index scan for the balance-over-time chart.
 - `indexed` says whether this node can answer address history at all. When `false`, `txCount` is
   `null`, `balance` is `null`, and nothing on the page is derived from the refusal; `indexError` and
   `balanceError` carry the node's own message (`Method not found` on Core), and `localIndexError`
@@ -880,6 +890,23 @@ follower starts and the next request answers `indexed: true`.
   — the height and amount are the index's own.
 - Pages are 25 rows, newest first, and a deep page costs no more than the first: the index keeps
   only `skip + limit` rows in a ring while it sums the balance.
+
+### `GET /api/x/pool`
+
+| Query | Type | Meaning |
+|---|---|---|
+| `name` | string | Mining pool label (case-insensitive) from recent coinbase attribution. |
+
+Returns `{ ok: true, node, pool: { name, blocks, windowBlocks, sharePct, totalFeeSat, avgFeeSat, avgWeight, avgMedianFeerate, tags }, recent: [...], tip, usd }` from in-memory mining attribution with zero extra RPC calls.
+
+### `GET /api/x/compare`
+
+| Query | Type | Meaning |
+|---|---|---|
+| `kind` | string | `block` (default) or `tx`. |
+| `id` | string | Block height/hash or 64-hex txid. |
+
+Queries every configured node in parallel and returns `{ ok: true, kind, id, agreed, nodes: [{ id, label, ok, ms, ... }] }`, checking consensus agreement (`hash` and `nTx` for blocks; `blockhash` and `vsize` for transactions) alongside per-node RPC latency. Requires two or more configured nodes.
 
 ---
 

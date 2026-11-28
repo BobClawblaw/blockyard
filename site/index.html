@@ -172,24 +172,32 @@
 
               <!-- Explorer & Mempool -->
               <tr data-cat="explorer">
-                <th>Block, Tx &amp; Address explorer</th>
-                <td class="by"><span class="tag ok">Full web UI</span><small>Isometric cubes, I/O flow SVG, feature badges, USD values, UTXOs</small></td>
-                <td><span class="tag ok">Gold standard</span><small>Richest public/self-hosted explorer UX</small></td>
+                <th>Block, Tx, Address &amp; Pool explorer</th>
+                <td class="by"><span class="tag ok">Full forensic UI</span><small>Mempool→Chain timeline, SegWit weight &amp; fee spectrum, bidirectional Sankey, script/OP_RETURN decoder, QR &amp; balance chart, pool pages</small></td>
+                <td><span class="tag ok">Gold standard</span><small>Rich public/self-hosted explorer UX</small></td>
                 <td><span class="tag ok">Full web UI</span><small>Fast server-rendered tables &amp; tools</small></td>
                 <td><span class="tag ok">Fast UI + REST</span><small>De facto Esplora HTTP API standard</small></td>
                 <td><span class="tag no">Console only</span><small>Manual RPC commands</small></td>
               </tr>
               <tr data-cat="explorer">
-                <th>3D Block-Space &amp; Mempool visual</th>
-                <td class="by"><span class="tag ok">3D + 3 renderers</span><small>Simple (0-GPU idle), Software 2D, WebGL2; 4 skies &amp; 34 idle effects</small></td>
+                <th>3D Block-Space &amp; Block X-Ray</th>
+                <td class="by"><span class="tag ok">3D + 2D Goggles</span><small>Embedded Block X-Ray with feature filters (Taproot/RBF/OP_RETURN), 3 renderers (0-GPU idle Simple, Software, WebGL2), 4 skies &amp; 34 effects</small></td>
                 <td><span class="tag ok">2D Goggles</span><small>Clean treemap &amp; projected block queue</small></td>
                 <td><span class="tag muted">Charts only</span><small>Fee histograms &amp; summary cards</small></td>
                 <td><span class="tag muted">Minimal</span><small>Fee &amp; mempool bar summary</small></td>
                 <td><span class="tag muted">2D graph</span><small>Basic mempool tx/memory chart</small></td>
               </tr>
               <tr data-cat="explorer">
+                <th>Mempool CPFP/ETA &amp; Block Audit</th>
+                <td class="by"><span class="tag ok">Built-in</span><small>Local Template Match % audit (unexpected &amp; omitted txs), CPFP effective rate, projected block ETA, live auto-refresh, multi-node parity check</small></td>
+                <td><span class="tag ok">Built-in</span><small>RBF, CPFP &amp; block audit scoring</small></td>
+                <td><span class="tag muted">Basic</span><small>Tx detail inspection</small></td>
+                <td><span class="tag muted">Basic</span><small>Tx fee &amp; ancestor status</small></td>
+                <td><span class="tag no">No UI</span><small>RPC only</small></td>
+              </tr>
+              <tr data-cat="explorer">
                 <th>Mempool transactions on Address page</th>
-                <td class="by"><span class="tag warn">Confirmed only</span><small>Unconfirmed address activity not yet tracked</small></td>
+                <td class="by"><span class="tag warn">Confirmed only</span><small>Confirmed balance history chart, QR &amp; CSV; unconfirmed address activity not yet tracked</small></td>
                 <td><span class="tag ok">Yes</span><small>Real-time mempool + confirmed</small></td>
                 <td><span class="tag info">Via Electrum</span><small>When paired with electrs/Fulcrum</small></td>
                 <td><span class="tag ok">Yes</span><small>Live mempool + confirmed</small></td>
@@ -202,14 +210,6 @@
                 <td><span class="tag no">No</span><small>Bitcoin L1 only</small></td>
                 <td><span class="tag info">Liquid only</span><small>No Lightning explorer</small></td>
                 <td><span class="tag no">No</span><small>Bitcoin L1 only</small></td>
-              </tr>
-              <tr data-cat="explorer">
-                <th>CPFP / Ancestor package inspection</th>
-                <td class="by"><span class="tag ok">Built-in</span><small>Local block-template assembly &amp; ancestor graph from getrawmempool</small></td>
-                <td><span class="tag ok">Built-in</span><small>RBF, CPFP &amp; block audit scoring</small></td>
-                <td><span class="tag muted">Basic</span><small>Tx detail inspection</small></td>
-                <td><span class="tag muted">Basic</span><small>Tx fee &amp; ancestor status</small></td>
-                <td><span class="tag no">No UI</span><small>RPC only</small></td>
               </tr>
 
               <!-- Node Ops & Kiosk -->
@@ -301,10 +301,10 @@
           <div class="card-top"><span class="tag ok">All-in-one cockpit</span></div>
           <h3>Choose BlockYard if…</h3>
           <ul>
-            <li>You want <b>node health monitoring, block explorer, 3D block space, markets depth, and a wall Kiosk</b> in one zero-dependency process.</li>
+            <li>You want <b>node health monitoring, a forensic block explorer (3D/2D Block X-Ray, local Block Audit, CPFP/ETA, Sankey, QR, balance history), markets depth, and a wall Kiosk</b> in one zero-dependency process.</li>
             <li>You want full address history without running MariaDB + Electrum (`electrs`/`Fulcrum`).</li>
             <li>You care about hardened defaults (loopback + TLS + multi-user scrypt auth + strict CSP) and zero external CDNs.</li>
-            <li>You run Bitcoin Core or want to compare it side by side with <b>Bitcoin Machine Code (bmc)</b>.</li>
+            <li>You run Bitcoin Core or want one-click multi-node parity checks alongside <b>Bitcoin Machine Code (bmc)</b>.</li>
           </ul>
         </article>
         <article class="card">
@@ -312,7 +312,7 @@
           <h3>Choose mempool.space if…</h3>
           <ul>
             <li>You need a <b>Lightning Network</b> explorer, Liquid support, or public-facing explorer scale.</li>
-            <li>You want mempool-aware address tracking, RBF replacement trees, and block-audit scores.</li>
+            <li>You want real-time unconfirmed mempool tracking on address pages or full RBF replacement history trees.</li>
             <li>You already run `electrs` or `Fulcrum` and don't mind a multi-container stack (Umbrel / Docker).</li>
           </ul>
         </article>
@@ -373,12 +373,12 @@
           <figcaption><b>Neon &amp; Chrome Finishes</b><span>Switch to Software or WebGL2 for glowing neon blocks, chrome sheen, and 34 idle effects.</span></figcaption>
         </figure>
         <figure class="shot" data-gcat="core">
-          <img src="images/explorer-home.jpg" alt="BlockYard Explorer home with isometric block cubes" loading="lazy">
-          <figcaption><b>Explorer Home</b><span>Search height, hash, txid, or address over isometric fee-coloured block cubes.</span></figcaption>
+          <img src="images/explorer-home.jpg" alt="BlockYard Explorer home with unified mempool to chain timeline" loading="lazy">
+          <figcaption><b>Explorer Home &amp; Block X-Ray</b><span>Unified Mempool→Chain timeline, shortcuts, 3D/2D Block X-Ray, local Template Match audit, and pool pages.</span></figcaption>
         </figure>
         <figure class="shot" data-gcat="core">
           <img src="images/explorer-tx.jpg" alt="BlockYard Explorer transaction flow page" loading="lazy">
-          <figcaption><b>Transaction Flow</b><span>Inputs-to-outputs Sankey trunk, SegWit/Taproot/RBF badges, fees, and spent-by links.</span></figcaption>
+          <figcaption><b>Transaction Forensics &amp; Flow</b><span>Bidirectional-hover Sankey trunk, CPFP/ETA banner, heuristics, OP_RETURN/Taproot script inspector, and Copy JSON.</span></figcaption>
         </figure>
         <figure class="shot" data-gcat="extras">
           <img src="images/markets.jpg" alt="BlockYard Markets 3D candlesticks and order book depth" loading="lazy">

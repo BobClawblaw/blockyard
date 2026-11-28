@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Block Explorer overhaul (`#explorer`).**
+  - **Unified Mempool → Chain timeline & quick ergonomics:** projected `+2`/`+1` and live `being built` cubes sit beside the confirmed isometric strip across a `⇄` divider, with clickable miner pool badges, smart search shortcuts (`tip`, `latest`, `genesis`, `halving1`–`halving4`, `segwit`, `taproot`, and pool names), quick-jump & recent-search pills, breadcrumbs, static zero-GPU skeleton loader, and keyboard shortcuts (`/` search, `[` / `]` step blocks).
+  - **Block Anatomy, Local Template Audit & Embedded Block X-Ray:** stacked base/witness/free weight bar, `min`–`max` fee-rate percentile spectrum pills, local **Block Audit** (template match %, fee delta, unexpected & omitted high-fee transactions from a rolling 32-height template cache in `monitor.js`), an interactive **3D / 2D Goggles Block X-Ray** canvas with feature highlighting and click-to-inspect on both engines, and transaction sort/filter controls (`order`, `feerate`, `fee`, `value`, `vsize` × `Taproot`, `SegWit`, `RBF`, `OP_RETURN`, `Consolidation`).
+  - **Transaction Forensics, Mempool CPFP/ETA & Bidirectional Sankey:** unconfirmed status banner with projected block ETA, CPFP/ancestor/descendant effective fee rate, BIP125 RBF, first-seen time, parent/child links, and 10 s auto-refresh; efficiency & privacy heuristics (SegWit weight savings %, likely change output, batch payment, address reuse, dust count); inline labels and bidirectional hover highlighting between Sankey bands and I/O rows; expandable `Details (scripts & witness)` with ASM, witness stack preview, Taproot spend path, decoded UTF-8 `OP_RETURN` text, coinbase graffiti, locktime interpretation, and **Copy JSON**.
+  - **Address QR, Balance History Chart & CSV Export:** promoted the pure ISO/IEC 18004 QR encoder to `public/js/qr.js` for scannable BIP21 address QR codes; `IndexStore.summaryForKey()` now records up to 120 balance checkpoints in its single scan for a native balance-over-time area chart; added `All / Received (+) / Sent (−)` filters and CSV export.
+  - **Mining Pool pages (`#explorer/pool/<name>`, `GET /api/x/pool`) & Multi-Node Parity Check (`GET /api/x/compare`):** dedicated pool stats & recent attributed blocks view, plus one-click block/tx consensus & latency comparison across configured nodes (e.g. Core vs. `bmc`).
+
 ## [0.1.6] — 2026-11-28
 
 **Local weather, a map of your own place, a Finder-style menu bar, the block-being-built clock,

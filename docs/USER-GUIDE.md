@@ -333,11 +333,9 @@ page has its own URL, so it can be bookmarked or shared.
 Type a **block height, block hash, transaction id or address** and press Enter or
 **Search**. If nothing matches, a message says so.
 
-The home page shows the latest blocks as a row of **cubes coloured by median fee
-rate**. Each cube shows the median and fee range, size, transaction count, age and the
-pool that mined it. Below the cubes is a table of recent blocks with height, time
-mined, pool, transactions, weight and fees. Click a cube or a height to open the
-block.
+The home page starts with a **quick-jump and recent-searches bar** (`Tip`, `Genesis`, `Halving #4`, `Taproot`, your recent lookups, and a `/` keyboard shortcut to focus search; `Esc` blurs it). Search also accepts shortcuts (`tip`, `latest`, `genesis`, `halving` / `halving1`–`halving4`, `segwit`, `taproot`) and **mining pool names**.
+
+Below it is a **unified Mempool → Chain timeline**: projected mempool blocks (`+2`, `+1`) and the live **being-built** block cube sit to the left of a `⇄` divider, followed by the latest confirmed blocks as **isometric cubes coloured by median fee rate**. Each confirmed cube shows the median and fee range, size, transaction count, age, and a clickable pill for the pool that mined it. Below the strip is a table of recent blocks with height, time mined, pool, transactions, weight and fees. Click a cube, height, or pool to drill in.
 
 ![Explorer home](images/explorer-home.jpg)
 
@@ -345,48 +343,33 @@ block.
 
 ![A transaction](images/explorer-tx.jpg)
 
-- **Title and status pill**: the txid with a copy button. The pill reads
-  `N confirmations`, `Unconfirmed`, or `Stale — off the best chain`.
-- **Summary panels**: status (the confirming block, which links to it, or "In the
-  mempool"), timestamp, feature badges, size in vB, bytes and weight units, the fee
-  and **fee rate**, total in and out, version and locktime. When the server has a
-  recent spot price, dollar values appear next to BTC amounts **in green**. A coinbase
-  transaction shows the block reward instead of a fee.
-- **Feature badges**: **SegWit**, **Taproot**, **RBF**, **Consolidation**,
-  **OP_RETURN**, and **coinbase** where it applies.
-- **Flow**: a diagram of where the value came from and where it went. Each input is a
-  band as thick as its share of the value, and the inputs merge into one trunk that
-  fans out to the outputs. The fee leaves the trunk as a thin **gold stream**. A
-  coinbase input glows gold, and an OP_RETURN output is a grey sliver. Each input band
-  links to the transaction that created it, and each output band links to its address.
-  Hover a band for its amount. A side with more than 24 entries folds the rest into
-  one "N more" band.
-- **Inputs & Outputs**: two columns. Each input has an **arrow button** to the
-  transaction whose output it spends. Each output has an arrow button to the
-  transaction that **spent** it, or a **glowing dot** if it is still unspent. OP_RETURN
-  outputs are marked unspendable. A very large transaction lists its first outputs and
-  says how many there are in total. The bar underneath gives the fee and total output.
+- **Breadcrumbs, title and status pill**: `Explorer › Block #… › Tx …`, the txid with a copy button, an optional **compare nodes** button (when two or more nodes are configured), and the status pill (`N confirmations`, `Unconfirmed`, or `Stale — off the best chain`).
+- **Mempool status banner** *(unconfirmed transactions)*: projected confirmation block (`Next block (in current template)` or `Projected +N blocks`), **effective CPFP fee rate**, first-seen time, BIP125 RBF flag, ancestor/descendant package counts, clickable unconfirmed parent/child links, and automatic 10-second live refresh until confirmation.
+- **Efficiency & privacy heuristics**: SegWit weight savings %, likely change output hint (non-round amount / script-type match), batch payment indicator, address reuse warning, and dust output count.
+- **Summary panels**: status (linking to the confirming block), timestamp, feature badges, size in vB/bytes/WU, fee and fee rate (with effective CPFP rate when different), total in and out, version and interpreted locktime (e.g. anti-fee-sniping vs. UTC timestamp), block relay peer when known, and USD values in green when market polling is enabled.
+- **Feature badges**: **SegWit**, **Taproot**, **RBF**, **Consolidation**, **OP_RETURN**, and **coinbase** where it applies.
+- **Bidirectional Sankey Flow**: a diagram of where value came from and where it went, with **inline labels** on wide bands and **synchronized hover highlighting** between any SVG flow band and its corresponding input or output row below. Each input links to the spending transaction, each output links to its address, and the fee rises away in gold.
+- **Inputs & Outputs + Script/Witness Details**: two columns with arrow links to previous/spending transactions, unspent indicator dots, inline decoded UTF-8 `OP_RETURN` text badges, and change-output tags. Toggle **Details (scripts & witness)** to inspect full outpoints, `nSequence`, `scriptSig` ASM, witness stack counts and previews, Taproot spend path (`key-path` vs. `script-path`), decoded `OP_RETURN` text, and coinbase graffiti — or click **Copy JSON** to copy the decoded transaction.
 
 ### Block page
 
 ![A block](images/explorer-block.jpg)
 
-- **Header**: `Block <height>` with **‹** and **›** arrows to the previous and next
-  block, and a confirmations pill.
-- **Stats**: hash (with copy button), timestamp, size and weight, transaction count,
-  miner, merkle root, median fee rate, fee span, total fees, subsidy plus fees (with
-  dollar values when available), difficulty and nonce, version and bits.
-- **Transactions**: a paged table with each transaction's fee rate, fee, size, value
-  out, input and output counts, and feature badges. Use the pager at the bottom to
-  move through the pages.
+- **Breadcrumbs & header**: `Explorer › Block #…`, **‹** and **›** arrows (also keyboard `[` and `]`), **compare nodes** button (multi-node setups), and confirmations pill.
+- **Block anatomy**: a **Block weight & SegWit composition** bar (base vs. witness vs. free weight against the 4.00 MWU limit) beside a **Fee rate spectrum** strip (`min`, `p10`, `p25`, `p50`, `p75`, `p90`, `max` pills coloured by fee band).
+- **Local Block Audit** *(shown when the monitor held a pre-block template for that height)*: Template Match % score and bar, mined vs. expected transaction counts, unexpected out-of-band transactions, omitted high-fee transactions, and fee delta vs. your local template.
+- **Stats**: hash (copyable), timestamp, size & weight, transaction count, clickable miner pool link, relay peer when known, merkle root, median fee rate, fee span, total fees, subsidy + fees, difficulty & nonce, version & bits.
+- **Block X-Ray**: embedded interactive visualizer toggling between BlockYard's **3D** engine and **2D Goggles** treemap, with feature highlight filters (`All`, `Taproot`, `SegWit`, `RBF`, `OP_RETURN`, `Consolidation`, `Unexpected`). Click any stone or rectangle in either mode to open that transaction.
+- **Transactions**: paged table with feature filter pills and sort controls (`Block order`, `Fee rate`, `Fee`, `Value`, `Size`).
 
 ### Address page
 
-The address with a copy button, its type, transaction count, then **balance**, **total
-received** and **total sent**. Below that, its **transactions, newest first**, 25 a page,
-with the block each one was confirmed in and the **change** it made to the balance, green for
-money in and red for money out. A transaction the node could not return still shows its
-height and amount, because those are the index's own.
+The address hero pairs the copyable address and summary cards (type, transaction count, unspent outputs, **balance**, **total received**, **total sent**) with a **scannable BIP21 QR code** generated locally with zero dependencies. When the local address index has at least two historical checkpoints, a **Balance history** area chart plots the address's confirmed BTC balance over block height. Below that, transactions list newest first with **All / Received (+) / Sent (−)** filter pills and one-click **Export CSV**, followed by unspent outputs when available.
+
+### Mining Pool & Multi-Node Parity
+
+- **Mining Pool page (`#explorer/pool/<name>`)**: click any miner badge or search a pool name to see blocks mined in the recent window, observed share %, coinbase tags, total and average fees earned, average weight & median feerate, and a table of recent attributed blocks.
+- **Multi-Node Parity Check**: on any Block or Transaction page when two or more nodes are configured (such as Bitcoin Core alongside `bmc`), click **compare nodes** to query every node simultaneously and verify hash/confirmation/size/fee agreement alongside per-node RPC latency.
 
 **Where this comes from.** Bitcoin Core has **no address index at any setting** — the RPCs an
 explorer would ask (`getaddressbalance`, `getaddresstxids`) belong to insight-style forks, and
