@@ -572,7 +572,7 @@ export function render() {
   }
 }
 
-const helpers = { api, toast, setText, canvas, renderFeed, state, fmt: F, nextBlock: nextBlockDetail, mempoolDetail: mempoolDetail,
+const helpers = { api, toast, setText, canvas, renderFeed, applyDataSizes, state, fmt: F, nextBlock: nextBlockDetail, mempoolDetail: mempoolDetail,
   // paint/resetCanvas are exposed so panels never call charts.empty() directly:
   // a missing sample must mark a chart stale, never erase it.
   charts: { lineChart, histogram, scatter, meter, stackedBars, paint, resetCanvas, COL },

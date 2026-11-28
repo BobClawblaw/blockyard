@@ -8,7 +8,7 @@ import { RpcClient, displayUrl, shortPath } from '../rpc/client.js';
 import { SERIES } from '../store/history.js';
 import { randomPassword } from '../auth/users.js';
 import { formatEta, formatBytes } from '../util/fmt.js';
-import { xSearch, xTx, xBlock, xAddress } from './explorer.js';
+import { xSearch, xTx, xBlock, xAddress, xPool, xCompare } from './explorer.js';
 import { mapSet } from './vtiles.js';
 
 // Dollar figures for the explorer: a spot price if one is at hand within 1.5 s -- never a slower
@@ -533,6 +533,8 @@ export const routes = [
   { method: 'GET', path: '/api/x/tx', auth: 'any', handler: async (ctx, app) => withUsd(app, await xTx(pickNode(ctx, app), ctx.query)) },
   { method: 'GET', path: '/api/x/block', auth: 'any', handler: async (ctx, app) => withUsd(app, await xBlock(pickNode(ctx, app), ctx.query)) },
   { method: 'GET', path: '/api/x/address', auth: 'any', handler: async (ctx, app) => withUsd(app, await xAddress(pickNode(ctx, app), ctx.query)) },
+  { method: 'GET', path: '/api/x/pool', auth: 'any', handler: async (ctx, app) => withUsd(app, xPool(pickNode(ctx, app), ctx.query)) },
+  { method: 'GET', path: '/api/x/compare', auth: 'any', handler: (ctx, app) => xCompare(app.monitors?.values?.() ?? [], ctx.query) },
   // Exchange prices (server/collect/markets.js). Asking is what keeps the feed polling.
   {
     method: 'GET', path: '/api/markets', auth: 'any',

@@ -66,19 +66,120 @@ const sat = (btc) => (Number.isFinite(btc) ? Math.round(btc * 1e8) : null);
 const addrOf = (spk) => spk?.address ?? spk?.addresses?.[0] ?? spk?.desc?.match(/^addr\(([^)]+)\)/)?.[1] ?? null;
 const pageOf = (q) => Math.max(0, Math.min(1_000_000, Math.floor(Number(q?.page) || 0)));
 
+/** Safely decode an OP_RETURN scriptPubKey hex into printable UTF-8/ASCII text, or null. */
+export function decodeOpReturn(hex, asm = '') {
+  try {
+    let payloadHex = null;
+    if (typeof asm === 'string' && asm.startsWith('OP_RETURN ')) {
+      payloadHex = asm.slice('OP_RETURN '.length).trim().split(/\s+/).filter((t) => /^[0-9a-fA-F]+$/.test(t) && t.length % 2 === 0).join('');
+    }
+    if (!payloadHex && typeof hex === 'string' && hex.startsWith('6a') && hex.length > 4) {
+      let i = 2;
+      const op = parseInt(hex.slice(i, i + 2), 16);
+      if (op >= 1 && op <= 75) { i += 2; payloadHex = hex.slice(i, i + op * 2); }
+      else if (op === 0x4c) { const len = parseInt(hex.slice(i + 2, i + 4), 16); payloadHex = hex.slice(i + 4, i + 4 + len * 2); }
+      else if (op === 0x4d) { const len = parseInt(hex.slice(i + 4, i + 6) + hex.slice(i + 2, i + 4), 16); payloadHex = hex.slice(i + 6, i + 6 + len * 2); }
+    }
+    if (!payloadHex || payloadHex.length < 2) return null;
+    const buf = Buffer.from(payloadHex.slice(0, 512), 'hex');
+    const txt = buf.toString('utf8');
+    if (txt.includes('\uFFFD')) return null; // invalid UTF-8 sequence -> binary payload
+    // Printable text heuristic: at least 80% printable ASCII/UTF-8 characters
+    let printable = 0, ascii = 0;
+    for (const ch of txt) {
+      const c = ch.codePointAt(0);
+      if ((c >= 32 && c <= 126) || c === 9 || c === 10) { printable++; ascii++; }
+      else if (c >= 0xa0 && c <= 0x2ffff && c !== 0xfffd) printable++;
+    }
+    if (txt.length && printable / txt.length >= 0.8 && (ascii > 0 || txt.length >= 2)) {
+      return txt.replace(/[\x00-\x08\x0b-\x1f\x7f]/g, '·').trim() || null;
+    }
+    return null;
+  } catch { return null; }
+}
+
+/** Decode coinbase scriptSig hex to printable ASCII tag/graffiti. */
+export function decodeCoinbaseText(hex) {
+  if (typeof hex !== 'string' || hex.length < 2) return null;
+  try {
+    const buf = Buffer.from(hex.slice(0, 256), 'hex');
+    let out = '';
+    for (const b of buf) out += (b >= 32 && b <= 126) ? String.fromCharCode(b) : ' ';
+    const clean = out.replace(/\s+/g, ' ').trim();
+    return clean.length >= 2 ? clean : null;
+  } catch { return null; }
+}
+
+/** Interpret locktime honestly (anti-fee-sniping vs future block/time lock). */
+export function locktimeLabel(locktime, height = null) {
+  if (!Number.isFinite(locktime) || locktime === 0) return 'none';
+  if (locktime < 500_000_000) {
+    if (height != null && locktime <= height && height - locktime <= 10) return `block ${locktime.toLocaleString('en-US')} (anti-fee-sniping)`;
+    return `block ${locktime.toLocaleString('en-US')}`;
+  }
+  return `UTC ${new Date(locktime * 1000).toISOString().replace('T', ' ').slice(0, 16)}`;
+}
+
+/** Non-fabricating privacy & structural heuristics for a transaction. */
+export function txHeuristics(s) {
+  if (!s || s.coinbase) return null;
+  const inAddrs = new Set(s.vin.map((v) => v.address).filter(Boolean));
+  const outAddrs = s.vout.map((o) => o.address).filter(Boolean);
+  const addressReuse = outAddrs.some((a) => inAddrs.has(a));
+  const dustOutputs = s.vout.filter((o) => o.type !== 'nulldata' && o.value != null && o.value > 0 && o.value <= 546).length;
+  const batchPayment = s.vout.filter((o) => o.type !== 'nulldata').length >= 5 && s.vin.length <= 3;
+  // Simple round-number / script-type change output guess for 2-output spend transactions
+  let changeGuess = null;
+  const spendOuts = s.vout.filter((o) => o.type !== 'nulldata' && o.value != null);
+  if (spendOuts.length === 2 && s.vin.length >= 1) {
+    const isRound = (v) => v > 0 && (v % 100_000 === 0 || v % 10_000 === 0);
+    const r0 = isRound(spendOuts[0].value), r1 = isRound(spendOuts[1].value);
+    if (r0 !== r1) changeGuess = r0 ? spendOuts[1].n : spendOuts[0].n;
+    else {
+      const inTypes = new Set(s.vin.map((v) => v.type).filter(Boolean));
+      if (inTypes.size === 1) {
+        const t = [...inTypes][0];
+        const m0 = spendOuts[0].type === t, m1 = spendOuts[1].type === t;
+        if (m0 !== m1) changeGuess = m0 ? spendOuts[0].n : spendOuts[1].n;
+      }
+    }
+  }
+  const segwitSavingsPct = s.size > 0 && s.vsize > 0 && s.size > s.vsize
+    ? Math.round((1 - s.vsize / s.size) * 100)
+    : 0;
+  return { addressReuse, dustOutputs, batchPayment, changeGuess, segwitSavingsPct };
+}
+
 // One transaction as the pages use it. Pure: the verbose (verbosity 2) reply in, a summary out.
 export function txSummary(tx, height = null) {
   const vin = (tx?.vin ?? []).map((v) => (v.coinbase != null
-    ? { coinbase: true, sequence: v.sequence ?? null }
+    ? {
+      coinbase: true, sequence: v.sequence ?? null,
+      coinbaseHex: typeof v.coinbase === 'string' ? v.coinbase.slice(0, 256) : null,
+      coinbaseText: decodeCoinbaseText(v.coinbase),
+    }
     : {
       txid: v.txid ?? null, vout: v.vout ?? null, sequence: v.sequence ?? null,
       value: sat(v.prevout?.value), address: addrOf(v.prevout?.scriptPubKey),
       type: v.prevout?.scriptPubKey?.type ?? null, height: v.prevout?.height ?? null,
       witness: Array.isArray(v.txinwitness) && v.txinwitness.length > 0,
+      witnessCount: Array.isArray(v.txinwitness) ? v.txinwitness.length : 0,
+      witnessPreview: Array.isArray(v.txinwitness) ? v.txinwitness.slice(0, 4).map((w) => String(w).slice(0, 140)) : [],
+      scriptSigAsm: v.scriptSig?.asm ? String(v.scriptSig.asm).slice(0, 240) : null,
+      taprootPath: v.prevout?.scriptPubKey?.type === 'witness_v1_taproot' && Array.isArray(v.txinwitness)
+        ? (v.txinwitness.length === 1 ? 'key-path' : v.txinwitness.length >= 2 ? 'script-path' : null)
+        : null,
     }));
-  const vout = (tx?.vout ?? []).map((o) => ({
-    n: o.n ?? null, value: sat(o.value), address: addrOf(o.scriptPubKey), type: o.scriptPubKey?.type ?? null, spentBy: null,
-  }));
+  const vout = (tx?.vout ?? []).map((o) => {
+    const spk = o.scriptPubKey ?? {};
+    const type = spk.type ?? null;
+    return {
+      n: o.n ?? null, value: sat(o.value), address: addrOf(spk), type, spentBy: null,
+      scriptAsm: spk.asm ? String(spk.asm).slice(0, 240) : null,
+      scriptHex: spk.hex ? String(spk.hex).slice(0, 200) : null,
+      opReturnText: type === 'nulldata' ? decodeOpReturn(spk.hex, spk.asm) : null,
+    };
+  });
   const coinbase = vin.length > 0 && vin[0].coinbase === true;
   const known = vin.every((v) => v.coinbase || v.value != null);
   const inSat = coinbase || !known ? null : vin.reduce((a, v) => a + v.value, 0);
@@ -92,13 +193,16 @@ export function txSummary(tx, height = null) {
   if (!coinbase && vin.length >= 5 && vout.length <= 2) features.push('consolidation');
   if (vout.some((o) => o.type === 'nulldata')) features.push('op_return');
   const confirmations = tx?.confirmations ?? 0;
-  return {
+  const out = {
     txid: tx?.txid ?? null, hash: tx?.hash ?? null, version: tx?.version ?? null, locktime: tx?.locktime ?? null,
+    locktimeInfo: locktimeLabel(tx?.locktime, height),
     size: tx?.size ?? null, vsize, weight: tx?.weight ?? null,
     fee, feerate: fee != null && vsize ? Math.round((fee / vsize) * 100) / 100 : null,
     coinbase, inSat, outSat, vin, vout, features,
     blockhash: tx?.blockhash ?? null, confirmations, time: tx?.blocktime ?? tx?.time ?? null, height,
   };
+  out.heuristics = txHeuristics(out);
+  return out;
 }
 
 // the row a block or address page lists
@@ -131,9 +235,26 @@ async function fetchTxs(m, txids, blockhash, height, key) {
   return txids.map((t) => txCache.get(t) ?? fresh.get(t) ?? { txid: t, missing: true });
 }
 
+const SHORTCUTS = Object.freeze({
+  genesis: '0',
+  halving: '840000',
+  halving1: '210000',
+  halving2: '420000',
+  halving3: '630000',
+  halving4: '840000',
+  segwit: '481824',
+  taproot: '709632',
+});
+
 export async function xSearch(m, q) {
   const s = String(q?.q ?? '').trim();
-  if (!s) return bad('type a block height, a block hash, a transaction id or an address');
+  if (!s) return bad('type a block height, a block hash, a transaction id, an address or a pool name');
+  const lc = s.toLowerCase();
+  if (lc === 'tip' || lc === 'latest') {
+    const tip = m.state?.chainInfo?.blocks ?? m.state?.tip?.height ?? null;
+    if (tip != null) return { ok: true, type: 'block', id: String(tip) };
+  }
+  if (SHORTCUTS[lc]) return { ok: true, type: 'block', id: SHORTCUTS[lc] };
   if (/^\d{1,9}$/.test(s)) return { ok: true, type: 'block', id: s };
   if (HEX64.test(s)) {
     const [h] = await batch(m, [{ method: 'getblockheader', params: [s, true] }], `${m.id}:x:find:${s}`);
@@ -141,12 +262,13 @@ export async function xSearch(m, q) {
   }
   if (/^[A-Za-z0-9]{14,100}$/.test(s)) {
     const [va] = await batch(m, [{ method: 'validateaddress', params: [s] }], `${m.id}:x:find:${s}`);
-    // validateaddress works on every node (script parsing, no index), so a valid address still
-    // resolves -- but the page it lands on can only confirm the address, not list its history,
-    // wherever the node has no address index. The search says so rather than implying a hit.
     if (va.ok && va.result?.isvalid) return { ok: true, type: 'address', id: s };
   }
-  return bad(`nothing on this node matches "${s}"`, 'a height is digits; a block hash or txid is 64 hex characters; an address starts 1, 3 or bc1');
+  // Match a known mining pool name in the attributed window (e.g., "Foundry", "ViaBTC", "OCEAN")
+  const rows = [...(m.mining?.rows?.values?.() ?? [])];
+  const hit = rows.find((r) => (r.poolLabel ?? '').toLowerCase().includes(lc));
+  if (hit?.poolLabel) return { ok: true, type: 'pool', id: hit.poolLabel };
+  return bad(`nothing on this node matches "${s}"`, 'try a height, block hash, txid, address, pool name, or "tip" / "genesis" / "taproot"');
 }
 
 // AN UNCONFIRMED TRANSACTION HAS NO PREVOUTS IN ITS VERBOSE REPLY (operator, 2026-09-14, a mempool
@@ -174,6 +296,43 @@ async function fillPrevouts(m, tx, key) {
   return tx;
 }
 
+function mempoolInfoFor(m, txid, entry) {
+  if (!entry) return null;
+  const ancFee = Number.isFinite(entry.fees?.ancestor) ? sat(entry.fees.ancestor) : null;
+  const ancSize = Number.isFinite(entry.ancestorsize) && entry.ancestorsize > 0 ? entry.ancestorsize : null;
+  const descFee = Number.isFinite(entry.fees?.descendant) ? sat(entry.fees.descendant) : null;
+  const descSize = Number.isFinite(entry.descendantsize) && entry.descendantsize > 0 ? entry.descendantsize : null;
+  const chunkW = Number.isFinite(entry.chunkweight) && entry.chunkweight > 0 ? entry.chunkweight : null;
+  const chunkFee = Number.isFinite(entry.fees?.chunk) ? sat(entry.fees.chunk) : null;
+  const ancRate = ancFee != null && ancSize != null ? Math.round((ancFee / ancSize) * 100) / 100 : null;
+  const descRate = descFee != null && descSize != null ? Math.round((descFee / descSize) * 100) / 100 : null;
+  const effectiveFeerate = chunkFee != null && chunkW != null
+    ? Math.round((chunkFee / (chunkW / 4)) * 100) / 100
+    : (descRate != null && (entry.descendantcount ?? 0) > 1 && (ancRate == null || descRate > ancRate) ? descRate : ancRate);
+  let projectedBlock = null;
+  const tplTxs = m.poolTemplate?.transactions ?? m.poolTemplate?.cells ?? [];
+  if (tplTxs.some((t) => t.txid === txid)) {
+    projectedBlock = 0; // Next block being built
+  } else if (effectiveFeerate != null && Array.isArray(m.state?.projected)) {
+    const idx = m.state.projected.findIndex((b) => b.minRate != null && effectiveFeerate >= b.minRate);
+    if (idx >= 0) projectedBlock = idx + 1;
+  }
+  return {
+    firstSeen: entry.time ? entry.time * 1000 : null,
+    ancestorCount: entry.ancestorcount ?? null,
+    ancestorSize: ancSize,
+    ancestorFeeSat: ancFee,
+    descendantCount: entry.descendantcount ?? null,
+    descendantSize: descSize,
+    descendantFeeSat: descFee,
+    effectiveFeerate,
+    depends: Array.isArray(entry.depends) ? entry.depends.slice(0, 12) : [],
+    spentby: Array.isArray(entry.spentby) ? entry.spentby.slice(0, 12) : [],
+    bip125Replaceable: entry['bip125-replaceable'] ?? null,
+    projectedBlock,
+  };
+}
+
 export async function xTx(m, q) {
   const txid = String(q?.txid ?? '').trim().toLowerCase();
   if (!HEX64.test(txid)) return bad(`"${txid}" is not a 64-hex-character transaction id`);
@@ -183,16 +342,18 @@ export async function xTx(m, q) {
     return bad(msg, /not found|No such|information available/i.test(msg) ? 'not in this node\'s mempool or chain' : null);
   }
   const tx = await fillPrevouts(m, r.result, `${m.id}:x:txprev:${txid}`);
-  // one more turn: the block's height, and who spent each output
+  // one more turn: the block's height, who spent each output, and (for unconfirmed txs not in mempoolRaw) getmempoolentry
   const calls = [];
   if (tx.blockhash) calls.push({ method: 'getblockheader', params: [tx.blockhash, true] });
+  else if (!m.mempoolRaw?.[txid]) calls.push({ method: 'getmempoolentry', params: [txid] });
   const outs = (tx.vout ?? []).slice(0, 500).map((o) => ({ txid, vout: o.n }));
   if (outs.length) calls.push({ method: 'gettxspendingprevout', params: [outs] });
-  let height = null, spends = null;
+  let height = null, spends = null, mpEntry = !tx.blockhash ? (m.mempoolRaw?.[txid] ?? null) : null;
   for (const x of calls.length ? await batch(m, calls, `${m.id}:x:txmore:${txid}`) : []) {
     if (!x.ok) continue;
     if (x.method === 'getblockheader') height = x.result?.height ?? null;
     if (x.method === 'gettxspendingprevout') spends = x.result;
+    if (x.method === 'getmempoolentry') mpEntry = x.result;
   }
   const s = txSummary(tx, height);
   if (Array.isArray(spends)) {
@@ -201,13 +362,60 @@ export async function xTx(m, q) {
       if (o && sp.spendingtxid) o.spentBy = { txid: sp.spendingtxid, blockhash: sp.blockhash ?? null };
     }
   }
+  const blockMeta = height != null ? (m.state?.blocks?.recent ?? []).find((b) => b.height === height) : null;
   remember(txid, s);
-  return { ok: true, node: m.id, tx: s, tip: m.state?.chainInfo?.blocks ?? null, outputsShown: Math.min(s.vout.length, 500) };
+  return {
+    ok: true, node: m.id, tx: s,
+    mempool: !tx.blockhash ? mempoolInfoFor(m, txid, mpEntry) : null,
+    viaPeer: blockMeta?.viaPeer ?? null,
+    tip: m.state?.chainInfo?.blocks ?? null,
+    outputsShown: Math.min(s.vout.length, 500),
+  };
+}
+
+/** Compare a mined block's txids against the last local template assembled for this height. */
+export function auditBlock(txids, snapshot, actualFeeSat = null) {
+  if (!snapshot || !snapshot.byTxid?.size || !Array.isArray(txids) || txids.length < 2) return null;
+  const mined = new Set(txids.slice(1)); // exclude coinbase
+  let matchedCount = 0, matchedWeight = 0;
+  const unexpected = [];
+  for (const id of mined) {
+    const exp = snapshot.byTxid.get(id);
+    if (exp) {
+      matchedCount++;
+      matchedWeight += Number(exp.weight) || (Number(exp.vbytes ?? exp.vsize) || 0) * 4;
+    } else if (unexpected.length < 10) unexpected.push(id);
+  }
+  const missing = [];
+  for (const [id, info] of snapshot.byTxid.entries()) {
+    if (!mined.has(id)) missing.push({ txid: id, rate: info.rate, vbytes: info.vbytes, fee: info.fee });
+  }
+  missing.sort((a, b) => (b.rate ?? 0) - (a.rate ?? 0));
+  const expectedCount = snapshot.byTxid.size;
+  const matchPct = snapshot.totalWeight > 0 && matchedWeight > 0
+    ? Math.min(100, Math.round((matchedWeight / snapshot.totalWeight) * 1000) / 10)
+    : Math.round((matchedCount / Math.max(1, expectedCount)) * 1000) / 10;
+  const feeDeltaPct = snapshot.totalFee > 0 && actualFeeSat != null
+    ? Math.round(((actualFeeSat - snapshot.totalFee) / snapshot.totalFee) * 1000) / 10
+    : null;
+  return {
+    matchPct, expectedCount, minedCount: mined.size, matchedCount,
+    unexpectedCount: mined.size - matchedCount,
+    missingCount: missing.length,
+    unexpected,
+    missing: missing.slice(0, 10),
+    templateFeeSat: snapshot.totalFee,
+    actualFeeSat,
+    feeDeltaPct,
+    snapshotAt: snapshot.at,
+  };
 }
 
 export async function xBlock(m, q) {
   const id = String(q?.id ?? '').trim();
   const page = pageOf(q);
+  const sort = ['order', 'feerate', 'fee', 'vsize', 'value'].includes(q?.sort) ? q.sort : 'order';
+  const filter = ['all', 'segwit', 'taproot', 'rbf', 'op_return', 'consolidation'].includes(q?.filter) ? q.filter : 'all';
   let hash = id.toLowerCase();
   if (/^\d{1,9}$/.test(id)) {
     const [r] = await batch(m, [{ method: 'getblockhash', params: [Number(id)] }], `${m.id}:x:bh:${id}`);
@@ -219,8 +427,41 @@ export async function xBlock(m, q) {
   const blk = b.result;
   const txids = Array.isArray(blk.tx) ? blk.tx : [];
   const slice = txids.slice(page * PAGE, page * PAGE + PAGE);
-  const txs = (await fetchTxs(m, slice, blk.hash ?? hash, blk.height ?? null, `${m.id}:x:btx:${hash}:${page}`)).map(brief);
+  let txs = (await fetchTxs(m, slice, blk.hash ?? hash, blk.height ?? null, `${m.id}:x:btx:${hash}:${page}`)).map(brief);
+  const pageCells = txs.filter((t) => !t.missing && t.vsize > 0).map((t) => ({
+    txid: t.txid, vbytes: t.vsize, rate: t.coinbase ? 0 : (t.feerate ?? 0), features: t.features ?? [], coinbase: !!t.coinbase,
+  }));
+  if (filter !== 'all') txs = txs.filter((t) => !t.missing && (t.features ?? []).includes(filter));
+  if (sort !== 'order') {
+    const keyFn = sort === 'feerate' ? (t) => t.feerate ?? -1 : sort === 'fee' ? (t) => t.fee ?? -1 : sort === 'vsize' ? (t) => t.vsize ?? -1 : (t) => t.outSat ?? -1;
+    txs = txs.slice().sort((a, b2) => keyFn(b2) - keyFn(a));
+  }
   const row = m.mining?.rows?.get?.(blk.height) ?? null;
+  const snap = blk.height != null ? (m.templateSnapshots?.get?.(blk.height) ?? null) : null;
+  const audit = snap ? auditBlock(txids, snap, st.ok ? st.result?.totalfee ?? null : null) : null;
+  // Build rich Block-Space cells: prefer matched snapshot cells (up to 400 real mined txs) when
+  // available so the 3D/2D X-Ray visualizer shows the whole block; fall back to decoded page txs.
+  let visual = pageCells;
+  let visualScope = 'page';
+  if (snap?.byTxid?.size) {
+    const minedSet = new Set(txids.slice(1));
+    const pageById = new Map(pageCells.map((c) => [c.txid, c]));
+    const matched = [];
+    for (const [tid, info] of snap.byTxid.entries()) {
+      if (!minedSet.has(tid)) continue;
+      const p = pageById.get(tid);
+      matched.push({ txid: tid, vbytes: info.vbytes, rate: info.rate ?? 0, features: p?.features ?? [], unexpected: false });
+    }
+    for (const c of pageCells) {
+      if (!c.coinbase && !snap.byTxid.has(c.txid)) matched.push({ ...c, unexpected: true });
+    }
+    if (matched.length > pageCells.length) {
+      matched.sort((a, b2) => (b2.rate ?? 0) - (a.rate ?? 0));
+      visual = matched.slice(0, 400);
+      visualScope = 'block';
+    }
+  }
+  const blockMeta = blk.height != null ? (m.state?.blocks?.recent ?? []).find((r) => r.height === blk.height) : null;
   return {
     ok: true, node: m.id,
     block: {
@@ -232,6 +473,11 @@ export async function xBlock(m, q) {
     },
     stats: st.ok ? st.result : null,
     pool: row ? { label: row.poolLabel ?? null, tag: row.tagText ?? null } : null,
+    viaPeer: blockMeta?.viaPeer ?? null,
+    audit,
+    visual,
+    visualScope,
+    sort, filter,
     page, pages: Math.max(1, Math.ceil(txids.length / PAGE)), txs,
     tip: m.state?.chainInfo?.blocks ?? null,
   };
@@ -347,6 +593,7 @@ async function addressFromIndex(m0, addr, page, store, live = null) {
     // received and sent are sums of each transaction's NET for this address (see IndexStore)
     balance: { balance: sum.balance, received: sum.received, utxos: utxos ? utxos.length : null },
     utxos, utxoNote: listable ? null : `not listed for an address with more than ${UTXO_MAX_TXS} transactions`,
+    history: sum.history ?? [],
     txCount: sum.txCount,
     // `tip` is how far the index reaches: the base, its layers and a follower's live tail together
     index: {
@@ -413,6 +660,86 @@ export async function xAddress(m, q) {
     localIndexError: local?.error ?? null,
     // ...and one the server is building right now says how far it has got
     indexBuilding: local?.building ? { ...local.building } : null,
+    history: [],
     page, pages: indexed ? Math.max(1, Math.ceil(txids.length / PAGE)) : 1, txs, tip: m.state?.chainInfo?.blocks ?? null,
   };
+}
+
+/** Dedicated miner / pool view from the monitor's attributed window (zero RPC cost). */
+export function xPool(m, q) {
+  const name = String(q?.name ?? '').trim();
+  if (!name) return bad('specify a mining pool name');
+  const all = [...(m.mining?.rows?.values?.() ?? [])].sort((a, b) => b.height - a.height);
+  const lc = name.toLowerCase();
+  const mine = all.filter((r) => (r.poolLabel ?? r.tagText ?? '').toLowerCase() === lc);
+  if (!mine.length) return bad(`no recent blocks attributed to "${name}"`, 'pool views cover the attributed window held by this monitor');
+  const totalBlocks = all.length;
+  const fees = mine.map((r) => r.totalfee).filter(Number.isFinite);
+  const weights = mine.map((r) => r.weight).filter(Number.isFinite);
+  const meds = mine.map((r) => r.medianFeerate).filter(Number.isFinite);
+  const tags = [...new Set(mine.map((r) => r.tagText).filter(Boolean))].slice(0, 10);
+  const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
+  return {
+    ok: true, node: m.id,
+    pool: {
+      name: mine[0].poolLabel ?? name,
+      blocks: mine.length,
+      windowBlocks: totalBlocks,
+      sharePct: totalBlocks ? Math.round((mine.length / totalBlocks) * 1000) / 10 : null,
+      avgFeeSat: avg(fees) != null ? Math.round(avg(fees)) : null,
+      totalFeeSat: fees.reduce((a, b) => a + b, 0),
+      avgWeight: avg(weights) != null ? Math.round(avg(weights)) : null,
+      avgMedianFeerate: avg(meds) != null ? Math.round(avg(meds) * 100) / 100 : null,
+      tags,
+    },
+    recent: mine.slice(0, 50).map((r) => ({
+      height: r.height, hash: r.hash ?? null, time: r.time ?? null,
+      txs: r.txs ?? null, size: r.size ?? null, weight: r.weight ?? null,
+      totalfee: r.totalfee ?? null, medianFeerate: r.medianFeerate ?? null, tag: r.tagText ?? null,
+    })),
+    tip: m.state?.chainInfo?.blocks ?? null,
+  };
+}
+
+/** Multi-node parity check (e.g. Core vs Bitcoin Machine Code) for a block or transaction. */
+export async function xCompare(monitors, q) {
+  const kind = q?.kind === 'tx' ? 'tx' : 'block';
+  const id = String(q?.id ?? '').trim();
+  if (!id) return bad('missing id to compare');
+  const list = monitors instanceof Map ? [...monitors.values()] : [...(monitors ?? [])];
+  if (list.length < 2) return bad('only one node is configured', 'configure two or more nodes (e.g. Core and bmc) to compare parity');
+  const results = await Promise.all(list.map(async (m) => {
+    const t0 = Date.now();
+    try {
+      if (kind === 'block') {
+        let hash = id.toLowerCase();
+        if (/^\d{1,9}$/.test(id)) {
+          const [rh] = await batch(m, [{ method: 'getblockhash', params: [Number(id)] }], `${m.id}:cmp:bh:${id}`);
+          if (!rh.ok) return { id: m.id, label: m.label, ok: false, ms: Date.now() - t0, error: rh.error?.message ?? 'missing' };
+          hash = rh.result;
+        }
+        const [hdr, st] = await batch(m, [{ method: 'getblockheader', params: [hash, true] }, { method: 'getblockstats', params: [hash] }], `${m.id}:cmp:b:${hash}`);
+        if (!hdr.ok || !hdr.result) return { id: m.id, label: m.label, ok: false, ms: Date.now() - t0, error: hdr.error?.message ?? 'missing' };
+        return {
+          id: m.id, label: m.label, ok: true, ms: Date.now() - t0,
+          hash: hdr.result.hash, height: hdr.result.height, confirmations: hdr.result.confirmations,
+          nTx: hdr.result.nTx, totalfee: st.ok ? st.result?.totalfee ?? null : null,
+        };
+      }
+      const [tx] = await batch(m, [{ method: 'getrawtransaction', params: [id.toLowerCase(), 2] }], `${m.id}:cmp:tx:${id}`);
+      if (!tx.ok || !tx.result) return { id: m.id, label: m.label, ok: false, ms: Date.now() - t0, error: tx.error?.message ?? 'not found' };
+      return {
+        id: m.id, label: m.label, ok: true, ms: Date.now() - t0,
+        confirmations: tx.result.confirmations ?? 0, blockhash: tx.result.blockhash ?? null,
+        vsize: tx.result.vsize ?? null, feeSat: Number.isFinite(tx.result.fee) ? sat(tx.result.fee) : null,
+      };
+    } catch (err) {
+      return { id: m.id, label: m.label, ok: false, ms: Date.now() - t0, error: err.message };
+    }
+  }));
+  const okOnes = results.filter((r) => r.ok);
+  const agreed = okOnes.length >= 2 && (kind === 'block'
+    ? okOnes.every((r) => r.hash === okOnes[0].hash && r.nTx === okOnes[0].nTx)
+    : okOnes.every((r) => r.blockhash === okOnes[0].blockhash && r.vsize === okOnes[0].vsize));
+  return { ok: true, kind, id, agreed, nodes: results };
 }

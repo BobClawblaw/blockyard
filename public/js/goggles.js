@@ -870,17 +870,34 @@ function bindTreemapHover(canvas) {
       if (mx >= rect.x && mx <= rect.x + rect.w && my >= rect.y && my <= rect.y + rect.h) { hit = rect; break; }
     }
     if (canvas.__view) canvas.__view.hover = hit ?? null;
+    if (canvas.style) canvas.style.cursor = hit && !hit.aggregate && /^[0-9a-f]{64}$/i.test(String(hit.txid ?? '')) ? 'pointer' : '';
     const el = canvas.parentElement?.querySelector('.goggles-tip');
     if (!hit) { el?.classList.add('hidden'); return; }
     if (!el) return;
     el.classList.remove('hidden');
     el.textContent = hit.aggregate
       ? `${hit.aggregate} more transactions · ${Math.round(hit.vbytes / 1000)}k vB · weighted mean ${hit.rate} sat/vB (aggregated so the block stays whole)`
-      : `${(hit.txid ?? '').slice(0, 16)}… · ${hit.vbytes} vB · ${hit.rate} sat/vB`;
+      : (hit.label || `${(hit.txid ?? '').slice(0, 16)}… · ${hit.vbytes} vB · ${hit.rate} sat/vB`);
   };
   canvas.addEventListener('mousemove', show);
   canvas.addEventListener('mouseleave', () => {
     if (canvas.__view) canvas.__view.hover = null;
+    if (canvas.style) canvas.style.cursor = '';
     canvas.parentElement?.querySelector('.goggles-tip')?.classList.add('hidden');
+  });
+  canvas.addEventListener('click', (ev) => {
+    const map = canvas.__rects;
+    if (!map || !globalThis.location) return;
+    const r = canvas.getBoundingClientRect();
+    const mx = ev.clientX - r.left;
+    const my = ev.clientY - r.top;
+    for (const rect of map.values()) {
+      if (mx >= rect.x && mx <= rect.x + rect.w && my >= rect.y && my <= rect.y + rect.h) {
+        if (!rect.aggregate && /^[0-9a-f]{64}$/i.test(String(rect.txid ?? ''))) {
+          globalThis.location.hash = `#explorer/tx/${String(rect.txid).toLowerCase()}`;
+        }
+        break;
+      }
+    }
   });
 }

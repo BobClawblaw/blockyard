@@ -138,6 +138,8 @@ export class NodeMonitor extends EventEmitter {
     // own template (0.03% apart on fees).
     this.nextBlock = null;
     this.nextBlockAt = 0;
+    // Recent next-block templates keyed by height, for the Explorer's Block Audit (template vs mined)
+    this.templateSnapshots = new Map();
     // The verbose mempool the pool tier last read, and when. The block being built is assembled
     // from it (gbt.js) rather than asked for, so the template is exactly as fresh as this is.
     this.mempoolRaw = null;
@@ -377,6 +379,22 @@ export class NodeMonitor extends EventEmitter {
     // assembled once here and shared, keyed on the read it was made from (`poolTemplateAt`).
     this.poolTemplate = this.assembleTemplate(raw, at);
     this.poolTemplateAt = at;
+    // Snapshot the template for Block Audit (Explorer): compare what we expected miners to build
+    // against what actually landed at this height. Bounded to 32 heights.
+    if (this.poolTemplate?.height != null && Array.isArray(this.poolTemplate.transactions) && this.poolTemplate.transactions.length) {
+      const txs = this.poolTemplate.transactions;
+      const byTxid = new Map();
+      let totalFee = 0, totalWeight = 0;
+      for (const t of txs) {
+        const vb = Math.max(1, (t.weight ?? 0) / 4);
+        const rate = Number.isFinite(t.fee) ? Math.round((t.fee / vb) * 100) / 100 : null;
+        byTxid.set(t.txid, { txid: t.txid, fee: t.fee ?? 0, weight: t.weight ?? 0, vbytes: Math.ceil(vb), rate });
+        totalFee += t.fee ?? 0;
+        totalWeight += t.weight ?? 0;
+      }
+      this.templateSnapshots.set(this.poolTemplate.height, { at, height: this.poolTemplate.height, byTxid, totalFee, totalWeight, count: txs.length });
+      if (this.templateSnapshots.size > 32) this.templateSnapshots.delete(this.templateSnapshots.keys().next().value);
+    }
     this.mempoolDense = denseBlock(raw, { template: this.poolTemplate });   // Viewer Mode 2; not part of the snapshot
     // THE TEMPLATE'S INPUT (2026-09-13). The block being built is assembled from this map rather than
     // bought with a getblocktemplate call, so it is kept until it is replaced. Held on the monitor, never

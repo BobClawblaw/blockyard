@@ -161,16 +161,40 @@ export class IndexStore {
       keep = Math.min(keep, n);
     }
     const ring = Buffer.allocUnsafe(Math.max(1, keep) * ROW);
+    // Chronological balance checkpoints (up to 120 points) for the Address page's Balance Over Time
+    // chart — collected in the same single scan with zero extra disk I/O.
+    const HISTORY_MAX = 120;
+    const history = [];
+    let stride = 1;
     this.forEachRow(key, (buf, at) => {
       if (above(buf, at)) { postTip++; return; }
+      const height = buf.readUIntBE(at + 8, 3);
       const hi = buf.readInt32BE(at + 13), lo = buf.readUInt32BE(at + 17);
       const v = hi * 4294967296 + lo;
       txCount++; balance += v; if (v > 0) received += v; else sent -= v;
+      if (txCount % stride === 0 || txCount === 1) {
+        if (history.length && history[history.length - 1].height === height) history[history.length - 1].balance = balance;
+        else history.push({ height, balance });
+        if (history.length > HISTORY_MAX) {
+          // thin by 2x while keeping the first and newest checkpoints
+          const thinned = [];
+          for (let i = 0; i < history.length; i += 2) thinned.push(history[i]);
+          if (thinned[thinned.length - 1] !== history[history.length - 1]) thinned.push(history[history.length - 1]);
+          history.length = 0;
+          history.push(...thinned);
+          stride *= 2;
+        }
+      }
       if (keep > 0) buf.copy(ring, ((txCount - 1) % keep) * ROW, at, at + ROW);
     });
     const recent = [];
     for (let k = skip; k < Math.min(keep, txCount); k++) recent.push(readRow(ring, ((((txCount - 1 - k) % keep) + keep) % keep) * ROW));
-    return { txCount, balance, received, sent, recent, postTip };
+    if (txCount > 0 && recent.length > 0 && (!history.length || history[history.length - 1].balance !== balance)) {
+      const lastH = recent[0].height;
+      if (history.length && history[history.length - 1].height === lastH) history[history.length - 1].balance = balance;
+      else history.push({ height: lastH, balance });
+    }
+    return { txCount, balance, received, sent, recent, postTip, history };
   }
 
   summary(script, opts) { return this.summaryForKey(scriptKey(script), opts); }

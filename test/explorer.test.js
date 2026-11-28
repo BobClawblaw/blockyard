@@ -3,10 +3,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { txSummary, xTx, xBlock, xAddress, xSearch, PAGE, _resetCache, _setClock, INDEX_RECHECK_MS } from '../server/http/explorer.js';
+import {
+  txSummary, xTx, xBlock, xAddress, xSearch, xPool, xCompare,
+  decodeOpReturn, decodeCoinbaseText, locktimeLabel, txHeuristics, auditBlock,
+  PAGE, _resetCache, _setClock, INDEX_RECHECK_MS,
+} from '../server/http/explorer.js';
 import { addressToScript } from '../server/chain/tx.js';
 import { scriptKey } from '../server/chain/index/rows.js';
-import { parseRoute, blockHtml, txHtml, addressHtml, homeHtml, errorHtml } from '../public/js/explorer.js';
+import { parseRoute, blockHtml, txHtml, addressHtml, homeHtml, poolHtml, compareHtml, errorHtml } from '../public/js/explorer.js';
 import * as fmt from '../public/js/fmt.js';
 
 const H = (c) => c.repeat(64);
@@ -407,7 +411,7 @@ test('the page renderers link everything and escape what the chain wrote', async
 
 test('the explorer is wired: routes, a nav tab, a page section and a render case', () => {
   const api = readFileSync(new URL('../server/http/api.js', import.meta.url), 'utf8');
-  for (const p of ['search', 'tx', 'block', 'address']) assert.match(api, new RegExp(`path: '/api/x/${p}'`));
+  for (const p of ['search', 'tx', 'block', 'address', 'pool', 'compare']) assert.match(api, new RegExp(`path: '/api/x/${p}'`));
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   assert.match(html, /<button data-page="explorer" role="menuitem">Explorer<kbd>6<\/kbd>/, "an item of the Explore menu, shortcut 6 (the menu bar, 2026-10-13)");
   assert.match(html, /id="xSearch"/);
@@ -582,4 +586,180 @@ test('WHILE THE SERVER BUILDS THE INDEX the address page says so, with the progr
     assert.doesNotMatch(html, /keeps <b>no address index<\/b>/, 'not that there is none');
   } finally { registerIndexBuild('/nowhere/index-being-built', null); }
   assert.equal(indexBuildStatus('/nowhere/index-being-built'), null, 'and it is gone when the build is');
+});
+
+test('OP_RETURN, coinbase graffiti, locktime and transaction heuristics decode cleanly', () => {
+  const msg = Buffer.from('BlockYard rocks').toString('hex');
+  const opHex = `6a${Buffer.from([msg.length / 2]).toString('hex')}${msg}`;
+  assert.equal(decodeOpReturn(opHex), 'BlockYard rocks');
+  assert.equal(decodeOpReturn('6a04deadbeef'), null, 'non-printable binary returns null instead of garbage');
+  assert.equal(decodeCoinbaseText(Buffer.from('\x03\x01\x02/Foundry USA Pool/').toString('hex')), '/Foundry USA Pool/');
+  assert.equal(locktimeLabel(0), 'none');
+  assert.match(locktimeLabel(840_000, 840_010), /block 840,000 \(anti-fee-sniping\)/);
+  assert.match(locktimeLabel(1_700_000_000), /UTC 2023-/);
+
+  const tx = txSummary({
+    txid: TXA, size: 300, vsize: 150, weight: 600, fee: 0.000015,
+    vin: [{ txid: TXB, vout: 0, sequence: 0xfffffffd, txinwitness: ['aa', 'bb'], prevout: { value: 0.015, scriptPubKey: { type: 'witness_v1_taproot', address: 'bc1psender' } } }],
+    vout: [
+      { n: 0, value: 0.01, scriptPubKey: { type: 'witness_v0_keyhash', address: 'bc1qpayee' } },
+      { n: 1, value: 0.004985, scriptPubKey: { type: 'witness_v1_taproot', address: 'bc1pchange' } },
+    ],
+  }, 100);
+  assert.equal(tx.heuristics.segwitSavingsPct, 50);
+  assert.equal(tx.heuristics.changeGuess, 1, 'non-round output matching input script type is flagged as likely change');
+  assert.equal(tx.vin[0].taprootPath, 'script-path');
+  assert.equal(txHeuristics({
+    coinbase: false, size: 200, vsize: 200,
+    vin: [{ address: 'bc1qa', type: 'witness_v0_keyhash' }],
+    vout: [{ n: 0, value: 546, address: 'bc1qa', type: 'witness_v0_keyhash' }, { n: 1, value: 1000, address: 'bc1qb' }, { n: 2, value: 1000, address: 'bc1qc' }, { n: 3, value: 1000, address: 'bc1qd' }, { n: 4, value: 1000, address: 'bc1qe' }],
+  }).addressReuse, true);
+});
+
+test('auditBlock measures template match, unexpected txs, omitted high-fee txs, and fee delta', () => {
+  const tx1 = H('1'), tx2 = H('2'), tx3 = H('3'), tx4 = H('4');
+  const snap = {
+    at: 1000, height: 101, totalFee: 10_000, totalWeight: 4400, count: 2,
+    byTxid: new Map([
+      [tx1, { rate: 10, fee: 6000, vbytes: 550, weight: 2200 }],
+      [tx2, { rate: 8, fee: 4000, vbytes: 550, weight: 2200 }],
+    ]),
+  };
+  const a = auditBlock([tx4, tx1, tx3], snap, 12_000);
+  assert.equal(a.matchedCount, 1);
+  assert.equal(a.expectedCount, 2);
+  assert.equal(a.matchPct, 50);
+  assert.deepEqual(a.unexpected, [tx3]);
+  assert.equal(a.missing.length, 1);
+  assert.equal(a.missing[0].txid, tx2);
+  assert.equal(a.feeDeltaPct, 20);
+});
+
+test('xSearch resolves shortcuts (tip, genesis, halving4, taproot) and mining pool names', async () => {
+  const m = fakeNode(() => { throw new Error('should not hit rpc'); });
+  m.mining.rows.set(99, { poolLabel: 'Foundry USA' });
+  assert.deepEqual(await xSearch(m, { q: 'tip' }), { ok: true, type: 'block', id: '100' });
+  assert.deepEqual(await xSearch(m, { q: 'genesis' }), { ok: true, type: 'block', id: '0' });
+  assert.deepEqual(await xSearch(m, { q: 'halving4' }), { ok: true, type: 'block', id: '840000' });
+  assert.deepEqual(await xSearch(m, { q: 'taproot' }), { ok: true, type: 'block', id: '709632' });
+  assert.deepEqual(await xSearch(m, { q: 'foundry' }), { ok: true, type: 'pool', id: 'Foundry USA' });
+  assert.deepEqual(parseRoute('pool/Foundry%20USA'), { kind: 'pool', id: 'Foundry USA' });
+});
+
+test('xTx enriches unconfirmed transactions with mempool ETA, CPFP effective rate, and parent/child links', async () => {
+  _resetCache();
+  const unconf = rawTx(TXA, { confirmations: 0, blockhash: undefined, blocktime: undefined });
+  const m = fakeNode((c) => {
+    if (c.method === 'getrawtransaction' && c.params[0] === TXA) return unconf;
+    if (c.method === 'getrawtransaction' && c.params[0] === TXB) return { txid: TXB, vout: [{ n: 0, value: 0.0005, scriptPubKey: { address: 'bc1qsenderexample', type: 'witness_v0_keyhash' } }, { n: 1, value: 0.00052, scriptPubKey: { address: 'bc1psenderexample', type: 'witness_v1_taproot' } }] };
+    if (c.method === 'gettxspendingprevout') return [];
+    throw new Error(c.method);
+  });
+  m.mempoolRaw = {
+    [TXA]: {
+      vsize: 200, time: 1_700_000_000, 'bip125-replaceable': true,
+      fees: { base: 0.00002, ancestor: 0.00006, descendant: 0.00009 },
+      ancestorcount: 2, ancestorsize: 400, descendantcount: 2, descendantsize: 300,
+      depends: [TXB], spentby: [H('d')],
+    },
+  };
+  m.poolTemplate = { cells: [{ txid: TXA, rate: 15, vbytes: 200 }] };
+  const d = await xTx(m, { txid: TXA });
+  assert.equal(d.ok, true);
+  assert.equal(d.mempool.projectedBlock, 0, 'in current block template');
+  assert.equal(d.mempool.effectiveFeerate, 30, 'descendant package boosts effective rate to 30 sat/vB');
+  assert.deepEqual(d.mempool.depends, [TXB]);
+  assert.deepEqual(d.mempool.spentby, [H('d')]);
+  const html = txHtml(d, fmt, { txDetails: true, multiNode: true });
+  assert.match(html, /Next block \(in current template\)/);
+  assert.match(html, /effective CPFP rate/);
+  assert.match(html, /data-io="in-0"/);
+  assert.match(html, /data-tx-json="1"/);
+  assert.match(html, /data-xcmp="tx:/);
+  assert.doesNotMatch(html, /style="/);
+});
+
+test('xBlock supports sort, filter, template audit, and visual X-Ray cells', async () => {
+  _resetCache();
+  const txCb = H('0'), txHigh = H('1'), txLow = H('2');
+  const m = fakeNode((c) => {
+    if (c.method === 'getblockhash') return BLK;
+    if (c.method === 'getblock') return { hash: BLK, height: 98, time: 1_700_000_000, size: 1_200_000, strippedsize: 800_000, weight: 3_600_000, nTx: 3, tx: [txCb, txLow, txHigh], confirmations: 3 };
+    if (c.method === 'getblockstats') return { totalfee: 50_000, subsidy: 312_500_000, minfeerate: 2, maxfeerate: 50, feerate_percentiles: [2, 5, 10, 25, 50] };
+    if (c.method === 'getrawtransaction' && c.params[0] === txCb) return { txid: txCb, vsize: 180, vin: [{ coinbase: '03aa' }], vout: [{ n: 0, value: 3.125, scriptPubKey: { address: 'bc1qminer' } }] };
+    if (c.method === 'getrawtransaction' && c.params[0] === txLow) return rawTx(txLow, { fee: 0.000004, vsize: 200 });
+    if (c.method === 'getrawtransaction' && c.params[0] === txHigh) return rawTx(txHigh, { fee: 0.0001, vsize: 200 });
+    throw new Error(c.method);
+  });
+  m.templateSnapshots = new Map([[98, {
+    at: 1000, height: 98, totalFee: 40_000, totalWeight: 800, count: 1,
+    byTxid: new Map([[txHigh, { rate: 50, fee: 10_000, vbytes: 200, weight: 800 }]]),
+  }]]);
+  const d = await xBlock(m, { id: '98', sort: 'feerate', filter: 'taproot' });
+  assert.equal(d.ok, true);
+  assert.equal(d.txs.length, 2, 'coinbase filtered out by taproot');
+  assert.equal(d.txs[0].txid, txHigh, 'highest feerate sorted first');
+  assert.equal(d.audit.matchPct, 100);
+  assert.ok(d.visual.length >= 2, 'visual X-Ray cells included');
+  const html = blockHtml(d, fmt, { sort: 'feerate', filter: 'taproot', xrayMode: '3d', xrayFilter: 'taproot', multiNode: true });
+  assert.match(html, /Block weight &amp; SegWit composition/);
+  assert.match(html, /template match/);
+  assert.match(html, /id="xBlockViz"/);
+  assert.match(html, /data-bsort="feerate"/);
+  assert.doesNotMatch(html, /style="/);
+});
+
+test('xPool, xCompare, and homeHtml pending cubes render cleanly without inline styles', async () => {
+  const m1 = fakeNode((c) => {
+    if (c.method === 'getblockhash') return BLK;
+    if (c.method === 'getblockheader') return { hash: BLK, height: 98, nTx: 1200, time: 1_700_000_000 };
+    if (c.method === 'getblockstats') return { totalfee: 50_000 };
+    throw new Error(c.method);
+  });
+  m1.label = 'Core';
+  m1.mining.rows.set(98, { height: 98, time: 1_700_000_000, txs: 1200, weight: 3_900_000, totalfee: 50_000, medianFeerate: 12, poolLabel: 'Foundry USA', tagText: '/Foundry USA/' });
+  const m2 = fakeNode((c) => {
+    if (c.method === 'getblockhash') return BLK;
+    if (c.method === 'getblockheader') return { hash: BLK, height: 98, nTx: 1200, time: 1_700_000_000 };
+    if (c.method === 'getblockstats') return { totalfee: 50_000 };
+    throw new Error(c.method);
+  });
+  m2.id = 'n2'; m2.label = 'BMC';
+
+  const pool = xPool(m1, { name: 'Foundry USA' });
+  assert.equal(pool.ok, true);
+  assert.equal(pool.pool.blocks, 1);
+  const pHtml = poolHtml(pool, fmt);
+  assert.match(pHtml, /Foundry USA/);
+  assert.match(pHtml, /href="#explorer\/block\/98"/);
+
+  const cmp = await xCompare(new Map([['n1', m1], ['n2', m2]]), { kind: 'block', id: '98' });
+  assert.equal(cmp.ok, true);
+  assert.equal(cmp.agreed, true);
+  const cHtml = compareHtml(cmp, fmt);
+  assert.match(cHtml, /Nodes agree/);
+
+  const hHtml = homeHtml({
+    tip: { height: 98 },
+    blocks: { recent: [{ height: 98, txs: 1200, size: 1.5e6, p: [2, 5, 10, 20, 40], time: 1_700_000_000 }] },
+    attribution: { recent: [{ height: 98, poolLabel: 'Foundry USA' }] },
+    projected: [{ medianRate: 8, minRate: 5, maxRate: 15, txCount: 2100, feeSat: 800_000 }],
+  }, fmt, { nextBlock: { medianFeerate: 12, weightPct: 98.4, txCount: 2500, totalFeeSat: 1_200_000 }, recentSearches: [{ type: 'block', id: '98', label: '#98' }] });
+  assert.match(hHtml, /xblk-pend/);
+  assert.match(hHtml, /xblk-next/);
+  assert.match(hHtml, /href="#explorer\/pool\/Foundry%20USA"/);
+
+  const aHtml = addressHtml({
+    address: 'bc1qexample', indexed: true, source: 'local-index',
+    index: { tip: 98, behind: 0, following: true },
+    balance: { balance: 150_000, received: 200_000, utxos: null },
+    txCount: 2, page: 0, pages: 1,
+    txs: [{ txid: TXA, height: 98, delta: 150_000, feerate: 10 }],
+    history: [{ height: 90, balance: 50_000 }, { height: 98, balance: 150_000 }],
+  }, fmt);
+  assert.match(aHtml, /id="xAddrQr"/);
+  assert.match(aHtml, /id="xAddrChart"/);
+  assert.match(aHtml, /data-addr-csv="1"/);
+
+  for (const html of [pHtml, cHtml, hHtml, aHtml]) assert.doesNotMatch(html, /style="/, 'no inline styles in new Explorer views');
 });
