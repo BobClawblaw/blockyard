@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.7] — 2026-11-28
+
+**Block Explorer overhaul.** Unified Mempool → Chain timeline, interactive 3D/2D Block X-Ray,
+local Template Match Block Audit, unconfirmed Mempool CPFP/ETA banner, bidirectional Sankey flow,
+script/witness/`OP_RETURN` decoding, scannable address QR codes, balance history charts, Mining
+Pool pages, and Multi-Node Parity checks.
+
 ### Added
 
 - **Block Explorer overhaul (`#explorer`).**
