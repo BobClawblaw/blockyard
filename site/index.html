@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d10">
+<meta name="description" content="BlockYard — a zero-dependency, self-hosted Bitcoin node monitor, 3D block-space viewer, block explorer, and markets cockpit. Compare BlockYard with mempool.space, BTC RPC Explorer, Esplora, and Bitcoin Core GUI.">
+<title>BlockYard — Bitcoin Node Monitor, 3D Block Space &amp; Explorer Comparison</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffb85c%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f7931a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8640d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227.5%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20fill%3D%22%231a1206%22%20fill-rule%3D%22evenodd%22%20d%3D%22M5%208h6.6a4.2%204.2%200%200%201%202.35%207.66A4.4%204.4%200%200%201%2012%2024H5Zm3.3%202.9v3.5h3.1a1.75%201.75%200%200%200%200-3.5Zm0%206.4v3.8h3.4a1.9%201.9%200%200%200%200-3.8Z%22%2F%3E%3Cpath%20fill%3D%22%231a1206%22%20d%3D%22M16.8%208h3.3l2.75%205.3L25.6%208h3.3l-4.85%208.8V24h-3.3v-7.2Z%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="byTile" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffb85c"/>
+            <stop offset=".55" stop-color="#f7931a"/>
+            <stop offset="1" stop-color="#a8640d"/>
+          </linearGradient>
+        </defs>
+        <rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="url(#byTile)"/>
+        <g fill="#16110a" opacity=".14">
+          <rect x="4" y="24.6" width="8" height="3.6" rx="1"/>
+          <rect x="13" y="24.6" width="6" height="3.6" rx="1"/>
+          <rect x="20" y="24.6" width="8" height="3.6" rx="1"/>
+        </g>
+        <path fill="#1a1206" fill-rule="evenodd" d="M5 8h6.6a4.2 4.2 0 0 1 2.35 7.66A4.4 4.4 0 0 1 12 24H5Zm3.3 2.9v3.5h3.1a1.75 1.75 0 0 0 0-3.5Zm0 6.4v3.8h3.4a1.9 1.9 0 0 0 0-3.8Z"/>
+        <path fill="#1a1206" d="M16.8 8h3.3l2.75 5.3L25.6 8h3.3l-4.85 8.8V24h-3.3v-7.2Z"/>
+      </svg>
+      <span class="wordmark">Block<b>Yard</b></span>
+      <span class="ver">v0.1.6</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#compare">Comparison</a>
+      <a href="#choose">Which tool?</a>
+      <a href="#gallery">Screenshots</a>
+      <a href="#architecture">Design &amp; Security</a>
+      <a href="#quickstart">Quick start</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn" href="https://github.com/BobClawblaw/blockyard/releases/latest">Releases</a>
+      <a class="btn primary" href="https://github.com/BobClawblaw/blockyard">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============================================================ HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="pill-row">
+          <span class="pill accent">v0.1.6 Released</span>
+          <span class="pill">0 npm dependencies</span>
+          <span class="pill">Apache-2.0</span>
+          <span class="pill">Bitcoin Core &amp; bmc</span>
+        </div>
+        <h1>The self-hosted Bitcoin node monitor &amp; block explorer with <span>zero dependencies</span>.</h1>
+        <p class="lead">
+          BlockYard pairs a live, multi-user node instrument panel, a 3D block-space visualizer,
+          a full block / transaction / address explorer (with its own native address indexer),
+          exchange order-book depth, and a wall-ready Kiosk — in one Node.js process with no database,
+          no Electrum server, no CDN, and no telemetry.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary lg" href="#compare">Compare Bitcoin Explorers</a>
+          <a class="btn lg" href="https://github.com/BobClawblaw/blockyard/releases/tag/v0.1.6">Download v0.1.6</a>
+          <a class="btn ghost lg" href="#quickstart">Quick start</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>Runtime deps</dt><dd class="ok">0</dd></div>
+          <div><dt>Unit tests</dt><dd>1,600+</dd></div>
+          <div><dt>External services</dt><dd class="ok">None</dd></div>
+          <div><dt>Address index</dt><dd>~124 GB</dd></div>
+        </dl>
+      </div>
+      <div class="hero-shot">
+        <figure class="frame">
+          <div class="frame-bar">
+            <i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
+            <span>BlockYard — Overview · Live Sync, Block Flow, Mempool, Fees &amp; 3D Block Space</span>
+          </div>
+          <img src="images/overview.jpg" alt="BlockYard Overview showing live sync strip, weather ribbons, block flow, mempool, fee estimates, last blocks, and 3D block space" loading="eager">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== COMPARISON -->
+  <section class="sect" id="compare">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="kicker">Head-to-Head Comparison</span>
+          <h2>BlockYard vs. other self-hosted Bitcoin explorers</h2>
+          <p class="sub">
+            Every tool in the Bitcoin ecosystem optimizes for a different job. Here is an honest,
+            side-by-side look at how BlockYard compares with
+            <a href="https://github.com/mempool/mempool" target="_blank" rel="noopener">mempool.space</a>,
+            <a href="https://github.com/janoside/btc-rpc-explorer" target="_blank" rel="noopener">BTC RPC Explorer</a>,
+            <a href="https://github.com/Blockstream/esplora" target="_blank" rel="noopener">Blockstream Esplora</a>, and
+            <a href="https://bitcoincore.org" target="_blank" rel="noopener">Bitcoin Core GUI</a>.
+          </p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter comparison categories">
+          <button type="button" class="ftab on" data-cat="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="ftab" data-cat="arch" role="tab" aria-selected="false">Architecture</button>
+          <button type="button" class="ftab" data-cat="explorer" role="tab" aria-selected="false">Explorer &amp; Mempool</button>
+          <button type="button" class="ftab" data-cat="ops" role="tab" aria-selected="false">Node Ops &amp; Kiosk</button>
+          <button type="button" class="ftab" data-cat="sec" role="tab" aria-selected="false">Security &amp; Privacy</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="cmp" id="cmpTable">
+            <thead>
+              <tr>
+                <th class="col-feat">Capability</th>
+                <th class="col-by"><span class="by-head">BlockYard</span><small>Node.js · Apache-2.0</small></th>
+                <th>mempool.space<small>Angular/TS + DB · AGPL-3.0</small></th>
+                <th>BTC RPC Explorer<small>Node/Express · MIT</small></th>
+                <th>Esplora<small>Rust + RocksDB · MIT</small></th>
+                <th>Bitcoin Core GUI<small>C++ / Qt · MIT</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Architecture -->
+              <tr data-cat="arch">
+                <th>Services required beside bitcoind</th>
+                <td class="by"><span class="tag ok">1 process</span><small>Node.js only; no DB, no Electrum</small></td>
+                <td><span class="tag warn">4+ services</span><small>MariaDB, electrs/Fulcrum, API, web</small></td>
+                <td><span class="tag info">1–2 services</span><small>Node app (+ optional Electrum)</small></td>
+                <td><span class="tag info">2 services</span><small>esplora/electrs + nginx/web</small></td>
+                <td><span class="tag ok">Built-in</span><small>Part of bitcoind/bitcoin-qt</small></td>
+              </tr>
+              <tr data-cat="arch">
+                <th>Runtime npm / JS dependencies</th>
+                <td class="by"><span class="tag ok">Zero (0)</span><small>Pure Node.js stdlib + vanilla ES modules</small></td>
+                <td><span class="tag muted">Hundreds</span><small>Angular + Express + DB drivers</small></td>
+                <td><span class="tag muted">Dozens</span><small>Express, Pug, Bootstrap, etc.</small></td>
+                <td><span class="tag muted">Rust crates + JS</span><small>Compiled Rust backend + web UI</small></td>
+                <td><span class="tag ok">None (C++/Qt)</span><small>Native desktop binary</small></td>
+              </tr>
+              <tr data-cat="arch">
+                <th>Address balances &amp; history</th>
+                <td class="by"><span class="tag ok">Built-in indexer</span><small>~124 GB from blk/rev files, verified against scantxoutset (or bmc addrindex)</small></td>
+                <td><span class="tag info">Via Electrum</span><small>Requires electrs or Fulcrum</small></td>
+                <td><span class="tag info">Optional Electrum</span><small>Limited without electrs/Fulcrum</small></td>
+                <td><span class="tag ok">Built-in RocksDB</span><small>Fast Esplora REST + web lookup</small></td>
+                <td><span class="tag no">Own wallet only</span><small>No global address index</small></td>
+              </tr>
+              <tr data-cat="arch">
+                <th>Remote node over LAN RPC only</th>
+                <td class="by"><span class="tag warn">Same machine</span><small>Reads blk/rev files locally for address index</small></td>
+                <td><span class="tag ok">Yes</span><small>Connects over RPC + Electrum</small></td>
+                <td><span class="tag ok">Yes</span><small>Pure RPC (+ optional Electrum)</small></td>
+                <td><span class="tag warn">Local datadir</span><small>Reads block files directly</small></td>
+                <td><span class="tag no">Local process</span><small>GUI wraps the node itself</small></td>
+              </tr>
+              <tr data-cat="arch">
+                <th>Multi-node monitoring (Core + bmc)</th>
+                <td class="by"><span class="tag ok">Native</span><small>Switch Core &amp; Bitcoin Machine Code side by side</small></td>
+                <td><span class="tag no">Single node</span><small>One backend per network</small></td>
+                <td><span class="tag no">Single node</span><small>One RPC target per instance</small></td>
+                <td><span class="tag no">Single node</span><small>One node per instance</small></td>
+                <td><span class="tag no">Single node</span><small>One node per process</small></td>
+              </tr>
+
+              <!-- Explorer & Mempool -->
+              <tr data-cat="explorer">
+                <th>Block, Tx &amp; Address explorer</th>
+                <td class="by"><span class="tag ok">Full web UI</span><small>Isometric cubes, I/O flow SVG, feature badges, USD values, UTXOs</small></td>
+                <td><span class="tag ok">Gold standard</span><small>Richest public/self-hosted explorer UX</small></td>
+                <td><span class="tag ok">Full web UI</span><small>Fast server-rendered tables &amp; tools</small></td>
+                <td><span class="tag ok">Fast UI + REST</span><small>De facto Esplora HTTP API standard</small></td>
+                <td><span class="tag no">Console only</span><small>Manual RPC commands</small></td>
+              </tr>
+              <tr data-cat="explorer">
+                <th>3D Block-Space &amp; Mempool visual</th>
+                <td class="by"><span class="tag ok">3D + 3 renderers</span><small>Simple (0-GPU idle), Software 2D, WebGL2; 4 skies &amp; 34 idle effects</small></td>
+                <td><span class="tag ok">2D Goggles</span><small>Clean treemap &amp; projected block queue</small></td>
+                <td><span class="tag muted">Charts only</span><small>Fee histograms &amp; summary cards</small></td>
+                <td><span class="tag muted">Minimal</span><small>Fee &amp; mempool bar summary</small></td>
+                <td><span class="tag muted">2D graph</span><small>Basic mempool tx/memory chart</small></td>
+              </tr>
+              <tr data-cat="explorer">
+                <th>Mempool transactions on Address page</th>
+                <td class="by"><span class="tag warn">Confirmed only</span><small>Unconfirmed address activity not yet tracked</small></td>
+                <td><span class="tag ok">Yes</span><small>Real-time mempool + confirmed</small></td>
+                <td><span class="tag info">Via Electrum</span><small>When paired with electrs/Fulcrum</small></td>
+                <td><span class="tag ok">Yes</span><small>Live mempool + confirmed</small></td>
+                <td><span class="tag no">Own wallet only</span><small>—</small></td>
+              </tr>
+              <tr data-cat="explorer">
+                <th>Lightning Network &amp; Liquid explorer</th>
+                <td class="by"><span class="tag no">Bitcoin L1 only</span><small>Focused strictly on Bitcoin nodes</small></td>
+                <td><span class="tag ok">Yes</span><small>Full Lightning graph + Liquid support</small></td>
+                <td><span class="tag no">No</span><small>Bitcoin L1 only</small></td>
+                <td><span class="tag info">Liquid only</span><small>No Lightning explorer</small></td>
+                <td><span class="tag no">No</span><small>Bitcoin L1 only</small></td>
+              </tr>
+              <tr data-cat="explorer">
+                <th>CPFP / Ancestor package inspection</th>
+                <td class="by"><span class="tag ok">Built-in</span><small>Local block-template assembly &amp; ancestor graph from getrawmempool</small></td>
+                <td><span class="tag ok">Built-in</span><small>RBF, CPFP &amp; block audit scoring</small></td>
+                <td><span class="tag muted">Basic</span><small>Tx detail inspection</small></td>
+                <td><span class="tag muted">Basic</span><small>Tx fee &amp; ancestor status</small></td>
+                <td><span class="tag no">No UI</span><small>RPC only</small></td>
+              </tr>
+
+              <!-- Node Ops & Kiosk -->
+              <tr data-cat="ops">
+                <th>Live node diagnostics &amp; honest IBD</th>
+                <td class="by"><span class="tag ok">First-class</span><small>1 Hz SSE, dual-metric sync bar, RPC latency, peer/bandwidth/event telemetry &amp; provenance</small></td>
+                <td><span class="tag muted">Minimal</span><small>Not designed as a node ops monitor</small></td>
+                <td><span class="tag info">Good</span><small>Node status, peers, RPC browser</small></td>
+                <td><span class="tag no">None</span><small>Explorer/API focus only</small></td>
+                <td><span class="tag ok">Native</span><small>Peers, net traffic, debug window</small></td>
+              </tr>
+              <tr data-cat="ops">
+                <th>Wall Kiosk &amp; Markets order-book depth</th>
+                <td class="by"><span class="tag ok">Built-in</span><small>Full-screen Kiosk, 6 exchanges, 2D/3D candles, bitcoinity-style depth, big block clock</small></td>
+                <td><span class="tag muted">TV / basic</span><small>Block &amp; fee view; no order-book depth</small></td>
+                <td><span class="tag no">No</span><small>Spot price ticker only</small></td>
+                <td><span class="tag no">No</span><small>—</small></td>
+                <td><span class="tag no">No</span><small>—</small></td>
+              </tr>
+              <tr data-cat="ops">
+                <th>Opt-in local Weather &amp; offline OSM map</th>
+                <td class="by"><span class="tag ok">Built-in (opt-in)</span><small>Multi-city ribbons, 3D radar/forecast globe, self-hosted Protomaps street extract</small></td>
+                <td><span class="tag no">No</span><small>—</small></td>
+                <td><span class="tag no">No</span><small>—</small></td>
+                <td><span class="tag no">No</span><small>—</small></td>
+                <td><span class="tag no">No</span><small>—</small></td>
+              </tr>
+              <tr data-cat="ops">
+                <th>Read-only RPC console &amp; audit</th>
+                <td class="by"><span class="tag ok">Default-deny</span><small>Allowlisted read-only RPC console + rate-limited lane</small></td>
+                <td><span class="tag no">No</span><small>—</small></td>
+                <td><span class="tag info">RPC browser</span><small>Configurable RPC terminal</small></td>
+                <td><span class="tag no">No</span><small>—</small></td>
+                <td><span class="tag ok">Full RPC</span><small>Unrestricted console</small></td>
+              </tr>
+              <tr data-cat="ops">
+                <th>Themes, customization &amp; GPU budget</th>
+                <td class="by"><span class="tag ok">5 themes + Custom</span><small>Light/Dark/System, custom 9-color picker, Simple 0-GPU idle mode</small></td>
+                <td><span class="tag info">Dark / themes</span><small>Multiple palettes</small></td>
+                <td><span class="tag info">Light / Dark</span><small>Bootstrap themes</small></td>
+                <td><span class="tag info">Light / Dark</span><small>Minimal CSS</small></td>
+                <td><span class="tag muted">OS native</span><small>Qt theme</small></td>
+              </tr>
+
+              <!-- Security & Privacy -->
+              <tr data-cat="sec">
+                <th>Multi-user auth, HTTPS &amp; audit trail</th>
+                <td class="by"><span class="tag ok">Ships ON</span><small>scrypt auth, self-signed TLS, CSRF, CIDR allowlists, rotating audit.jsonl</small></td>
+                <td><span class="tag muted">Reverse proxy</span><small>Bring your own auth/TLS</small></td>
+                <td><span class="tag info">Basic auth</span><small>Single shared password option</small></td>
+                <td><span class="tag muted">Reverse proxy</span><small>No built-in user auth</small></td>
+                <td><span class="tag ok">Local only</span><small>Desktop app</small></td>
+              </tr>
+              <tr data-cat="sec">
+                <th>Zero outbound network by default</th>
+                <td class="by"><span class="tag ok">100% offline</span><small>No CDN, no fonts, no telemetry; Markets &amp; Weather off until ticked</small></td>
+                <td><span class="tag info">Configurable</span><small>Optional price &amp; mining pool feeds</small></td>
+                <td><span class="tag info">Privacy mode</span><small>Can disable external price APIs</small></td>
+                <td><span class="tag ok">100% offline</span><small>Pure local chain data</small></td>
+                <td><span class="tag ok">P2P only</span><small>Bitcoin network only</small></td>
+              </tr>
+              <tr data-cat="sec">
+                <th>Maturity &amp; code provenance</th>
+                <td class="by"><span class="tag warn">Pre-release (AI)</span><small>100% AI-authored under human direction; published AI audits; read-only toward node</small></td>
+                <td><span class="tag ok">Battle-tested</span><small>Years in production at global scale</small></td>
+                <td><span class="tag ok">Mature</span><small>Long-standing community tool</small></td>
+                <td><span class="tag ok">Production</span><small>Powers blockstream.info &amp; wallets</small></td>
+                <td><span class="tag ok">Reference</span><small>Bitcoin's reference implementation</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================== WHICH TOOL? -->
+  <section class="sect alt" id="choose">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="kicker">Honest Decision Guide</span>
+          <h2>When to choose which tool</h2>
+          <p class="sub">BlockYard does not pretend to replace every specialized tool. Pick the one that matches your node and goals.</p>
+        </div>
+      </div>
+      <div class="cards-4">
+        <article class="card highlight">
+          <div class="card-top"><span class="tag ok">All-in-one cockpit</span></div>
+          <h3>Choose BlockYard if…</h3>
+          <ul>
+            <li>You want <b>node health monitoring, block explorer, 3D block space, markets depth, and a wall Kiosk</b> in one zero-dependency process.</li>
+            <li>You want full address history without running MariaDB + Electrum (`electrs`/`Fulcrum`).</li>
+            <li>You care about hardened defaults (loopback + TLS + multi-user scrypt auth + strict CSP) and zero external CDNs.</li>
+            <li>You run Bitcoin Core or want to compare it side by side with <b>Bitcoin Machine Code (bmc)</b>.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="tag info">Public / L2 explorer</span></div>
+          <h3>Choose mempool.space if…</h3>
+          <ul>
+            <li>You need a <b>Lightning Network</b> explorer, Liquid support, or public-facing explorer scale.</li>
+            <li>You want mempool-aware address tracking, RBF replacement trees, and block-audit scores.</li>
+            <li>You already run `electrs` or `Fulcrum` and don't mind a multi-container stack (Umbrel / Docker).</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="tag muted">Minimal RPC viewer</span></div>
+          <h3>Choose BTC RPC Explorer if…</h3>
+          <ul>
+            <li>You want a lightweight, classic web viewer pointed at a <b>remote</b> Bitcoin Core node over LAN RPC.</li>
+            <li>You only need quick block/tx lookups and basic node summaries without a 124 GB local address index.</li>
+            <li>You prefer mature, server-rendered HTML with minimal browser memory usage.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="tag muted">Wallet REST backend</span></div>
+          <h3>Choose Esplora if…</h3>
+          <ul>
+            <li>Your primary goal is serving the <b>Esplora HTTP REST API</b> to wallets, bots, or downstream apps.</li>
+            <li>You want Rust + RocksDB query speed for high-throughput address and UTXO lookups.</li>
+            <li>You don't need live node diagnostics, charts, markets, or a visual kiosk dashboard.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== GALLERY -->
+  <section class="sect" id="gallery">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="kicker">Visual Tour</span>
+          <h2>Inside BlockYard</h2>
+          <p class="sub">Real screenshots captured against live mainnet nodes. Click any screenshot to inspect full size.</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter screenshots">
+          <button type="button" class="gtab on" data-gcat="all" role="tab" aria-selected="true">All views</button>
+          <button type="button" class="gtab" data-gcat="core" role="tab" aria-selected="false">Monitor &amp; Explorer</button>
+          <button type="button" class="gtab" data-gcat="visual" role="tab" aria-selected="false">3D, Kiosk &amp; Skies</button>
+          <button type="button" class="gtab" data-gcat="extras" role="tab" aria-selected="false">Markets, Weather &amp; More</button>
+        </div>
+      </div>
+
+      <div class="gallery" id="galleryGrid">
+        <figure class="shot" data-gcat="core">
+          <img src="images/overview.jpg" alt="BlockYard Overview dashboard" loading="lazy">
+          <figcaption><b>Overview</b><span>Sync strip, block flow, mempool, fee estimates, last blocks, and 3D block space.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="visual">
+          <img src="images/kiosk.jpg" alt="BlockYard Kiosk wall display" loading="lazy">
+          <figcaption><b>Kiosk Mode</b><span>Wall display pairing 3D Markets, order-book depth, Block space, Block flow, and Weather.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="visual">
+          <img src="images/block-space-mode2.jpg" alt="Block space Detailed mode" loading="lazy">
+          <figcaption><b>Block Space (Detailed)</b><span>Every transaction in the next block packed by vbytes and coloured by feerate.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="visual">
+          <img src="images/block-space-neon.jpg" alt="Block space with neon edges and metallic finish" loading="lazy">
+          <figcaption><b>Neon &amp; Chrome Finishes</b><span>Switch to Software or WebGL2 for glowing neon blocks, chrome sheen, and 34 idle effects.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="core">
+          <img src="images/explorer-home.jpg" alt="BlockYard Explorer home with isometric block cubes" loading="lazy">
+          <figcaption><b>Explorer Home</b><span>Search height, hash, txid, or address over isometric fee-coloured block cubes.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="core">
+          <img src="images/explorer-tx.jpg" alt="BlockYard Explorer transaction flow page" loading="lazy">
+          <figcaption><b>Transaction Flow</b><span>Inputs-to-outputs Sankey trunk, SegWit/Taproot/RBF badges, fees, and spent-by links.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="extras">
+          <img src="images/markets.jpg" alt="BlockYard Markets 3D candlesticks and order book depth" loading="lazy">
+          <figcaption><b>Markets &amp; Order-Book Depth</b><span>Six exchanges, 2D/3D candles, spread table, and bitcoinity-style cumulative depth + change bars.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="extras">
+          <img src="images/weather.jpg" alt="BlockYard Weather tab with street map and radar" loading="lazy">
+          <figcaption><b>Local Weather &amp; Offline Map</b><span>Opt-in forecasts, radar globe, and self-hosted OpenStreetMap street extracts.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="core">
+          <img src="images/mining.jpg" alt="BlockYard Mining pool attribution and ancestor packages" loading="lazy">
+          <figcaption><b>Mining &amp; Packages</b><span>Pool luck &amp; share donut, 1-year hashrate/difficulty, CPFP ancestor packages, and feerate landscape.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="core">
+          <img src="images/chain.jpg" alt="BlockYard Chain & Sync diagnostics" loading="lazy">
+          <figcaption><b>Chain &amp; Sync</b><span>Block intervals, sizes, tx rate, UTXO set, difficulty, indexes, and chain tips.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="visual">
+          <img src="images/sky-sun.jpg" alt="Procedural SDO 171A Sun sky behind Block space" loading="lazy">
+          <figcaption><b>Procedural Skies</b><span>SDO 171 Å Sun with coronal loops and flares, Spiral Galaxy, Formation, or live Earth.</span></figcaption>
+        </figure>
+        <figure class="shot" data-gcat="extras">
+          <img src="images/settings.jpg" alt="BlockYard Display Settings drawer with themes" loading="lazy">
+          <figcaption><b>Display Settings &amp; Themes</b><span>Light/Dark/System, 5 presets + 9-color Custom picker, renderer and effect tuning live.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================== DESIGN & SECURITY -->
+  <section class="sect alt" id="architecture">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="kicker">Engineering Ethos</span>
+          <h2>Honest numbers, zero dependencies, hardened by default</h2>
+          <p class="sub">Built for operators who actually read what their node reports — and want to know when a metric has no source.</p>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>Never fabricate a number</h3>
+          <p>Absent figures render as <code>–</code> with a stated reason. <code>blocks/headers</code> and <code>verificationprogress</code> are never averaged into one bar, and every panel declares its exact RPC provenance.</p>
+        </div>
+        <div class="pillar">
+          <h3>Zero supply-chain bloat</h3>
+          <p><code>dependencies: {}</code>. No webpack, no React, no database daemon, no CDN fonts. Runs identically on an air-gapped LAN box and ships as a single self-contained Node.js 22+ package.</p>
+        </div>
+        <div class="pillar">
+          <h3>Hardened out of the box</h3>
+          <p>Binds <code>127.0.0.1</code> only, enables HTTPS with an auto-generated TLS cert, requires scrypt-hashed sign-in, enforces strict nonce CSP with zero inline styles, and keeps a rotating audit log.</p>
+        </div>
+        <div class="pillar">
+          <h3>Respects your GPU &amp; your node</h3>
+          <p>Ships on the <b>Simple</b> renderer (zero idle GPU repaints), queues all node RPC through a single rate-limited lane per daemon, and never writes a byte to your node's data directory.</p>
+        </div>
+        <div class="pillar">
+          <h3>First-class Bitcoin Machine Code</h3>
+          <p>Built alongside <a href="https://github.com/BobClawblaw/bitcoinmachinecode" target="_blank" rel="noopener">Bitcoin Machine Code (bmc)</a> — an experimental x86-64 assembly Bitcoin node. Watch Core and <code>bmc</code> side by side on the same screens.</p>
+        </div>
+        <div class="pillar">
+          <h3>Transparent about limits</h3>
+          <p>100% AI-authored under human direction, with every security audit and open defect published in <code>docs/</code>. Pre-release read-only software: wallet/admin code is strictly excluded from every release artifact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== QUICK START -->
+  <section class="sect" id="quickstart">
+    <div class="wrap qs-grid">
+      <div>
+        <span class="kicker">Get Running in 60 Seconds</span>
+        <h2>Point it at your Bitcoin node</h2>
+        <p class="sub">
+          Requires <b>Node.js 22.2+</b> and Bitcoin Core 25.0+ (or <code>bmc</code>) with
+          <code>server=1</code> and <code>txindex=1</code> on the same machine (Linux or macOS).
+          GitHub is the sole release channel.
+        </p>
+        <div class="qs-notes">
+          <div><b>First boot:</b> prints a one-time <code>admin</code> password and starts building the ~124 GB address index in the background while every other panel works immediately.</div>
+          <div><b>Try without a node:</b> run <code>npm run dev</code> for an in-process simulated node on port <code>18088</code>.</div>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="code-head">
+          <span>Install from GitHub (v0.1.6)</span>
+          <button type="button" class="copy-btn" data-copy-target="qsCmd">Copy</button>
+        </div>
+        <pre id="qsCmd"><code>git clone https://github.com/BobClawblaw/blockyard.git
+cd blockyard
+npm test          # optional: 1,600+ built-in unit tests
+npm run setup     # reads bitcoin.conf, checks RPC, writes config/local.json
+npm start         # opens https://127.0.0.1:21000</code></pre>
+        <div class="code-foot">
+          Or grab the read-only release tarball directly from
+          <a href="https://github.com/BobClawblaw/blockyard/releases/tag/v0.1.6">GitHub Releases (v0.1.6)</a>.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-brand">Block<b>Yard</b> <small>v0.1.6 · Apache License 2.0</small></div>
+      <p class="foot-credit">Entirely made by machines. Directed by human hands.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/BobClawblaw/blockyard">Repository</a>
+      <a href="https://github.com/BobClawblaw/blockyard/releases">Releases</a>
+      <a href="https://github.com/BobClawblaw/blockyard/blob/main/docs/INSTALL.md">Install Guide</a>
+      <a href="https://github.com/BobClawblaw/blockyard/blob/main/docs/SECURITY.md">Security</a>
+      <a href="https://github.com/BobClawblaw/bitcoinmachinecode">Bitcoin Machine Code</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox modal for screenshots -->
+<div class="lb hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <div class="lb-scrim" id="lbCloseScrim"></div>
+  <div class="lb-box">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

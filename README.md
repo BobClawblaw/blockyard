@@ -10,6 +10,8 @@ a block / transaction / address explorer, exchange prices with order-book depth,
 kiosk view for a wall screen. No dependencies to install, no CDN, no telemetry, no outbound
 connection but to your node out of the box, and read-only toward your node by default.
 
+**[Project site &amp; Bitcoin explorer comparison →](https://bobclawblaw.github.io/blockyard/)**
+
 **This is 100% machine-generated code, directed by a human operator.** Every line of the
 server, the browser app, the 3D engine, the tests and these documents was written by an AI
 under a human's direction, and all auditing has been performed by AI and is published in this
@@ -270,7 +272,7 @@ RPC etiquette) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits 
 
 ## Status
 
-Version **0.1.6** (2026-10-14) — local weather, opt-in: a ribbon on Overview and the Kiosk, and a
+Version **0.1.6** (2026-11-28) — local weather, opt-in: a ribbon on Overview and the Kiosk, and a
 Weather tab whose map opens on your town, zooms out to a globe, carries radar and forecast over the
 world's coasts, borders and main roads, and -- once you press **Build street map** -- the streets of
 your place from an OpenStreetMap extract the monitor keeps for itself; the top bar is a Finder-style

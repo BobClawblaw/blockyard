@@ -6,8 +6,29 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.6] — 2026-11-28
+
+**Local weather, a map of your own place, a Finder-style menu bar, the block-being-built clock,
+and a full UI & chart polish pass.** Opt in under Display settings → Weather and a ribbon of
+the conditions, the next 24 hours and the days ahead sits on Overview and the Kiosk (up to three
+places there), with a Weather tab behind it. The tab's map opens on your town, zooms out through the
+region to a globe you can turn, and carries observed radar (RainViewer) or the next 48 hours of
+forecast (Open-Meteo) over Natural Earth's coasts, borders, main roads and 7,000 place names -- and,
+once you press **Build street map**, the streets, buildings and names of your place from an
+OpenStreetMap extract the monitor cuts and keeps for itself (no key, nothing fetched afterwards).
+Double-click a city to go there; a button or a five-second rest fetches the streets for any view.
+Nothing of this reaches out until you tick it, and every host is named in `docs/SECURITY.md`.
+**The top bar is a 28 px menu bar** in the shape of Finder's, with keys 1–9 for the pages.
+
 ### Added
 
+- **GitHub Pages project & explorer comparison site (`site/`, `.github/workflows/pages.yml`).**
+  A zero-dependency static showcase comparing BlockYard against mempool.space, BTC RPC Explorer,
+  Blockstream Esplora, and Bitcoin Core GUI, with interactive category filters, a screenshot
+  gallery lightbox, and quick-start instructions.
+- **Block-being-built clock (Block flow & Kiosk).** The block being assembled now carries a large
+  minutes:seconds elapsed clock in the ring's status colour over a fill bar (40 px on the Kiosk
+  wall display) so block progress reads across the room.
 - **Board shape (Settings, Block space): Rectangular / Square.** The block grid was hard-square,
   whatever the screen: on a wide panel it left dead margins down both sides. **Rectangular** (the
   default) keeps the square grid's AREA -- the one-block template line and the fee squares' tuning
@@ -26,36 +47,6 @@ All notable changes to this project are documented here. The format follows
   highlight: no ribbon sky drops under 3.9:1 anywhere on the strip. A new test parses the skies
   straight out of the sheet, composites each one's glows and fails the suite if the ribbon's text
   would drop below 3:1 at any pixel -- the pale right end cannot come back.
-
-### Fixed
-
-- **The weather ribbon's daytime strips read at kiosk distance, on a bright panel.** The deep day skies
-  were not enough: the two overlays that sat *on top of* the sky under the text were still lightening it.
-  `.wx-glow` laid a white radial over the top-left -- exactly under the temperature and conditions -- and
-  every day tile carried a white fill (.10, .22 for "today") under the smallest figures. Both are now dark:
-  the glow is a black vignette that can only deepen the sky, and the tiles are dark wells whose "today" is
-  marked by a brighter edge instead of a white wash; a wet tile's blue tint was darkened to match, and the
-  Weather tab's hero fact cards got the same treatment. Rain's day sky is deeper, and the ribbon's text
-  shadow is stronger. The contrast test now composites the glow *and* each tile fill (normal, today, wet,
-  and the tinted high/low colours) and fails the suite if any text drops under 5:1; measured worst cases
-  went from 3.94:1 on the bare sky, 2.68:1 on today's tile and 1.98:1 for its high/low to 5.96:1, 9.81:1
-  and 7.24:1 respectively, with a 5.79:1 floor on a wet tile.
-
-## [0.1.6] — 2026-10-14
-
-**Local weather, and a map of your own place.** Opt in under Display settings → Weather and a ribbon of
-the conditions, the next 24 hours and the days ahead sits on Overview and the Kiosk (up to three
-places there), with a Weather tab behind it. The tab's map opens on your town, zooms out through the
-region to a globe you can turn, and carries observed radar (RainViewer) or the next 48 hours of
-forecast (Open-Meteo) over Natural Earth's coasts, borders, main roads and 7,000 place names -- and,
-once you press **Build street map**, the streets, buildings and names of your place from an
-OpenStreetMap extract the monitor cuts and keeps for itself (no key, nothing fetched afterwards).
-Double-click a city to go there; a button or a five-second rest fetches the streets for any view.
-Nothing of this reaches out until you tick it, and every host is named in `docs/SECURITY.md`.
-**The top bar is a 28 px menu bar** in the shape of Finder's, with keys 1–9 for the pages.
-
-### Added
-
 - **Local weather, opt-in.** A ribbon of local weather on Overview (above or below the price line) and
   on the Kiosk (across the top or bottom, or just above or below the price panel): the conditions now
   under a sky that matches them, the next 24 hours as a temperature curve over chance-of-rain bars, and
@@ -100,6 +91,15 @@ Nothing of this reaches out until you tick it, and every host is named in `docs/
 
 ### Changed
 
+- **Visual craft, chart readability & page polish.** Fixed misaligned right-aligned table headers
+  (`table.t th.r`) across Overview (*Last blocks*) and Chain & Sync (*Indexes*, *Chain tips*);
+  added subtle card bevels, frosted-glass Finder menu dropdowns, unified theme scrollbars, crisp
+  `:focus-visible` accent rings, and a sticky frosted header with pill toggle switches in Display
+  Settings. Upgraded 2D charts with pill-backed legends, dynamic-width hover tooltips that flip
+  cleanly near the right edge, active hover point rings, rounded histogram bars, round-cap usage
+  gauge, and adaptive sub-sat/vB Y-axis labels. Balanced Weather's hero facts into a 4×2 grid with
+  segmented map controls, framed Markets toolbars into segmented trays with width-fitted Order Book
+  Depth readouts, and polished Explorer's search bar and isometric block cubes.
 - **Static text assets go out gzipped** to a browser that accepts it: scripts, stylesheets and JSON
   of 8 KB and up, compressed once on first request and kept in memory (bounded). The map geography's
   4.3 MB first load is 1.5 MB on the wire; nothing extra ships, and the API's routes are unchanged.
@@ -116,6 +116,14 @@ Nothing of this reaches out until you tick it, and every host is named in `docs/
   mid-sync bmc node out of the node picker, the "also syncing" buttons and the attention list until
   it reached 100% is reversed: watching a bmc sync live is now the job, and the log follower's
   download window, index builders and the node's own ETA are only visible for a node that is listed.
+
+### Fixed
+
+- **The live stream reopens automatically** when the browser gives up on an SSE connection or the
+  stream goes silent, rather than leaving a long-running tab or wall kiosk frozen.
+- **The weather ribbon's daytime strips read at kiosk distance, on a bright panel.** `.wx-glow` is
+  now a dark vignette instead of a white radial, and day tiles use dark wells with a bright edge for
+  today (5:1+ WCAG contrast across all skies and tiles, verified by `test/weather-contrast.test.js`).
 
 ## [0.1.5] — 2026-10-08
 
