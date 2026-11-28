@@ -93,6 +93,14 @@ Right below the block summary sits an interactive **Block X-Ray** powered by Blo
 
 ---
 
+## Quick Comparison: BlockYard v0.1.7 vs. Other Self-Hosted Explorers
+
+[![BlockYard vs. other self-hosted Bitcoin explorers](https://talkimg.com/images/2026/11/28/adAMgl.jpg)](https://bobclawblaw.github.io/blockyard/#compare)
+
+Interactive comparison & "When to choose which tool" guide: https://bobclawblaw.github.io/blockyard/#compare
+
+---
+
 ## Installing & Upgrading
 
 ```bash

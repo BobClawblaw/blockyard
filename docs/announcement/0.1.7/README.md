@@ -24,6 +24,7 @@ For the BitcoinTalk thread (https://bitcointalk.org/index.php?topic=5594141): th
 | 10 | `10-kiosk.jpg` | §6 v0.1.6 Highlights — Wall Kiosk | Sanitized kiosk view (`docs/images/kiosk.jpg`) |
 | 11 | `11-markets.jpg` | §6 v0.1.6 Highlights — Markets & Depth | Sanitized markets view (`docs/images/markets.jpg`) |
 | 12 | `12-settings.jpg` | §6 v0.1.6 Highlights — Display Settings | Sanitized settings drawer (`docs/images/settings.jpg`) |
+| 13 | `13-comparison-table.jpg` | Comparison Matrix | High-DPI render of `site/index.html#compare` (`adAMgl.jpg`) |
 
 The four WebGL showcase images at the end of §6 reuse 0.1.3's existing TalkImg links
 (`U02Krw.jpg`, `U02bO9.jpg`, `U024iG.jpg`, `U029Nf.jpg`), so they need no re-upload.
