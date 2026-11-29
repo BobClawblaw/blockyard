@@ -1,34 +1,30 @@
-# X.com Announcement Drafts — BlockYard v0.1.7
+BlockYard v0.1.7 is out: https://bobclawblaw.github.io/blockyard/
 
-## Option 1 — Single Punchy Post (X Premium / Long-form)
+A self-hosted Bitcoin chain & mempool data miner built to go beyond Mempool — running directly against your own node.
 
-BlockYard v0.1.7 is out — built to go beyond mempool.space as a self-hosted Bitcoin chain & mempool data miner running directly against your own node.
-
-One Node.js process. Zero npm dependencies. No MariaDB. No Electrum server. No CDN. 100% read-only & hardened by default.
+One Node.js process. Zero npm dependencies. No MariaDB. No Electrum server. No CDN. Read-only & hardened by default.
 
 What's new in v0.1.7:
-- 3D & 2D Goggles Block X-Ray embedded right on every block page — filter by Taproot, SegWit, RBF, OP_RETURN, Consolidation, or Unexpected, and click any stone to inspect
-- Local Template Match Block Audit — scores every mined block against your own node's mempool template (match %, fee delta, unexpected & omitted high-fee txs)
-- Mempool CPFP/ETA banner — projected confirmation block, effective package fee rate, parent/child links, live auto-refresh
-- Bidirectional Sankey tx flow + privacy/efficiency heuristics (SegWit savings %, likely change, address reuse) + expandable script/witness/Taproot/OP_RETURN decoder
-- Native local address index (~124 GB from your node's blk/rev files) with scannable BIP21 QR codes, balance history charts & CSV export
-- One-click Multi-Node Parity Check — query Bitcoin Core & Bitcoin Machine Code (bmc) side by side for consensus & latency parity
 
-1,606 unit tests. Apache-2.0. Run your own node, mine your own chain data.
+▸ 3D & 2D Goggles Block X-Ray
+Embedded on every block page. Filter by Taproot, SegWit, RBF, OP_RETURN, Consolidation, or Unexpected — click any stone to inspect.
 
-Compare BlockYard vs. mempool.space, BTC RPC Explorer & Esplora:
-https://bobclawblaw.github.io/blockyard/
+▸ Local Template Match Block Audit
+Scores every mined block against your own node's mempool template: match %, fee delta, unexpected txs, and omitted high-fee txs.
 
----
+▸ Mempool CPFP & Confirmation ETA
+Live projected block, effective package fee rate, unconfirmed parent/child links, and 10-second auto-refresh until confirmed.
 
-## Option 2 — Tight Standard Post (<= 280 chars)
+▸ Bidirectional Sankey Flow & Forensics
+Hover any flow band to highlight its I/O row. Includes SegWit savings %, change heuristic, address reuse alerts, and an expandable script / witness / Taproot / OP_RETURN decoder.
 
-BlockYard v0.1.7 is out — a zero-dependency, self-hosted Bitcoin data miner built to rival & exceed mempool.space on your own node.
+▸ Native Address Index, QR & Balance Charts
+Built straight from your node's blk/rev files (~124 GB) with scannable BIP21 QR codes, balance history charts, and CSV export.
 
-• 3D/2D Block X-Ray
-• Local Block Audit & CPFP/ETA
-• Bidirectional Sankey + script/OP_RETURN decoder
-• Native address index + QR & balance chart
-• Core vs bmc parity
+▸ One-Click Multi-Node Parity Check
+Compare Bitcoin Core and Bitcoin Machine Code (bmc) side by side for consensus & RPC latency parity.
 
-https://bobclawblaw.github.io/blockyard/
+1,606 unit tests · Apache-2.0 · Run your own node, mine your own chain data.
+
+GitHub & Release v0.1.7:
+https://github.com/BobClawblaw/blockyard/releases/tag/v0.1.7
