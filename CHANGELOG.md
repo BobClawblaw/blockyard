@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [0.1.7] — 2026-11-28
+## [0.1.7] - 2026-11-28
 
 **Block Explorer overhaul.** Unified Mempool → Chain timeline, interactive 3D/2D Block X-Ray,
 local Template Match Block Audit, unconfirmed Mempool CPFP/ETA banner, bidirectional Sankey flow,
@@ -16,13 +16,13 @@ Pool pages, and Multi-Node Parity checks.
 ### Added
 
 - **Block Explorer overhaul (`#explorer`).**
-  - **Unified Mempool → Chain timeline & quick ergonomics:** projected `+2`/`+1` and live `being built` cubes sit beside the confirmed isometric strip across a `⇄` divider, with clickable miner pool badges, smart search shortcuts (`tip`, `latest`, `genesis`, `halving1`–`halving4`, `segwit`, `taproot`, and pool names), quick-jump & recent-search pills, breadcrumbs, static zero-GPU skeleton loader, and keyboard shortcuts (`/` search, `[` / `]` step blocks).
-  - **Block Anatomy, Local Template Audit & Embedded Block X-Ray:** stacked base/witness/free weight bar, `min`–`max` fee-rate percentile spectrum pills, local **Block Audit** (template match %, fee delta, unexpected & omitted high-fee transactions from a rolling 32-height template cache in `monitor.js`), an interactive **3D / 2D Goggles Block X-Ray** canvas with feature highlighting and click-to-inspect on both engines, and transaction sort/filter controls (`order`, `feerate`, `fee`, `value`, `vsize` × `Taproot`, `SegWit`, `RBF`, `OP_RETURN`, `Consolidation`).
+  - **Unified Mempool → Chain timeline & quick ergonomics:** projected `+2`/`+1` and live `being built` cubes sit beside the confirmed isometric strip across a `⇄` divider, with clickable miner pool badges, smart search shortcuts (`tip`, `latest`, `genesis`, `halving1`-`halving4`, `segwit`, `taproot`, and pool names), quick-jump & recent-search pills, breadcrumbs, static zero-GPU skeleton loader, and keyboard shortcuts (`/` search, `[` / `]` step blocks).
+  - **Block Anatomy, Local Template Audit & Embedded Block X-Ray:** stacked base/witness/free weight bar, `min`-`max` fee-rate percentile spectrum pills, local **Block Audit** (template match %, fee delta, unexpected & omitted high-fee transactions from a rolling 32-height template cache in `monitor.js`), an interactive **3D / 2D Goggles Block X-Ray** canvas with feature highlighting and click-to-inspect on both engines, and transaction sort/filter controls (`order`, `feerate`, `fee`, `value`, `vsize` × `Taproot`, `SegWit`, `RBF`, `OP_RETURN`, `Consolidation`).
   - **Transaction Forensics, Mempool CPFP/ETA & Bidirectional Sankey:** unconfirmed status banner with projected block ETA, CPFP/ancestor/descendant effective fee rate, BIP125 RBF, first-seen time, parent/child links, and 10 s auto-refresh; efficiency & privacy heuristics (SegWit weight savings %, likely change output, batch payment, address reuse, dust count); inline labels and bidirectional hover highlighting between Sankey bands and I/O rows; expandable `Details (scripts & witness)` with ASM, witness stack preview, Taproot spend path, decoded UTF-8 `OP_RETURN` text, coinbase graffiti, locktime interpretation, and **Copy JSON**.
   - **Address QR, Balance History Chart & CSV Export:** promoted the pure ISO/IEC 18004 QR encoder to `public/js/qr.js` for scannable BIP21 address QR codes; `IndexStore.summaryForKey()` now records up to 120 balance checkpoints in its single scan for a native balance-over-time area chart; added `All / Received (+) / Sent (−)` filters and CSV export.
   - **Mining Pool pages (`#explorer/pool/<name>`, `GET /api/x/pool`) & Multi-Node Parity Check (`GET /api/x/compare`):** dedicated pool stats & recent attributed blocks view, plus one-click block/tx consensus & latency comparison across configured nodes (e.g. Core vs. `bmc`).
 
-## [0.1.6] — 2026-11-28
+## [0.1.6] - 2026-11-28
 
 **Local weather, a map of your own place, a Finder-style menu bar, the block-being-built clock,
 and a full UI & chart polish pass.** Opt in under Display settings → Weather and a ribbon of
@@ -34,7 +34,7 @@ once you press **Build street map**, the streets, buildings and names of your pl
 OpenStreetMap extract the monitor cuts and keeps for itself (no key, nothing fetched afterwards).
 Double-click a city to go there; a button or a five-second rest fetches the streets for any view.
 Nothing of this reaches out until you tick it, and every host is named in `docs/SECURITY.md`.
-**The top bar is a 28 px menu bar** in the shape of Finder's, with keys 1–9 for the pages.
+**The top bar is a 28 px menu bar** in the shape of Finder's, with keys 1-9 for the pages.
 
 ### Added
 
@@ -124,7 +124,7 @@ Nothing of this reaches out until you tick it, and every host is named in `docs/
   Node and Diversions open lists, Kiosk is one click, the page's name sits beside them, and the
   right end is the node badge (its tooltip carries the rpc round trip and the uptime) with the
   stream's state as a dot and three icon buttons. Hovering across titles with a menu open switches
-  it, Esc and a click elsewhere close, arrows move, and **1–9 jump to the nine working pages** (the
+  it, Esc and a click elsewhere close, arrows move, and **1-9 jump to the nine working pages** (the
   digit shows on each item). It never wraps at any width; the old bar of thirteen tabs was 46 px and
   69 below 1440. The node picker lives on Chain & Sync, shown only with more than one node.
 
@@ -141,7 +141,7 @@ Nothing of this reaches out until you tick it, and every host is named in `docs/
   now a dark vignette instead of a white radial, and day tiles use dark wells with a bright edge for
   today (5:1+ WCAG contrast across all skies and tiles, verified by `test/weather-contrast.test.js`).
 
-## [0.1.5] — 2026-10-08
+## [0.1.5] - 2026-10-08
 
 **BlockYard now ships on Simple mode.** A fresh install draws its 3D boards with the new Simple
 renderer: the same cubes under the same camera, flat and still, painting a frame only when the data
@@ -226,7 +226,7 @@ lightning. WebGL is the one to try on a good graphics card.
   Core's own fill at the end of the block. On the same pool it was within 5 transactions and 0.06% in
   fees of the node's own `getblocktemplate`. Each square is ordered and coloured by the rate its
   package was taken at, and no square sits below one that pays more.
-- **The block is assembled once per pool update, in about 60 ms instead of 260–400 ms.** It stops as
+- **The block is assembled once per pool update, in about 60 ms instead of 260-400 ms.** It stops as
   Core's block assembler does (after 1,000 misses in a row once the block is within 4,000 weight
   units of full), and its sort no longer uses `localeCompare`. The board and the "being built" card
   share the result.
@@ -401,9 +401,9 @@ lightning. WebGL is the one to try on a good graphics card.
   - `nettotals-zero` waits until the node has been up two minutes with peers connected. A node
     that has just restarted has moved no bytes yet, and the flag blamed the build for it.
 
-## [0.1.4] — 2026-09-22
+## [0.1.4] - 2026-09-22
 
-**A fifth AI security audit, every finding fixed the same day** — brutally honest and extremely
+**A fifth AI security audit, every finding fixed the same day** - brutally honest and extremely
 technical by request, with the DOS Diversions (the x86 interpreter and everything around it) read
 hardest of all: it came back the best-defended part of the codebase (a provably sound memory
 model, no `eval`/`Function`/WebAssembly anywhere in the client, a corrupted game binary contained
@@ -421,7 +421,7 @@ WebGL work are fixed alongside it.
 - **The RPC transport itself refuses a wallet method with no explicit authorization**, not only
   the console route in front of it. Verified against a real regtest node's wallet flow, not a mock.
 - **The audit trail is hash-chained.** Each entry's hash covers the one before it, so an entry
-  edited or removed in place is detectable — `npm run verify-audit` checks it. Tamper-evident, not
+  edited or removed in place is detectable - `npm run verify-audit` checks it. Tamper-evident, not
   tamper-proof: there is no secret key, and the report says exactly what that does and does not
   cover.
 - **Login gets the same cross-site protection every other state-changing route has.** A cross-site
@@ -442,20 +442,20 @@ WebGL work are fixed alongside it.
 
 - **The pulsar wind effect's duration now follows its (much wider) span.** 0.1.3's fix for effects
   blinking in and out on the Markets board widened the pulsar's crossing to fly from beyond one
-  edge of the panel to beyond the other, without lengthening its time to match — so the same
+  edge of the panel to beyond the other, without lengthening its time to match - so the same
   duration now covered several times the distance, and the passage rushed by. Its duration is
   derived from the actual span it has to cross, so a wide panel gets a proportionally longer
   passage instead of a faster one.
 - **The black hole's orbit runs on the effect's own clock, not the page's.** The candles/cubes it
   pulls in span were timed off the page's own uptime (`performance.now()` since load, unbounded,
-  never reset) rather than the effect's elapsed time — invisible on a freshly loaded page, and
+  never reset) rather than the effect's elapsed time - invisible on a freshly loaded page, and
   increasingly wrong on a Kiosk display or any tab left open for hours, where the same brief
   capture ramp could whip everything round many extra turns before settling. Fixed to read elapsed
   time off the effect's own bounded progress.
 
 1,468 tests, from 1,445.
 
-## [0.1.3] — 2026-09-22
+## [0.1.3] - 2026-09-22
 
 A release in two halves. The first is the **skies and the renderer**: every 3D board, sky and
 effect now draws on either of two renderers -- **Software**, as before, or **WebGL**, the same
@@ -575,7 +575,7 @@ from this release, as it is from every release. 1,445 tests, from 1,070.
 
 - **Changed: a Bitcoin Machine Code node appears in the node picker only once it is 100% synced.** One still in initial sync is a benchmark run: it is left out of the drop-down, the "also syncing" buttons and the list of nodes needing attention until it finishes. It is hidden, not unconfigured
 
-- **Fixed: About showed the node's version as "–".** Since the Mining page's network row arrived (2026-09-15, in 0.1.2), the snapshot carried two `network` keys and kept the Mining one, so the node's own version, protocol and services were lost; About read "version –", and `/api/peers` returned the mining row where its `network` should be the node's `getnetworkinfo`. The node's info is `nodeNetwork` in the snapshot now, and `/api/peers` returns it as documented
+- **Fixed: About showed the node's version as "-".** Since the Mining page's network row arrived (2026-09-15, in 0.1.2), the snapshot carried two `network` keys and kept the Mining one, so the node's own version, protocol and services were lost; About read "version -", and `/api/peers` returned the mining row where its `network` should be the node's `getnetworkinfo`. The node's info is `nodeNetwork` in the snapshot now, and `/api/peers` returns it as documented
 
 - **Added: every line Bitcoin Machine Code writes is read, or set aside by name.** The three current logs on this box -- a node in initial sync, a synced one, and production -- went from 99.1%, 94.9% and 93.2% to 100.00% each, and the rotated archives from 90.2% to 99.99% (what is left there is an older build's grammar, listed in `docs/MEASUREMENTS.md` §42). 181 new rules, a rule per line shape and no catch-alls, so a line the node adds later still shows up as unread; six shapes are set aside with the reason recorded, the rest are read with their figures, as state or, for real news (a ban, a failed block, a reorg, a stale tip), in the event feed. Three existing rules had silently stopped matching a changed line and were fixed. Parsing went from about 206,000 to about 505,000 lines a second, because each line now tries only its own tag's rules
 
@@ -611,17 +611,17 @@ from this release, as it is from every release. 1,445 tests, from 1,070.
 
 - **In development, in no release: the administrative suite.** Milestones M0 to M7 (`docs/PLAN-ADMIN-SUITE.md`): the suite is absent by default, a gate of five conditions and an elevation step, a read-only wallet view, receiving, sending, transaction tools, stopping the node, and editors for `bitcoin.conf` and BlockYard's own settings. M4 to M7 were read by four parallel reviews before they were merged, and every finding was fixed with a test (§8b). It exists in git only. The npm package, the container image and the edition builder all exclude it, and a test holds all four exclusions; this release is read-only toward your node, as every release is
 
-- **Added: the monitor reads 93% of the node's log, up from 53%.** With bmc's log grammar settled, the shapes that carried the remainder are read: the chain view's fold (its figures, plus the anomaly marker and the quiet-pass count run 27 adds), deferred UTXO merges, the dial book's memory, who announced each block first and how, compact-block hit rates and bandwidth mode, the peer-book sample by family, and the coinstats history pass. The chatty ones are state, not feed — a quarter of one run's log was fold lines, and the feed is not the place for them. `docs/MEASUREMENTS.md` §39 has the numbers, including the throughput, which did not move
+- **Added: the monitor reads 93% of the node's log, up from 53%.** With bmc's log grammar settled, the shapes that carried the remainder are read: the chain view's fold (its figures, plus the anomaly marker and the quiet-pass count run 27 adds), deferred UTXO merges, the dial book's memory, who announced each block first and how, compact-block hit rates and bandwidth mode, the peer-book sample by family, and the coinstats history pass. The chatty ones are state, not feed - a quarter of one run's log was fold lines, and the feed is not the place for them. `docs/MEASUREMENTS.md` §39 has the numbers, including the throughput, which did not move
 
-- **Fixed: a rule that had silently stopped matching.** The node began writing `retried on another peer 318, drained 4242 (gave up …)` in its orphan-drops line — one new field in a line that already parsed — and 498 lines per run quietly became unstructured rows. Nothing failed and no test noticed; it was found only by enumerating everything the parser leaves unread. The field is optional now, so logs from either grammar parse
+- **Fixed: a rule that had silently stopped matching.** The node began writing `retried on another peer 318, drained 4242 (gave up …)` in its orphan-drops line - one new field in a line that already parsed - and 498 lines per run quietly became unstructured rows. Nothing failed and no test noticed; it was found only by enumerating everything the parser leaves unread. The field is optional now, so logs from either grammar parse
 
-- **Added: an Umbrel App Store package**, kept under `umbrel/` until it is submitted (see `umbrel/README.md`). It is a wrapper, not a change to how BlockYard runs: a container image built from this repository, an entrypoint that renders `local.json` from the credentials the Umbrel `bitcoin` app exports, and a compose file that mounts the node's data directory **read-only** so the address explorer's index can be built from the block files. The index is shipped as `addressIndexBuild: "manual"` there — 124 GB of writes is not something to start unasked on a Raspberry Pi — and the log follower stays off, as it must against Bitcoin Core. The DOS Diversions ship in the image, each shareware package whole with the licence text its own terms require to travel with it. Nothing has been built, pushed or submitted; the package is files only
+- **Added: an Umbrel App Store package**, kept under `umbrel/` until it is submitted (see `umbrel/README.md`). It is a wrapper, not a change to how BlockYard runs: a container image built from this repository, an entrypoint that renders `local.json` from the credentials the Umbrel `bitcoin` app exports, and a compose file that mounts the node's data directory **read-only** so the address explorer's index can be built from the block files. The index is shipped as `addressIndexBuild: "manual"` there - 124 GB of writes is not something to start unasked on a Raspberry Pi - and the log follower stays off, as it must against Bitcoin Core. The DOS Diversions ship in the image, each shareware package whole with the licence text its own terms require to travel with it. Nothing has been built, pushed or submitted; the package is files only
 
-- **Added: the log parser reads the node's index builders.** `[txindex]`, `[txospender]`, `[addr_hist]`/`[addrhist]` and the `[trail]` line that reports all three were 2,622 lines of one IBD run's log — 6.5% of everything the node wrote — and every one of them came back as an unstructured row. Fifteen rules now read them, and the monitor keeps one record per index (how many runs, how far the runs reach, what the live tail covers, what is building or merging right now, and a finished index's totals). Coverage on that log goes from 52.8% to 59.2%, and within the family itself from 0% to 100%; the run inventory and the per-pass progress deliberately stay out of the event feed, where 759 lines of it would be the feed. `docs/MEASUREMENTS.md` §38 has the numbers, including the 19% throughput cost of fifteen more rules per line — 167,663 lines a second, against a node that writes a few hundred
+- **Added: the log parser reads the node's index builders.** `[txindex]`, `[txospender]`, `[addr_hist]`/`[addrhist]` and the `[trail]` line that reports all three were 2,622 lines of one IBD run's log - 6.5% of everything the node wrote - and every one of them came back as an unstructured row. Fifteen rules now read them, and the monitor keeps one record per index (how many runs, how far the runs reach, what the live tail covers, what is building or merging right now, and a finished index's totals). Coverage on that log goes from 52.8% to 59.2%, and within the family itself from 0% to 100%; the run inventory and the per-pass progress deliberately stay out of the event feed, where 759 lines of it would be the feed. `docs/MEASUREMENTS.md` §38 has the numbers, including the 19% throughput cost of fifteen more rules per line - 167,663 lines a second, against a node that writes a few hundred
 
-- **Fixed: the "unread log lines" flag could never name the subsystem it was about.** It re-derived the tag by matching `[...]` against the line's text — but the parser strips the tag into its own field before the text is stored, so the match never fired and every unparsed tagged line in the world was filed under `(untagged)`. On this box that read "(untagged) has 5,280 line(s)" for lines plainly tagged `[utxo_live]`, with `[idx]`'s ten thousand added silently into the same bucket, which is the one thing the census exists to prevent. It now takes the tag from the event, groups per-worker tags (`[dl:0]`…`[dl:15]`) under one entry so they cannot evict real news, and keeps the text fallback — a tag the parser cannot claim stays in the text, and naming it is how `[coinstats-hist]` was found. The tests could not have caught it: every one of them hand-built an event whose text still carried its tag, a shape the parser never produces
+- **Fixed: the "unread log lines" flag could never name the subsystem it was about.** It re-derived the tag by matching `[...]` against the line's text - but the parser strips the tag into its own field before the text is stored, so the match never fired and every unparsed tagged line in the world was filed under `(untagged)`. On this box that read "(untagged) has 5,280 line(s)" for lines plainly tagged `[utxo_live]`, with `[idx]`'s ten thousand added silently into the same bucket, which is the one thing the census exists to prevent. It now takes the tag from the event, groups per-worker tags (`[dl:0]`…`[dl:15]`) under one entry so they cannot evict real news, and keeps the text fallback - a tag the parser cannot claim stays in the text, and naming it is how `[coinstats-hist]` was found. The tests could not have caught it: every one of them hand-built an event whose text still carried its tag, a shape the parser never produces
 
-- **Fixed: a node configured with an RPC username and password was dropped entirely when its `datadir` did not exist.** The check predates username/password nodes: it reasoned that no datadir means no cookie file, so there is no way in. For a node whose credentials are in the config there is, and the datadir is only where the address index gets built from — so a missing one now costs the index and says so, rather than taking the node with it and leaving a monitor with nothing to watch. Found packaging for Umbrel, where the datadir is a mount that may not have appeared
+- **Fixed: a node configured with an RPC username and password was dropped entirely when its `datadir` did not exist.** The check predates username/password nodes: it reasoned that no datadir means no cookie file, so there is no way in. For a node whose credentials are in the config there is, and the datadir is only where the address index gets built from - so a missing one now costs the index and says so, rather than taking the node with it and leaving a monitor with nothing to watch. Found packaging for Umbrel, where the datadir is a mount that may not have appeared
 
 - **Fixed: a line with no timestamp no longer pretends the node dated it.** `parseLine` has always fallen back to the time of reading, and the event never said so. It does now (`tsFallback`), which matters for real lines and not only for Bitcoin Core: the index builders' child processes write ~40% of the family's lines with no timestamp at all, because each is a separate program whose output is redirected into the same log
 
@@ -631,7 +631,7 @@ from this release, as it is from every release. 1,445 tests, from 1,070.
 
 - **Fixed: the Peers page could stay blank for a minute or more after a restart.** Each node gets one RPC call at a time, and with the log source off the peer table comes from the 15-second tier. The 15-minute tier's first batch started 2.6 s after boot, and on the bench node it once took 68 s, so the peer poll waited behind it. That batch now starts only after the first 15-second run has answered, gives up after 10 s (its calls normally answer in under a second), and a run that timed out tries again a minute later instead of fifteen
 
-## [0.1.2] — 2026-09-17
+## [0.1.2] - 2026-09-17
 
 A day of hardening, and a new game. The headline is the **third AI security audit**, run on
 2026-09-16 over the whole codebase by four auditors in parallel, and every one of its findings
@@ -688,26 +688,26 @@ load only when their page is first opened. 1,070 tests, from 945.
 - **The moon glows, and its phases can be watched.** The same two-layer halo the sun has, in moonlight silver, stronger the fuller the moon. The phase has always followed the real calendar (full on the real full-moon dates, new on the new ones, the quarters between); under the cycle clock, where a day is 24 minutes, the calendar now runs a day per cycle day, so a whole month of phases goes by in about twelve hours on the wall. The disc is a little larger
 - **The sun has a halo, and no rings.** Its soft edge was twelve steps, which on a big panel is several pixels a step and showed as concentric rings; the ring counts are left to the fill's own rule now, about one a pixel. And a halo in front of the clouds, a wide faint corona and a tighter bright one, so the sun sits in its own light rather than being a coin on the sky
 - **The Earth sky's cirrus is gas, not a chain of discs.** Each high wisp was a row of hard-edged flat discs fourteen pixels apart, and where they overlapped the outlines stacked into a visible row of rings. A wisp is a scatter of soft-edged puffs now, built the way the cumulus is, jittered off the line and stretched along it, so nothing in it has an edge to band
-- **The Earth sky's sun and moon are there to be seen.** The sun is half again as big and its disc is drawn in front of the clouds (its glow still behind them), so it is no longer a pale spot under a cumulus at noon; the moon likewise. A board can say where its horizon is — Scorched Yard's land fills the lower third, so its sun sets behind the hills instead of under them. And a **Moon** choice under the Earth: up every night, highest at midnight and never thinner than a fat crescent (the shipped choice), or its real track and phase, which some nights means no moon at all
-- **One sky per board: the Galaxy or the Earth** (docs/PLAN-SKIES.md; operator: "The skybox settings are not clear in the preferences, for which sky settings apply to which panel"). There were two skies described from two directions and no board named anywhere: one global Space-or-Living switch for every board at once, six scattered "Star field" toggles that under the living sky meant "draw the day or draw nothing", and four private galaxy switches beside the Sky tab's own. Now: the Sky tab opens with a table of every board that has a sky and the one it draws — Block space (and the Kiosk's left panel), Markets & Price (and its right), Tetrust, Blockout, Blockanoid, Scorched Yard — each a select for **Galaxy**, **Earth** or **None**; below it, the two skies with only their own controls, never dimmed. Each board's tab carries the same one **Sky** choice in place of its old star and galaxy toggles, and the games' panels have one **sky** button round the three. The star-field sky is named the **Galaxy** (not Space, which is Block space's word), its arms toggle is **Spiral arms** and its placement **Arms centre**; the living sky is the **Earth**. Scorched Yard ships under the Earth, everything else under the Galaxy. A stored setting comes forward drawing exactly what it drew: stars off becomes none, stars on becomes whichever sky the old global switch named; the step is idempotent, because server-stored settings carry no version and re-run it on every boot
-- **A board can ask for a harder lamp.** The renderer put every face of every cube between 0.34 and 0.86 of its own colour with the top at 0.8 — a narrow band, which reads as tinted rather than lit. `lightGain` stretches that range about its middle and `topLight` sets where the tops sit; 1 and 0.8 are exactly what every board drew before. Scorched Yard's field uses a hard lamp at the viewer, so the front of the land carries the light and the strata separate
+- **The Earth sky's sun and moon are there to be seen.** The sun is half again as big and its disc is drawn in front of the clouds (its glow still behind them), so it is no longer a pale spot under a cumulus at noon; the moon likewise. A board can say where its horizon is - Scorched Yard's land fills the lower third, so its sun sets behind the hills instead of under them. And a **Moon** choice under the Earth: up every night, highest at midnight and never thinner than a fat crescent (the shipped choice), or its real track and phase, which some nights means no moon at all
+- **One sky per board: the Galaxy or the Earth** (docs/PLAN-SKIES.md; operator: "The skybox settings are not clear in the preferences, for which sky settings apply to which panel"). There were two skies described from two directions and no board named anywhere: one global Space-or-Living switch for every board at once, six scattered "Star field" toggles that under the living sky meant "draw the day or draw nothing", and four private galaxy switches beside the Sky tab's own. Now: the Sky tab opens with a table of every board that has a sky and the one it draws - Block space (and the Kiosk's left panel), Markets & Price (and its right), Tetrust, Blockout, Blockanoid, Scorched Yard - each a select for **Galaxy**, **Earth** or **None**; below it, the two skies with only their own controls, never dimmed. Each board's tab carries the same one **Sky** choice in place of its old star and galaxy toggles, and the games' panels have one **sky** button round the three. The star-field sky is named the **Galaxy** (not Space, which is Block space's word), its arms toggle is **Spiral arms** and its placement **Arms centre**; the living sky is the **Earth**. Scorched Yard ships under the Earth, everything else under the Galaxy. A stored setting comes forward drawing exactly what it drew: stars off becomes none, stars on becomes whichever sky the old global switch named; the step is idempotent, because server-stored settings carry no version and re-run it on every boot
+- **A board can ask for a harder lamp.** The renderer put every face of every cube between 0.34 and 0.86 of its own colour with the top at 0.8 - a narrow band, which reads as tinted rather than lit. `lightGain` stretches that range about its middle and `topLight` sets where the tops sit; 1 and 0.8 are exactly what every board drew before. Scorched Yard's field uses a hard lamp at the viewer, so the front of the land carries the light and the strata separate
 - **The sun is not white.** The Living sky's sun ran to a near-white disc at noon; it is deep orange on the horizon and warm gold overhead now, which is what a sun looks like to an eye rather than to a camera
 - **The Living sky no longer depends on the Star field switch.** With the Living sky chosen and that switch off, every board went black: a control about stars was hiding the whole day. A board that asks for the Living sky now draws it whatever the star switch says, and the star field still comes out at night by itself
 - **The deep sky belongs to the star field.** The spiral galaxy, nebulae, dust lanes, halo clusters and distant galaxies are off while the Living sky is drawing, the way the Space effects already are, and their rows in Display settings → Sky are dimmed and say "Star field only" (the Living sky's own rows dim the same way under Space). Nothing is forgotten: choosing Space brings them all back as saved. Scorched Yard's panel hides its star and galaxy switches under the Living sky for the same reason
 - **The Block space lamp hangs in six places at three heights**: straight above, top left, top right, bottom left, bottom right, or at the viewer, each low, middle or high (Display settings → Block space → Light and Light height). A saved upper-left, upper-right or front comes forward as top left, top right and the viewer
-- **The Living sky**: a second sky type (Display settings → Sky → Sky: Living sky) for every board that draws a sky — a real day from this machine's clock. The sun rises on the left and sets on the right, the dome passes through night, dawn, day and dusk by the sun's altitude, a twilight glow stands at the sun's side, clouds drift lit from the sun (cumulus in clusters of soft discs, cirrus above them), the moon comes up at tonight's phase with its terminator, and the star field fades in as the sun goes down. A clock setting (real time, a day every 24 minutes, a fixed hour), weather (clear, scattered, overcast, storm with rain and lightning), cloud cover, an optional latitude for real sunrise and season, and switches for crepuscular rays, a rainbow and shooting stars. Drawn under the same canvas rules as everything else (no gradients or blend modes: the dome is one huge soft disc cached until the sun moves half a degree). The Space effects are off while the Living sky is on, their switches kept
+- **The Living sky**: a second sky type (Display settings → Sky → Sky: Living sky) for every board that draws a sky - a real day from this machine's clock. The sun rises on the left and sets on the right, the dome passes through night, dawn, day and dusk by the sun's altitude, a twilight glow stands at the sun's side, clouds drift lit from the sun (cumulus in clusters of soft discs, cirrus above them), the moon comes up at tonight's phase with its terminator, and the star field fades in as the sun goes down. A clock setting (real time, a day every 24 minutes, a fixed hour), weather (clear, scattered, overcast, storm with rain and lightning), cloud cover, an optional latitude for real sunrise and season, and switches for crepuscular rays, a rainbow and shooting stars. Drawn under the same canvas rules as everything else (no gradients or blend modes: the dome is one huge soft disc cached until the sun moves half a degree). The Space effects are off while the Living sky is on, their switches kept
 
 ### Scorched Yard
 
 - **Fixed: Scorched Yard's Shooter and Chooser were far too accurate.** Both fired the exact shot the physics search found, with no error: over 200 simulated games the Shooter hit with 60% of its first shots and the Chooser with 95%, as often as the Spoiler the manual calls nearly perfect. Every personality that searches now aims the way a person does, off by an error that grows with the distance and shrinks with each shot at the same target. First-shot hit rates now: Moron and Tosser about 5%, Shooter and Poolshark about 23%, Chooser about 43%, Spoiler about 84%, Cyborg about 76%, and the Shooter closes from 23% to 32% by its third shot. A test holds the order and the bands
 - **Scorched Yard: each personality has its own colour.** A tank took its colour from its seat, so the first opponent was blue and the second green whatever played there. Now You are orange, the Moron yellow, the Shooter blue, the Poolshark cyan, the Tosser green, the Chooser purple, the Spoiler red, the Cyborg pink and the Unknown grey (which gives nothing away about the personality it draws), and a second or third of one kind is a lighter or darker shade. The scoreboard's dot follows the tank's colour too; it had been a colour per seat, so a red Spoiler was listed with a blue dot
 - **Scorched Yard's opponents are shuffled every game.** With the shipped mix, the seats were filled from a fixed list in order, so two opponents were a Shooter and a Tosser in every game. Each new game now deals the six personalities (Shooter, Tosser, Chooser, Spoiler, Cyborg, Poolshark) in a fresh order: two opponents are a different pair each time, up to six are all different kinds, and a seventh starts a new deal. Naming one kind in *Their kind* still fills every seat with it
-- **Scorched Yard: the rest of the control plan.** *Correcting*: click an enemy tank to mark it; after your shot the panel says how it did against it (*10 over*, *6 short*, *close*, *hit*) and **C** sets the power that miss implies, from your own last shot. *Weapons*: **W** opens a grid of what you own, biggest blast first, with counts and keys; **1–9** pick in the shop's order; **Q** picks your last weapon; the item pills are buttons. *The aim guide*: a ghost of the first fifth of the flight while you aim, or the whole flight, or off. *The fire button* names what it will send, and the last of a weapon sold one at a time asks once before it goes. A press on your own tank turns the barrel without touching the power. The keys are a table. Three new settings: Aim guide, Correction helper, Confirm the last of a weapon
-- **Scorched Yard: the old wind code is gone.** The four earlier wind pictures (marching particles, dashed currents, a plasma wash, bowing bands), the smoke dye the fluid first carried, and the air clock only they used are deleted, with the tests that covered only them: the wind module drops from about 400 lines to 69, and the air module loses its dye grid. What is drawn is unchanged — the simulated air, its flow lines, and the sky's faint ripple
+- **Scorched Yard: the rest of the control plan.** *Correcting*: click an enemy tank to mark it; after your shot the panel says how it did against it (*10 over*, *6 short*, *close*, *hit*) and **C** sets the power that miss implies, from your own last shot. *Weapons*: **W** opens a grid of what you own, biggest blast first, with counts and keys; **1-9** pick in the shop's order; **Q** picks your last weapon; the item pills are buttons. *The aim guide*: a ghost of the first fifth of the flight while you aim, or the whole flight, or off. *The fire button* names what it will send, and the last of a weapon sold one at a time asks once before it goes. A press on your own tank turns the barrel without touching the power. The keys are a table. Three new settings: Aim guide, Correction helper, Confirm the last of a weapon
+- **Scorched Yard: the old wind code is gone.** The four earlier wind pictures (marching particles, dashed currents, a plasma wash, bowing bands), the smoke dye the fluid first carried, and the air clock only they used are deleted, with the tests that covered only them: the wind module drops from about 400 lines to 69, and the air module loses its dye grid. What is drawn is unchanged - the simulated air, its flow lines, and the sky's faint ripple
 - **Fixed: Scorched Yard's computer players seemed to aim at tanks already destroyed.** A computer player chose its shot only when its thinking pause ran out, so for the whole pause its gauge (and, in cheat mode, its trajectory) still showed its previous shot, usually aimed at the tank it had just destroyed. It now plans the moment its turn begins, against the tanks alive then, and its barrel and power ease from the old aim to the new one while it thinks. Cheat mode draws only your own firing solution. And the random shot that the Moron fires, and that the Shooter and Poolshark fall back on, heads toward a living enemy instead of the middle of the field, which had kept shelling the empty half once the tanks there were gone: in 4,357 simulated shots none now fires away from every tank still standing, against 20 before
 - **Fixed: Scorched Yard froze when the land was blown up.** Measured on a nuke in the browser: frames of 150 ms, and 136 frames over 33 ms in seven seconds. Four causes, each measured and fixed. The simulated air re-ran six seconds of warm-up and read the land canvas back from the GPU on every crater; it now does that only for a new round's land, and a crater moves the air's floor from the rules' own column heights. The land's redraw used the renderer's general paint sort, which builds an outline for every cube and tests pairs for overlap, 43 ms for 1,800 resting cubes twice a blast; resting land now draws in a known order (back rows first, columns outside in), pixel-identical in a full-canvas diff and 7 ms. The flow lines were 5,500 separate round-capped segments a frame; they are continuous paths at half the points. And the wind layer redrew at sixty frames a second during every shot; it is held to thirty, and the effects' soft fills name a modest ring count rather than one per pixel of radius. The same nuke now runs with a worst frame of 33 ms, like the idle game
 - **Scorched Yard: the flow lines fade out at the edges instead of vanishing.** A tracer was removed the moment it crossed the field's edge, so its whole line disappeared at once. Each line segment now fades by how near it is to the left, right or top edge, and a tracer runs on past the boundary, out of sight and already faded, before it is reborn
-- **Scorched Yard: the simulated air is shown as streaklines, not smoke.** Any soft density drifting across the sky reads as smoke however it is tuned. The picture is now the wind-map kind: 320 weightless tracers carried by the simulated velocity, each drawn as a thin line along its recent path, so the lines curve where the air curves — up over a hill, round the eddy behind it. They taper to nothing at both ends with no bright head, and the whole field is four strokes, about a millisecond and a half to draw. The simulation's smoke is no longer computed in the game, which also brings its per-frame cost back to under half a millisecond
+- **Scorched Yard: the simulated air is shown as streaklines, not smoke.** Any soft density drifting across the sky reads as smoke however it is tuned. The picture is now the wind-map kind: 320 weightless tracers carried by the simulated velocity, each drawn as a thin line along its recent path, so the lines curve where the air curves - up over a hill, round the eddy behind it. They taper to nothing at both ends with no bright head, and the whole field is four strokes, about a millisecond and a half to draw. The simulation's smoke is no longer computed in the game, which also brings its per-frame cost back to under half a millisecond
 - **Scorched Yard: the air is an actual fluid simulation.** Every earlier wind effect was kinematic, sprites and finally sine curves told where to be at a given moment, so nothing in them could flow round anything. The wind layer now runs a small Stable Fluids solver (96 by 48 cells, about half a millisecond a step): the wind drives the air toward its speed and direction, the land is the solid floor so the air rises over the hills and rolls into eddies behind them, vorticity confinement keeps the eddies alive, and streams of smoke breathed in on the upwind edge are carried, bent and pulled apart by that flow. A new round's land gets eight simulated seconds of warm-up, so the air is already flowing when it is seen; a change of wind turns the air round by its own momentum. The smoke's opacity is compressed so thin smoke downstream stays visible and the dense streams at the edge do not dominate, and it reads stronger against a bright sky than a dark one. The bowing bands are gone; the faint refraction of the sky underneath stays
 - **Scorched Yard: twice the bands of air, and they hold up in daylight.** Ten bowing bands instead of five. Pale air on a pale blue sky has a fraction of the contrast it has on black, so the bands sample how bright the sky behind them is every second and a half and carry up to about three times more at noon, and no more than before at night
 - **Scorched Yard: the wind is seen by what it does to the sky.** Every streak had a bright head and a fading tail, which is the shape of a meteor, so on a starry sky the wind read as shooting stars. The streaks and the dashed currents are gone. The sky behind the land now refracts: it is copied across the wind plane in narrow columns, each lifted or lowered by a wave that rolls downwind at the wind's speed, so the stars, the moon and the clouds sway a few pixels as if seen through moving air; the land in front is untouched. Over it, a handful of broad, faint bands of air bow as they cross, with no head and no point anywhere in them. Both follow a signed distance the air has travelled, so they only move downwind and bend round through zero when the wind turns, and neither draws anything in still air
@@ -717,7 +717,7 @@ load only when their page is first opened. 1,070 tests, from 945.
 - **Scorched Yard's land is brighter.** The tanks and the land go through the same lamp; the tanks looked lit because their paint is bright. Each stratum is lifted a fifth to a quarter in value at the same saturation, so the front of the land sits where the front of a tank does
 - **Scorched Yard: the mouse drag clicks.** The keys and the wheel clicked as the aim moved; dragging on the field was silent. It clicks on every whole degree and every ten of power it crosses, no more than every 45 ms, so a slow drag ticks and a fast one whirs
 - **Fixed: Scorched Yard's panel showed the wrong tank's cash while you shopped.** A purchase always took the money; the "This turn" panel was showing the tank whose turn it was when the round ended, and when that was a computer player its cash sat there unmoved while yours went down in the shop's own header. Between rounds the panel shows the human, marked "shopping"
-- **Scorched Yard: vibrant strata, and a lamp that no longer bleaches them.** The land's five strata were dust-and-shadow browns that read as tinted whatever the lamp did; they are the same strata at full saturation now — hot magma, slate rock with some blue in it, terracotta clay, golden soil, a green that is green. The lamp gain comes down from 2.15 to 1.7: the front face sits at about 1.1 of its own colour and the face turned away under 0.2, where the higher gain had pushed the front past the point a channel clips and a saturated colour goes pale, which was the wash that kept being reported
+- **Scorched Yard: vibrant strata, and a lamp that no longer bleaches them.** The land's five strata were dust-and-shadow browns that read as tinted whatever the lamp did; they are the same strata at full saturation now - hot magma, slate rock with some blue in it, terracotta clay, golden soil, a green that is green. The lamp gain comes down from 2.15 to 1.7: the front face sits at about 1.1 of its own colour and the face turned away under 0.2, where the higher gain had pushed the front past the point a channel clips and a saturated colour goes pale, which was the wash that kept being reported
 - **Fixed: tanks in the air and in the ground after a new Scorched Yard game.** The land canvas was redrawn only when the land's version number moved, and a fresh game restarts that count where the last one began, so a new game after changing the opponent count (or a restart before a shot) placed the new tanks over the old terrain. The cache is cleared on every new game and every new round. The placement itself was always right: a test now stands three, five and eight seats on their ground over forty seeds each
 - **Scorched Yard: the air is a steady flow with currents.** Reborn particles used to re-enter at the upwind edge, so in a light wind the field was dense there and empty downwind, and the density itself read as a front rolling in; a particle that runs out of life is reborn anywhere now, and only one that leaves the field comes back at the edge. Each particle carries a tail, drawn as a ribbon that thins and fades, so what moves reads as carried rather than as dots. And the currents themselves are drawn: a few dozen streamlines traced through the same field, bending round the same eddies, animated by a dash offset that runs downwind at the wind's speed
 - **Fixed: Scorched Yard's air rushed backwards through a change of wind.** The wind layer's wash and its eddies took the page's clock and multiplied it by a rate that depended on the wind, so on a page a day old the smallest change in the wind moved them by a day's worth of travel, and flipped them end to end when the direction turned. The air keeps its own clock now, integrated a frame at a time at the current wind's rate: a change of wind changes how fast it runs from there on, and nothing else. And the field no longer scrolls its two octaves against each other vertically, which read as motion against the wind: it morphs in place, and the wind's drift is the only travel there is
@@ -725,60 +725,60 @@ load only when their page is first opened. 1,070 tests, from 945.
 - **Scorched Yard: cheat mode.** A switch on the panel and in Display settings draws the firing solution while you aim: the shell's own path under this round's wind and the game's gravity, clipped where it would meet the dirt, with a ring where it lands. It is recomputed every frame the aim moves, so the arc bends live under the wind. It is the rules' own trajectory, so what it draws is what the shot does
 - **Scorched Yard: the air is a flow field.** The wind layer is no longer dashes told where to be at time t: it is particles advected through the curl of a drifting noise field, over a faint plasma wash of the same flow, so what moves is material being carried, bent by eddies on the way. The swirl is capped at a third of the base wind, so every particle nets downwind and no streak ever points upwind. A change of wind bends the flow into the new speed and direction over half a second instead of swapping layers
 - **Scorched Yard: the wind's strength changes every turn, its direction once a round.** Holding both for a whole round made the wind something you read once and forgot; holding neither was the flip-flop that started this. The round draws a direction and keeps it, and every turn draws a fresh strength within it
-- **Scorched Yard: the air runs at one steady speed.** The wind layer carried a gust — a slow wave that lengthened and quickened every streak together by a third either way. It never reversed (measured frame by frame, no streak ever moves upwind) but a stream that surges and eases while the gauge reads one number does not look like that number. The gust is gone: the streaks advance at exactly the rate the gauge says
+- **Scorched Yard: the air runs at one steady speed.** The wind layer carried a gust - a slow wave that lengthened and quickened every streak together by a third either way. It never reversed (measured frame by frame, no streak ever moves upwind) but a stream that surges and eases while the gauge reads one number does not look like that number. The gust is gone: the streaks advance at exactly the rate the gauge says
 - **Scorched Yard: a restart button.** A war is five rounds, and a player knocked out in round one had nothing to do but watch the computer finish it. **Restart** on the panel, or **F2**, starts a fresh war from round one at any moment, and a knocked-out player is told so
 - **Scorched Yard: the wind changes by crossfade, and says which way it blows.** A new wind used to replace the old one between two frames, so every streak jumped. The old air thins away while the new air comes up over it, already at its own speed and in its own direction, over about half a second; the new one leads, so the direction is readable long before the old one is gone. A row of chevrons at the top of the field points downwind, as many as the wind is strong, brightest just after a change
 - **Scorched Yard's wind holds for a round.** A new wind mode, **Once a round**, is how the game ships: the wind is drawn when the round starts and keeps its direction and its strength until the round ends, so the air blows one way while you read it and every shot in the round is judged against the same gauge. The original's every-turn wind is still there under Display settings → Scorched Yard → Wind, and it can still turn right around between two shots
 - **Fixed: nothing could be bought in Scorched Yard's shop.** Every panel decided whether to redraw by comparing its new markup with `box.innerHTML`, which a browser hands back normalised, so the comparison never matched and the markup was rebuilt on every draw. That was harmless while the board only drew on events and fatal once the wind kept it drawing thirty times a second: a button replaced between the press and the release is never clicked. Each panel remembers what it wrote, and the shop keeps its scroll position when something is bought
 - **Scorched Yard's controls, the first step of the rescoped plan.** A held arrow accelerates (one a step, then two, then five, so the whole arc is about a second and a half and the last degree is still one press); Shift is fine and Ctrl coarse, and the keys line says so; **, and .** nudge the power by one for bracketing; the **wheel** over the field changes power, and with Shift the angle; **click the angle or the power** on the panel and type it; **R** fires the last shot again
-- **Scorched Yard's explosions are painted, not built out of tiles.** The renderer already knew how to draw a firework — a white core, a shockwave, sparks that curve and trail and twinkle, and smoke built from flat discs that add up to a soft cloud — and a shell landing now draws with the same machinery, through the board's own projection, so the fire is exactly over the crater it made. A tank going up takes its own colour, and the dirt's dust is a low puff. `details3d` gained one seam for it: a board may hand the renderer an `overlay` to paint after the cubes, with the projector and `softStops`
-- **Scorched Yard: the aim gauge.** A protractor stands over the tank whose turn it is — ticks every fifteen degrees, the round numbers written in, a needle along the current angle whose length is the power, and the angle and power printed at its tip. It dims for a computer player's turn, so you can see what it is about to do
+- **Scorched Yard's explosions are painted, not built out of tiles.** The renderer already knew how to draw a firework - a white core, a shockwave, sparks that curve and trail and twinkle, and smoke built from flat discs that add up to a soft cloud - and a shell landing now draws with the same machinery, through the board's own projection, so the fire is exactly over the crater it made. A tank going up takes its own colour, and the dirt's dust is a low puff. `details3d` gained one seam for it: a board may hand the renderer an `overlay` to paint after the cubes, with the projector and `softStops`
+- **Scorched Yard: the aim gauge.** A protractor stands over the tank whose turn it is - ticks every fifteen degrees, the round numbers written in, a needle along the current angle whose length is the power, and the angle and power printed at its tip. It dims for a computer player's turn, so you can see what it is about to do
 - **Scorched Yard is lit from the viewer.** The field was lit from straight overhead, which lit the tops of the cubes and left every face you actually look at on one flat shade. The lamp stands low and at the viewer now, so the front of the board carries the light and the strata separate
-- **Scorched Yard, the wind is its own flat layer.** It used to be tiles in the 3D field: they bobbed as they crossed, they were drawn over the hills they should have passed behind, and a gust that eased off dragged them backwards (the wind appeared to change direction while you were thinking). The air is now a plain 2D plane between the sky and the land — level streaks whose length is the wind's speed, in three bands of depth, the land in front of them hiding whatever goes behind a hill. It keeps blowing while the board is idle, at its own rate, and only ever blows one way
+- **Scorched Yard, the wind is its own flat layer.** It used to be tiles in the 3D field: they bobbed as they crossed, they were drawn over the hills they should have passed behind, and a gust that eased off dragged them backwards (the wind appeared to change direction while you were thinking). The air is now a plain 2D plane between the sky and the land - level streaks whose length is the wind's speed, in three bands of depth, the land in front of them hiding whatever goes behind a hill. It keeps blowing while the board is idle, at its own rate, and only ever blows one way
 - **Scorched Yard, the blast is made of blocks.** The fireball, the shockwave, the embers and the smoke were spheres, and the engine gives a sphere a rim and a glint, so an explosion was a heap of bubbles on the dirt. They are blocks now, like the land, the tanks and the shells: a fireball on the field's own grid, hot at the centre and dark at the rim, a ring racing out, embers thrown on ballistic paths, and smoke that rises, spreads, drifts downwind and thins by its alpha rather than shrinking away
-- **Scorched Yard, attract mode** (M5): a **watch** switch on the game's panel (and Display settings → Scorched Yard → Attract mode) hands your chair to another computer player — every seat is a computer player, a round rolls into the next without waiting at the shop, and when one of them wins the war a fresh one begins. Nothing is written to the high-score table for a war nobody played
-- **Scorched Yard**: the field runs to the frame's edges and its bottom (no sky under or beside the land); the wind is visible — motes of dust drift across the field at its speed and in its direction, a pennant on every turret streams downwind and lifts with the strength, and under the Living sky the clouds drift with the round's wind
+- **Scorched Yard, attract mode** (M5): a **watch** switch on the game's panel (and Display settings → Scorched Yard → Attract mode) hands your chair to another computer player - every seat is a computer player, a round rolls into the next without waiting at the shop, and when one of them wins the war a fresh one begins. Nothing is written to the high-score table for a war nobody played
+- **Scorched Yard**: the field runs to the frame's edges and its bottom (no sky under or beside the land); the wind is visible - motes of dust drift across the field at its speed and in its direction, a pennant on every turret streams downwind and lifts with the strength, and under the Living sky the clouds drift with the round's wind
 - **Scorched Yard, the look** (M4): a shockwave ring and smoke that rises, grows and drifts on the wind after every blast; a tank's death as sparks in its colour and three pieces of hull tumbling; dust where fallen dirt lands; a tank's fall animated, by gravity or slowly under a drawn parachute; tracks under the hull; the tanks talk ("Nuke 'em!", "Ouch!", "Tell my wife…") in a bubble over the field; a march in D minor as the game's music; under the Living sky each round draws its own hour; music, talk and per-round-sky switches; a screenshot in the guide
-- **Scorched Yard, the computer players** (M3): the manual's eight personalities — Moron, Shooter (straight shots), Poolshark (bank shots off rubber walls), Tosser (lobs, correcting by halves), Chooser (the best of the three), Spoiler (nearly perfect, from the wind and gravity), Cyborg (a Spoiler with a grudge for whoever hit it, the weakest, the leader), Unknown (drawn each round) — planning with a side-effect-free shot simulator that carries the walls, the dirt and the tanks; they use batteries and shields before firing and shop to their tastes; a setting fields a mix or one kind
-- **Scorched Yard, the roster and the shop** (M2): the manual's thirty-three weapons at the manual's prices, packs and blast radii (SCORCH.DOC) with the original's behaviours — the four blasts, Leap Frog's three growing warheads, Funky Bomb, MIRV and the nine-head Death's Head, the tracers, three rollers, the riot charge and blast as wedges cut from the turret, the riot bombs, the dirt shells, liquid dirt that oozes and fills, the dirt charge, the earth disrupter, napalm that flows and burns, the diggers and sandhogs that bore, plasma thrown from the tank, the laser — and eleven accessories (Shield, Force and Heavy shields, Mag Deflector and Super Mag, parachute, battery, auto defense, fuel, contact trigger, heat guidance); the manual's six wall modes with none as the default; several shells in flight at once; cash for damage, kills and survival, interest between rounds, and the shop in the round-end overlay; the items line and cash on the HUD; keys to drive, heal, shield and arm; the computer players shop too; fire and beams on screen
+- **Scorched Yard, the computer players** (M3): the manual's eight personalities - Moron, Shooter (straight shots), Poolshark (bank shots off rubber walls), Tosser (lobs, correcting by halves), Chooser (the best of the three), Spoiler (nearly perfect, from the wind and gravity), Cyborg (a Spoiler with a grudge for whoever hit it, the weakest, the leader), Unknown (drawn each round) - planning with a side-effect-free shot simulator that carries the walls, the dirt and the tanks; they use batteries and shields before firing and shop to their tastes; a setting fields a mix or one kind
+- **Scorched Yard, the roster and the shop** (M2): the manual's thirty-three weapons at the manual's prices, packs and blast radii (SCORCH.DOC) with the original's behaviours - the four blasts, Leap Frog's three growing warheads, Funky Bomb, MIRV and the nine-head Death's Head, the tracers, three rollers, the riot charge and blast as wedges cut from the turret, the riot bombs, the dirt shells, liquid dirt that oozes and fills, the dirt charge, the earth disrupter, napalm that flows and burns, the diggers and sandhogs that bore, plasma thrown from the tank, the laser - and eleven accessories (Shield, Force and Heavy shields, Mag Deflector and Super Mag, parachute, battery, auto defense, fuel, contact trigger, heat guidance); the manual's six wall modes with none as the default; several shells in flight at once; cash for damage, kills and survival, interest between rounds, and the shop in the round-end overlay; the items line and cash on the HUD; keys to drive, heal, shield and arm; the computer players shop too; fire and beams on screen
 - **Scorched Yard, the first cut** (docs/PLAN-SCORCHED-YARD.md, M1): Scorched Earth on the block engine, under Diversions. A 96×48 field of dirt cubes drawn as runs by stratum, tanks with a turning barrel, a shell that flies under gravity and wind with the original's angle and power, craters, dirt that falls and settles, fall damage, death and its blast, the four wall modes, four missiles, one human against two computer players (the Moron; more opponents and personalities to come), turns, a game of rounds, a HUD with the wind and every tank's health, the mouse to aim, a high-score table, and a settings group for the rules
 
-## [0.1.0] — 2026-09-16
+## [0.1.0] - 2026-09-16
 
 The first minor release, two days after the initial 0.0.9, and everything since it in one place:
 the 0.0.10 that was prepared on 2026-09-15 was never published, and its changes ship here. Four
 things shaped it. The **first outside review** of 0.0.9 on bitcointalk, which called out a monitor
-that bound every interface with no sign-in: 0.1.0 ships hardened — this machine only, sign-in on,
+that bound every interface with no sign-in: 0.1.0 ships hardened - this machine only, sign-in on,
 HTTPS with a certificate it makes itself, and no outbound connection at all until the exchange
 feed is switched on. A day of **use on a laptop screen**, which found every tab a scroll: every
 page now packs to one screen at 1093×945, and the Mining tab follows mempool.space's dashboard
-with its **View more** panels. **Appearance**: the layout's colours are a setting — light or
+with its **View more** panels. **Appearance**: the layout's colours are a setting - light or
 dark, five themes, or nine colours of your own. And the **DOS Diversions**: Wolfenstein 3D, DOOM
 and Quake, unmodified shareware on a PC emulated in the browser, written here with no
 dependencies, because "can it run DOOM?" deserved a straight answer. 945 tests, from 862.
 
-Upgrading from 0.0.9: [docs/INSTALL.md §11](docs/INSTALL.md#11-updating) — the first start after
+Upgrading from 0.0.9: [docs/INSTALL.md §11](docs/INSTALL.md#11-updating) - the first start after
 the update serves HTTPS, creates the `admin` account and prints its password once.
 
 ### Security
 
 - **Hardened defaults** (after the first outside review of 0.0.9): the monitor binds `127.0.0.1`
-  and requires sign-in out of the box — the first start creates the `admin` account and prints its
+  and requires sign-in out of the box - the first start creates the `admin` account and prints its
   password once (or takes `BLOCKYARD_ADMIN_PASSWORD`). Reach it from elsewhere over an SSH tunnel,
   or bind a LAN address with `BLOCKYARD_BIND` / `server.hosts`; open read-only access is a choice
   (`BLOCKYARD_AUTH=0`), announced at boot. The boot banner says how to reach a loopback-only
   monitor. Existing installs keep whatever `config/local.json` says.
 - **HTTPS by default.** Every listener serves HTTPS; with no certificate named, the first start
-  makes the monitor its own self-signed one under `<data>/tls/` — written without dependencies
+  makes the monitor its own self-signed one under `<data>/tls/` - written without dependencies
   (`server/tls/selfsigned.js`: a v3 X.509 certificate assembled in DER and signed with ECDSA P-256
-  over SHA-256), naming the bound hosts, this machine's addresses and hostname — and remakes it
+  over SHA-256), naming the bound hosts, this machine's addresses and hostname - and remakes it
   near expiry or when a bound address is missing from it. `blockyard tls` remakes it by hand
   (`--san` to add names, `--print` to export it). Your own certificate still replaces it;
   `BLOCKYARD_TLS=0` serves plain HTTP behind a proxy. The installer's summary and port probe know
   both schemes.
 - **The installer asks twice before a non-loopback bind.** A LAN or wildcard address is written
   only when the operator types it and confirms it; the default it offers is `127.0.0.1`.
-- **Market polling is off by default** — a new checkbox, **Display settings → Markets & Price →
+- **Market polling is off by default** - a new checkbox, **Display settings → Markets & Price →
   Enable market polling**, shared by every screen. A fresh install makes no outbound connection
   but to the node: the Markets and Kiosk tabs say that polling is off and where the switch is,
   Overview's price line stays hidden and the explorer shows no dollar figures. Ticking it takes
@@ -787,13 +787,13 @@ the update serves HTTPS, creates the `admin` account and prints its password onc
 
 ### Appearance
 
-- **A first tab in Display settings for the colours of the layout.** A theme mode — Light, Dark,
-  or System, which follows the operating system and changes with it — and theme cards with swatch
+- **A first tab in Display settings for the colours of the layout.** A theme mode - Light, Dark,
+  or System, which follows the operating system and changes with it - and theme cards with swatch
   strips of the face the mode picks: **BlockYard** (the shipped look, the default; its dark face
   is value for value what the monitor drew before), **Mono** (clean grayscale), **Nous** (GitHub's
   chrome with a Nous blue accent), **GitHub** (Light Default and Dark Default) and **Catppuccin**
-  (Latte and Mocha). **Custom** is nine colour pickers — page, panels, text, muted text, accent,
-  lines, good, warning, bad — with the rest of a face derived from them (a raised panel, the
+  (Latte and Mocha). **Custom** is nine colour pickers - page, panels, text, muted text, accent,
+  lines, good, warning, bad - with the rest of a face derived from them (a raised panel, the
   softer rules, the fainter text, the darker accent of a pressed button), and whether Custom is
   light or dark read off its page colour; **customise <theme>** copies the theme on screen into
   the pickers so a custom scheme starts from a look. Saved on the server with the other settings,
@@ -802,7 +802,7 @@ the update serves HTTPS, creates the `admin` account and prints its password onc
 - The theme is applied through the CSSOM (the page's custom properties rewritten on `<html>`),
   which the content-security policy permits where a style attribute is refused. The charts' axis
   text, grid lines and tooltips, the order-book depth chart's two sides and the market charts'
-  grounds follow the theme — they were literals of the dark look, and a light theme would have
+  grounds follow the theme - they were literals of the dark look, and a light theme would have
   drawn grey-on-grey. The 3D boards stay space, and the Explorer's block and transaction pages
   keep their own dark cards.
 
@@ -811,20 +811,20 @@ the update serves HTTPS, creates the `admin` account and prints its password onc
 - **The Mining tab has the network row**: reward stats over the last 144 blocks, the difficulty
   period (blocks remaining, the estimated and the previous change, the next halving), a week of
   pools with luck and counts, a year of hashrate with the difficulty's steps, and the last twelve
-  adjustments as a table — every figure from this node alone (`server/collect/network.js`:
+  adjustments as a table - every figure from this node alone (`server/collect/network.js`:
   `getblockstats` for the reward window, block headers for the periods and a daily sample, the
   week's coinbases read in the background at the lowest RPC priority).
 - **mempool.space's layout**: two columns in its order (reward stats, difficulty adjustment;
   pools, hashrate; recent blocks, adjustments) under the block flow, our own panels beneath, and
-  **View more »** on four cards opening that card full screen — the whole week of pools as a
+  **View more »** on four cards opening that card full screen - the whole week of pools as a
   table, the year's chart large, the whole attributed window of blocks, a year of adjustments.
 - **The pool chart is a labelled pie**: every pool named beside its slice and joined to it by a
   leader in the slice's colour, the small ones stacked, slices under half a percent gathered as
-  "Other" — and the "Other" threshold rises until every label fits the card, so no name runs off
+  "Other" - and the "Other" threshold rises until every label fits the card, so no name runs off
   the bottom at any window height. The pie and the year chart size themselves to the window.
 - **Dollar figures** on the reward stats while market polling is on, from a new `/api/price` that
   answers the cached spot price and never starts the exchange polling itself.
-- The Mempool space viewer left this page — it is on Overview, Block space and Mempool — and with
+- The Mempool space viewer left this page - it is on Overview, Block space and Mempool - and with
   it the full-pool poll the page used to ask for. The reward window is exactly 144 blocks.
 - At a narrow window the block flow spans the width and is thinner, and the packages table scrolls
   inside its card instead of bleeding into the neighbour; the three stacks become two below 1400px.
@@ -855,7 +855,7 @@ Measured at 1093×945 and 1600×1000 with a dead-height probe, page by page:
 - **Mempool**: keeps its two columns down to 900px (it stacked from 1100), and the room over goes
   to its time-series charts, a fifth taller.
 - **Explorer**: a smaller title, the block strip's padding and scrollbar band trimmed, tighter
-  table rows and the table reaching the window's bottom edge — three more blocks on the first
+  table rows and the table reaching the window's bottom edge - three more blocks on the first
   screen.
 - **Peers**: a long onion or i2p address no longer makes the whole page scroll sideways (it clips
   with an ellipsis and carries the full text as its title; a wide table scrolls inside its card),
@@ -865,43 +865,43 @@ Measured at 1093×945 and 1600×1000 with a dead-height probe, page by page:
 - **Events**: the feed reaches the window's bottom edge (it stopped a hundred pixels short).
 - **Chain & Sync**: one-line notes under the block-size and tip charts (the longer sentences are
   their tooltips), the transaction-rate figures as one wrapping line, values that keep to their
-  line, and a shorter uptime label — the first three rows sit level and the drill-down and indexes
+  line, and a shorter uptime label - the first three rows sit level and the drill-down and indexes
   reach the first screen.
 - **Node & RPC**: two stacks (RPC etiquette with its figures in two columns, Data quality and Node
   connection; Poll cadence, self-telemetry beside the log tail, Panel sources and the RPC
   console) instead of grid rows that left holes beside the short cards.
 - **Admin**: two stacks (Users over the audit log; Node actions over Change own password, whose
   two fields share a row). **Sign-in** and **404**: the same tighter card.
-- **Display settings**: the tabs in three labelled rows — Boards (Appearance, Block space, Sky,
+- **Display settings**: the tabs in three labelled rows - Boards (Appearance, Block space, Sky,
   Markets & Price), Effects, and the Diversions last; rows, note and groups tighter, the sheet a little wider so hints wrap
   less, and on the two effects tabs the switches run two across with each hint as the row's
-  tooltip — the Space effects tab is under half the scrolling it was. The price line on Overview
+  tooltip - the Space effects tab is under half the scrolling it was. The price line on Overview
   switch sits directly under the polling switch it depends on.
 - **About**: the sky runs to the bottom edge with the credit line at its foot, and the GitHub
   link and the tip pill share a row.
 - **The Diversions pages take the window**: the wells of Tetrust, Blockout and Blockanoid grow to
   the window's height (they stopped at 600px), and the DOS screen is always 4:3 and as large as
-  the window allows — at a 1093px window the 320×200 picture had been drawn squashed into a
+  the window allows - at a 1093px window the 320×200 picture had been drawn squashed into a
   761×720 box.
 
 ### DOS Diversions
 
 - **DOOM.** The shareware `DOOM.EXE` v1.9 and `DOOM1.WAD` from `games/doom_dos/`, unmodified,
   running on a PC emulated in the browser with no dependencies: an i386 interpreter
-  (`public/js/x86.js`), the DOS/4GW machine around it — DOS, DPMI, BIOS, PIC, timer, keyboard and
-  a planar VGA (`dospc.js`) — and a Sound Blaster Pro 2 with an OPL3 for the effects and the music
+  (`public/js/x86.js`), the DOS/4GW machine around it - DOS, DPMI, BIOS, PIC, timer, keyboard and
+  a planar VGA (`dospc.js`) - and a Sound Blaster Pro 2 with an OPL3 for the effects and the music
   (`soundcard.js`), in a worker. Demos, menus, savegames and ENDOOM all work; 35 frames a second.
   Mouse capture, WASD keys by default (the switch rebinds the running game at once), smoothing,
   full screen; pauses when you look away; savegames and DOOM's config stay in the browser.
 - **Wolfenstein 3D.** The shareware `WOLF3D.EXE` v1.4 and its `.WL1` files from
-  `games/wolf3d_dos/`, unmodified, on the same emulated PC — which now also runs a 16-bit real-mode
+  `games/wolf3d_dos/`, unmodified, on the same emulated PC - which now also runs a 16-bit real-mode
   DOS program: real mode in the CPU (segments times sixteen, a wrapping SP, 16-bit string
   instructions and interrupt frames), a plain MZ loader with its relocations, DOS's memory
   allocator, the interrupt vector table, and VGA write mode 1. Menus, demos, AdLib music,
   digitised sound effects, savegames and high scores kept in the browser, at its full 70 frames a
   second. It sits before DOOM and Quake in the Diversions menu.
 - **Quake.** The shareware `QUAKE.EXE` v1.06 and `PAK0.PAK` from `games/quake_dos/`, unmodified,
-  on the same emulated PC — which now also plays the go32 stub and CWSDPMI for a DJGPP program:
+  on the same emulated PC - which now also plays the go32 stub and CWSDPMI for a DJGPP program:
   segment bases and 16-bit code in the CPU, a COFF loader, a directory tree, DOS's system file
   table, the BIOS tick count. Demos, menus, savegames, sound effects through the Sound Blaster,
   and the order screen on quit. W A S D and mouse look on the first start, Quake's own bindings
@@ -911,7 +911,7 @@ Measured at 1093×945 and 1600×1000 with a dead-height probe, page by page:
   every time it runs (writes into cached code clear what they overlap, because both games patch
   their own drawing code), the arithmetic and the x87 forms Quake runs most have handlers of their
   own, and memory addresses are formed inline: Quake from 77 to about 141 million instructions a
-  second, its `timedemo demo1` from 29.7 fps to over 50; in the browser Quake plays at 40–50
+  second, its `timedemo demo1` from 29.7 fps to over 50; in the browser Quake plays at 40-50
   frames a second.
 - **A way out of full screen**: an **exit full screen** button in the top corner while full
   screen, and holding **Esc** for a second (a tap of Esc stays the game's menu, which is what the
@@ -924,7 +924,7 @@ Measured at 1093×945 and 1600×1000 with a dead-height probe, page by page:
 - **Black hole**, a Markets effect (modelled on NASA's visualisation, svs.gsfc.nasa.gov/14576): a
   point of darkness opens and grows to a horizon over 26 s, the price line bends round it as
   through a lens (the Einstein-radius push), the candles it reaches stretch and lean toward it and
-  shrink away into it, and an accretion disk seen nearly edge-on — a thin band white-yellow at its
+  shrink away into it, and an accretion disk seen nearly edge-on - a thin band white-yellow at its
   inner edge through orange to a dark red rim, five hundred fibres spiralling inward sheared by
   the Keplerian flow, its far side lensed into an arch over the shadow and a smaller one beneath,
   a photon ring hugging the horizon, starlight bent into arcs. **It crosses the board**: it opens
@@ -935,24 +935,24 @@ Measured at 1093×945 and 1600×1000 with a dead-height probe, page by page:
   over Block space for a day and its cubes never came home cleanly enough, so it is a Markets
   effect only.
 - **Supernova** (the solar flare, renamed and remade on NASA Goddard's animation,
-  svs.gsfc.nasa.gov/20413): the star is a glint — halo, hot core, diffraction spikes — growing and
+  svs.gsfc.nasa.gov/20413): the star is a glint - halo, hot core, diffraction spikes - growing and
   blue-shifting as it goes; the opening explosion is a **white-hot flash**, held and washing far
   out, that throws **a hundred and twenty-eight plumes of white gas** in every direction, each
   flying and growing on its own out to nine star radii and drifting on until the effect is nearly
   done (drawn on a half-resolution layer to keep the frame cheap); the debris is a volume of gas in
-  three layers — a blue cloud out in front, a white one behind it into which **violet grows patch
-  by patch from a tenth of the run**, and a deep violet heart — with a soft shock band throwing
+  three layers - a blue cloud out in front, a white one behind it into which **violet grows patch
+  by patch from a tenth of the run**, and a deep violet heart - with a soft shock band throwing
   and shaking the candles it crosses; and as the cloud dims a **pulsar** beats seven times a
   second at the centre, two thin beams sweeping round, inside a nebula of the same gas that holds
   its violet weight until four fifths of the run. 16 s (24 on Markets).
-- **Fireworks are a display**, on both boards: every shell drawn — the rocket's arc, a white flash
+- **Fireworks are a display**, on both boards: every shell drawn - the rocket's arc, a white flash
   and a shockwave ring at the burst, seven shell kinds by turn (peony, chrysanthemum, willow, ring,
   crossette, strobe and more), sixty to ninety sparks each a curved trail, a lens flare at every
   burst, glitter rain, and a nebula of smoke that drifts up and lingers; up to ten shells on
   Markets over 14 s (five on Block space), each lighting the candles under it in its own colour.
   **Off by default** on both boards, kept for special occasions.
-- **X-ray**, on both boards: a front sweeps the board and everything behind it goes x-ray — bodies
-  dimmed to glass, every edge lit, a raster of thin lines across each face — then develops back.
+- **X-ray**, on both boards: a front sweeps the board and everything behind it goes x-ray - bodies
+  dimmed to glass, every edge lit, a raster of thin lines across each face - then develops back.
 - **Breathe** and **Light saber**, on the price line: three slow swells from the plain wire to
   white heat and back; and the line igniting from its left end, blue, green, red or purple by the
   run, humming with a breathing glow, spitting sparks, retracting to the hilt.
@@ -994,7 +994,7 @@ Measured at 1093×945 and 1600×1000 with a dead-height probe, page by page:
   TROUBLESHOOTING explains a streak of stale pool-poll drops. Screenshots re-shot at 0.1.0, with a
   Mining shot added. The announcement for the bitcointalk thread is in `docs/announcement/0.1.0/`.
 
-## [0.0.9] — 2026-09-14
+## [0.0.9] - 2026-09-14
 
 The initial release. Everything in it, like everything before it, was written by an AI directed by a human
 operator, and audited by AI (`docs/SECURITY-AUDIT.md`, `docs/SECURITY-AUDIT-2026-09-14.md`). It is
@@ -1006,22 +1006,22 @@ another machine, and the experimental node that earlier measurements were taken 
 ### The 3D boards' effects, per board
 
 - **Each 3D board has its own effects list.** The one Effects tab is now two: **Space effects**
-  (the Block space board's 28 switches — every effect but the two drawn on a price line) and
+  (the Block space board's 28 switches - every effect but the two drawn on a price line) and
   **Market effects** (the Markets board's 12: ripple, outline sweep, tide, cascade, twinkle,
-  scan line, fireworks, solar flare, wave, energy pulse, pipe bulge, ball lightning — the ones
+  scan line, fireworks, solar flare, wave, energy pulse, pipe bulge, ball lightning - the ones
   that translate to a candle chart; ball lightning is half its Block space size there). Each has its own no-repeat window and its own
   all on / all off, which the no-repeat slider had silently taken away. A saved settings store is
   migrated (schema 4): the Markets list starts as a copy of the list there was.
 - **Each effects tab sets its board's cadence.** *Between effects, at least* / *at most*
-  (seconds, 5–9 by default, up to ten minutes on Space effects and five on Market effects) on both tabs, and *First effect after landing*
-  (1.2 s by default, up to two minutes) on Space effects only — the candle board has no landing
-  — drive the scheduler's own timers, per board.
+  (seconds, 5-9 by default, up to ten minutes on Space effects and five on Market effects) on both tabs, and *First effect after landing*
+  (1.2 s by default, up to two minutes) on Space effects only - the candle board has no landing
+  - drive the scheduler's own timers, per board.
   The no-repeat slider on each tab tops out at that list's length.
 - **Nothing on the Markets board waits its turn.** The pulse, the bulge and ball lightning were
   held to a clock of 2.5-6 minutes between plays; they are ordinary picks now, and the list you
   leave on decides how often any one of them comes round.
-- **Everything on the Markets board moves along the hours** — left or right, never toward the
-  viewer — and lights the candles or the line: fronts (outline, scan, tide, wave) run along the
+- **Everything on the Markets board moves along the hours** - left or right, never toward the
+  viewer - and lights the candles or the line: fronts (outline, scan, tide, wave) run along the
   chart, rings (ripple, shockwave, nova) start on the candle row, the light cycles ride in from
   the two ends with their walls on the candle tops, the lightning ball rides the price line, and
   ball lightning flies through the chart's own height. Candle faces light under an effect now
@@ -1348,15 +1348,15 @@ another machine, and the experimental node that earlier measurements were taken 
   in the web settings. We have no way for users to configure a connection to their rpc backend").
   Enter an RPC URL, a data directory, a chain and a label; **test connection** probes it with a
   throwaway client that never touches the live node's request lane, and **save** is disabled until
-  a test has actually answered — and goes back to disabled the moment a field changes. No password
+  a test has actually answered - and goes back to disabled the moment a field changes. No password
   field: authentication is the node's own `.cookie`, found from the data directory.
 - The save is honest about two things it would otherwise hide. It **keeps the fields the form does
-  not show** — `logFile`, `systemdUnit`, the colour — because the config merge replaces arrays
+  not show** - `logFile`, `systemdUnit`, the colour - because the config merge replaces arrays
   whole, so a naive write would quietly unconfigure the log tail. And where the environment sets
   `BLOCKYARD_NODE_URL` (a systemd drop-in, say), it says the environment beats the file rather than
   reporting a success the next restart contradicts.
 - **The mempool page carries two panels it was already collecting data for.** `renderMempool` has
-  been writing ingest/reject figures and orphan-pool figures into elements that did not exist —
+  been writing ingest/reject figures and orphan-pool figures into elements that did not exist -
   collected from the node's log, sent to the browser and dropped. They have cards now, and on a
   monitor running without a log tail they say so rather than showing a column of dashes. The page
   also lost four dead grid columns, and Pool usage gained the pool's total vsize, average vsize and
@@ -1371,7 +1371,7 @@ another machine, and the experimental node that earlier measurements were taken 
   changed at all.
 - One colour drives the whole grid rather than a single value. The board does not draw its grid in
   one colour: it lays an opaque core under a translucent halo and glow with a brighter line along
-  the edge, and that relationship is deliberate — a see-through core reads dimmer wherever the
+  the edge, and that relationship is deliberate - a see-through core reads dimmer wherever the
   floor beneath it is shadowed, and composite modes are off the table. The picker recolours the
   family and keeps each layer's relative weight; intensity multiplies them together.
 
@@ -1381,25 +1381,25 @@ another machine, and the experimental node that earlier measurements were taken 
   lines fly up off the top of the canvas. Seven-bag piece order, wall kicks, the classic score
   table times the level, ten lines a level, and a top-ten high score table kept per browser.
   Pauses when the tab or the page loses focus. Arrows or WASD.
-- **Music and sound effects for Tetrust**, synthesised in the browser with the Web Audio API —
+- **Music and sound effects for Tetrust**, synthesised in the browser with the Web Audio API -
   no audio files and no dependencies. Korobeiniki on a lookahead scheduler running on the audio
   clock, and nine shaped tones for move, rotate, soft drop, hard drop, lock, line clear, tetris,
   level up and game over. A switch for each.
 - **Blockout**: Breakout on the 3D engine, in its own tab beside Tetrust (`public/js/breakout.js`
-  for the rules, `public/js/blockout.js` for the screen). The bat follows the mouse — or the arrow
-  keys — the wall is six rows of block-space stones one grid cell each, and where the ball lands on
+  for the rules, `public/js/blockout.js` for the screen). The bat follows the mouse - or the arrow
+  keys - the wall is six rows of block-space stones one grid cell each, and where the ball lands on
   the bat decides where it goes. Three balls, a faster wall each level, and a per-browser high score
   table. The rules file has no DOM, no clock and no randomness (a launch angle is an argument), so
   the whole of it runs under the test suite, and the ball is sub-stepped so it cannot tunnel through
   a brick on a slow frame.
-- **Every timed power expires after 30 seconds** — laser, wide, catch and slow, each counted down on
+- **Every timed power expires after 30 seconds** - laser, wide, catch and slow, each counted down on
   the heads-up display. Three balls and the extra life are one-shot and have nothing to run out. One
   timer table and one expiry loop rather than four hand-written countdowns, for the same reason
   `loseLife()` exists: separate copies of a rule drift apart. Slow puts the pace back when it lapses
   (or "slow" would be permanent by omission) and wide restores the bat about its own centre,
   re-gripping a held ball into the narrower span.
 - **A caught ball is locked to the bat.** It recorded no grip, so a stuck ball held its absolute
-  position while the bat slid underneath and moved only when an edge caught up with it — which read
+  position while the bat slid underneath and moved only when an edge caught up with it - which read
   as the ball drifting around. It remembers where along the bat it landed and is placed from that.
 - **The ball bounces off a minion** instead of passing through. The collision forced the ball
   downward whatever direction it had arrived from, so dropping onto a minion pushed it further down.
@@ -1411,8 +1411,8 @@ another machine, and the experimental node that earlier measurements were taken 
   still carry no clock and a run stays reproducible. A ball still held when it lapses is released at
   the angle its position on the bat implies, rather than stranded there with nothing to explain it.
 - **Minions, pill capsules and a bat that morphs.** The engine gained a rotated-polygon tile kind
-  (`poly` + `rot`, with optional `eyes`), built the way the sphere is — nested filled polygons,
-  since the op format has no arcs and gradients are forbidden — and claiming its own face name so
+  (`poly` + `rot`, with optional `eyes`), built the way the sphere is - nested filled polygons,
+  since the op format has no arcs and gradients are forbidden - and claiming its own face name so
   the sphere's "nothing but ball ops" guarantee is untouched. On it: four **minion** types with
   their own silhouettes, spin rates and drift behaviours (a swinging cone, a tumbling cube, a
   wobbling orb, a zig-zagging molecule), each with eyes; **capsules** are now elongated pills that
@@ -1421,7 +1421,7 @@ another machine, and the experimental node that earlier measurements were taken 
   shows what it can do rather than only changing colour. The capsules keep their per-capsule band
   mark, so the seven remain separable without colour even though they now share one silhouette.
 - **An About page**, reached by clicking the BlockYard monogram in the header rather than by a nav
-  tab of its own — the bar is already full enough to wrap below 2000 px. It shows the version and
+  tab of its own - the bar is already full enough to wrap below 2000 px. It shows the version and
   live build, the host's operating system, architecture, processors, memory and runtime, and the
   Bitcoin node's own version and protocol, over the spiral galaxy the other boards draw. New
   `GET /api/about` supplies the host facts and deliberately reports no hostname, username, network
@@ -1429,21 +1429,21 @@ another machine, and the experimental node that earlier measurements were taken 
   the machine's shape and never its owner.
 - **A stylised BY monogram and a real gear.** The brand mark was the letter `B` in a tile; it is now
   a drawn monogram whose tile, gradient and courses of blocks live in the SVG, so the favicon is the
-  same drawing. The settings button was a circle with eight radiating rays — the standard sun glyph,
-  which is why it read as a light/dark toggle — and is now a cog with teeth and a punched bore.
+  same drawing. The settings button was a circle with eight radiating rays - the standard sun glyph,
+  which is why it read as a light/dark toggle - and is now a cog with teeth and a punched bore.
 - **The Kiosk's price panel becomes Price & order book depth.** The 24 h high, low, volume,
   spread across books and the per-exchange table are gone; in their place is the depth chart,
   compact and toolbar-less, fixed at ±2.5% around the mid. A wall display is read from across a
   room, where a four-column table is unreadable and the shape of the book says more than a spread
-  figure — all of it is still on the Markets tab. The chart shares the Markets tab's single poll,
+  figure - all of it is still on the Markets tab. The chart shares the Markets tab's single poll,
   so having both open does not double the traffic to five exchanges, and the depth endpoint marks
   the collector as watched, so an unattended kiosk keeps its books fresh by itself.
 - **Blockanoid**: Arkanoid on the 3D engine, the third Diversion (`public/js/arkanoid.js` for the
   rules, `public/js/blockanoid.js` for the screen). Six hand-built walls that cycle; **silver**
   bricks that take two hits and one more every four levels, standing lower once damaged; **gold**
   that never breaks and never blocks a level, since a wall is cleared when its *breakable* bricks
-  are gone. Six **capsules** fall out of broken bricks — laser, enlarge, catch, slow, disrupt
-  (three balls) and player (a life) — one on the court at a time, as the
+  are gone. Six **capsules** fall out of broken bricks - laser, enlarge, catch, slow, disrupt
+  (three balls) and player (a life) - one on the court at a time, as the
   arcade did it. Vaus turns red while the laser is up, so the bat says what it can do. Minions
   drift down the court and pay when destroyed. Which brick carries a capsule is a **hash of the
   brick and the level, never `Math.random`**, so a wall always drops the same letters and the
@@ -1464,7 +1464,7 @@ another machine, and the experimental node that earlier measurements were taken 
   outline can be thinned out of the way of the stack behind it.
 - Broken bricks in Blockout **fly up off the court** instead of vanishing, the same launch Tetrust's
   cleared lines take.
-- **`txindex=1` is documented as required** for the explorer's transaction pages — a transaction page
+- **`txindex=1` is documented as required** for the explorer's transaction pages - a transaction page
   asks for `getrawtransaction <txid> 2` with no block hash, which a node without the index can only
   answer for its mempool. Block pages pass the hash and are unaffected. Install, README and
   troubleshooting all say so now.
@@ -1512,7 +1512,7 @@ another machine, and the experimental node that earlier measurements were taken 
   tail that fades back to yellow behind a bright head, with a nebula of blue smoke emitted along
   the whole charged span and a shimmer over it. The lightning ball trails the same charge across
   the block-space board; the light cycles do not.
-- The pulse's nebula is emitted over the whole charged span rather than per segment — emitting per
+- The pulse's nebula is emitted over the whole charged span rather than per segment - emitting per
   segment gave neighbouring puffs the same age, so they shared a radius and lined up into the
   concentric rings they were meant to replace. (Its motes and crackle branches were removed at the
   same time and restored afterwards; they are present.)
@@ -1533,7 +1533,7 @@ another machine, and the experimental node that earlier measurements were taken 
 - **The display-settings sliders no longer jitter while dragging** (operator: "the grid intensity
   slider jitters when I move it"). Every `input` event ran a full synchronous re-render; a drag
   across the grid intensity control queued forty of them, each repainting a board. The value and
-  the readout still update on every event — only the repaint is coalesced, to one per animation
+  the readout still update on every event - only the repaint is coalesced, to one per animation
   frame. All twelve range controls were affected; the new one merely made it visible.
 - **The Diversions menu renders correctly in Safari** (operator: "rendering on safari is still
   broken. It's only showing half the drop-down contents"). The panel was inside `header.top`, which
@@ -1550,7 +1550,7 @@ another machine, and the experimental node that earlier measurements were taken 
   paint-order comments described a camera the viewer no longer has.
 - **The star field never animated on a board that asked for no tile choreography.** `still` is
   about the tiles; it was also returning before the animation loop started, so Tetrust's galaxy
-  repainted only when the page happened to redraw — measured at zero repaints in three seconds.
+  repainted only when the page happened to redraw - measured at zero repaints in three seconds.
   The loop now parks only when there is genuinely nothing moving. Measured after: 87 repaints in
   three seconds, idle and in play.
 - **Blocks swapped in front of each other during refreshes.** Where cubes overlap, the paint
@@ -1558,7 +1558,7 @@ another machine, and the experimental node that earlier measurements were taken 
   tangle was ordered by depth alone, discarding the pair's own decision. A tangle now keeps the
   relative order it had in the previous frame. Replayed over a 634-frame transition: 19 flickers
   to none.
-- **Neon and the metallic sheen did nothing when switched on** — `render3d` never passed either
+- **Neon and the metallic sheen did nothing when switched on** - `render3d` never passed either
   option through to the scene builder.
 - The galaxy is much cheaper to draw: its gas is painted once into an offscreen bitmap and drawn
   turned, and the stars are batched by colour and brightness instead of setting a fill style per
@@ -1634,7 +1634,7 @@ are an original implementation (`public/js/blockpack.js`, `public/js/feepalette.
 - A flat candlestick chart with a crosshair readout and other exchanges overlaid; an exchange
   table; 24 h / 48 h / 7 d ranges.
 - An order-book depth chart: cumulative bids and asks per exchange and in total, the total as
-  it stood 1–60 minutes ago, and change bars on a symmetric-log axis.
+  it stood 1-60 minutes ago, and change bars on a symmetric-log axis.
 
 ### Kiosk
 

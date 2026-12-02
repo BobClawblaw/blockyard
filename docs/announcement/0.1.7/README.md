@@ -3,9 +3,9 @@
 For the BitcoinTalk thread (https://bitcointalk.org/index.php?topic=5594141): the release post for
 **0.1.7** (2026-11-28), also covering **0.1.6** which did not have its own thread post.
 
-- `blockyard-0.1.7-announcement.bbcode` — ready-to-post BitcoinTalk SMF BBCode.
-- `blockyard-0.1.7-announcement.txt` — Markdown mirror of the same post.
-- `talkimg/` — all **12 new graphics**, numbered `01`–`12` in post order, ready to drag-and-drop onto
+- `blockyard-0.1.7-announcement.bbcode` - ready-to-post BitcoinTalk SMF BBCode.
+- `blockyard-0.1.7-announcement.txt` - Markdown mirror of the same post.
+- `talkimg/` - all **12 new graphics**, numbered `01`-`12` in post order, ready to drag-and-drop onto
   [talkimg.com](https://www.talkimg.com) in one batch.
 
 ## Images in `talkimg/`
@@ -19,11 +19,11 @@ For the BitcoinTalk thread (https://bitcointalk.org/index.php?topic=5594141): th
 | 05 | `05-explorer-address.jpg` | §4 Address QR & Balance History | Live mainnet Satoshi Genesis address (`1A1zP1…`, 67 checkpoints, BIP21 QR) |
 | 06 | `06-explorer-home.jpg` | §5 Unified Timeline & Explorer Home | Live mainnet Explorer Home (quick-jump bar, isometric cubes, pool pills) |
 | 07 | `07-explorer-pool.jpg` | §5 Mining Pool Page | Live mainnet Foundry USA pool stats & recent attributed blocks |
-| 08 | `08-overview.jpg` | §6 v0.1.6 Highlights — Overview | Sanitized Boulder/Berlin overview (`docs/images/overview.jpg`) |
-| 09 | `09-weather.jpg` | §6 v0.1.6 Highlights — Local Weather & OSM Map | Sanitized weather tab (`docs/images/weather.jpg`) |
-| 10 | `10-kiosk.jpg` | §6 v0.1.6 Highlights — Wall Kiosk | Sanitized kiosk view (`docs/images/kiosk.jpg`) |
-| 11 | `11-markets.jpg` | §6 v0.1.6 Highlights — Markets & Depth | Sanitized markets view (`docs/images/markets.jpg`) |
-| 12 | `12-settings.jpg` | §6 v0.1.6 Highlights — Display Settings | Sanitized settings drawer (`docs/images/settings.jpg`) |
+| 08 | `08-overview.jpg` | §6 v0.1.6 Highlights - Overview | Sanitized Boulder/Berlin overview (`docs/images/overview.jpg`) |
+| 09 | `09-weather.jpg` | §6 v0.1.6 Highlights - Local Weather & OSM Map | Sanitized weather tab (`docs/images/weather.jpg`) |
+| 10 | `10-kiosk.jpg` | §6 v0.1.6 Highlights - Wall Kiosk | Sanitized kiosk view (`docs/images/kiosk.jpg`) |
+| 11 | `11-markets.jpg` | §6 v0.1.6 Highlights - Markets & Depth | Sanitized markets view (`docs/images/markets.jpg`) |
+| 12 | `12-settings.jpg` | §6 v0.1.6 Highlights - Display Settings | Sanitized settings drawer (`docs/images/settings.jpg`) |
 | 13 | `13-comparison-table.jpg` | Comparison Matrix | High-DPI render of `site/index.html#compare` (`adAMgl.jpg`) |
 
 The four WebGL showcase images at the end of §6 reuse 0.1.3's existing TalkImg links
@@ -32,9 +32,9 @@ The four WebGL showcase images at the end of §6 reuse 0.1.3's existing TalkImg 
 ## Uploading to TalkImg & filling in the URLs
 
 1. Open [talkimg.com](https://www.talkimg.com) and drag all 12 files from `docs/announcement/0.1.7/talkimg/` onto the uploader in one batch.
-2. Copy the 12 direct image URLs (`https://talkimg.com/images/...`) in `01`–`12` order.
+2. Copy the 12 direct image URLs (`https://talkimg.com/images/...`) in `01`-`12` order.
 3. Replace the 12 `IMAGE-URL-FOR:01-hero-banner.jpg` … `IMAGE-URL-FOR:12-settings.jpg` placeholders in
-   `blockyard-0.1.7-announcement.bbcode` (and `.txt`) — or run:
+   `blockyard-0.1.7-announcement.bbcode` (and `.txt`) - or run:
 
 ```bash
 node -e '

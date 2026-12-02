@@ -65,10 +65,10 @@ are node actions, which are off unless an operator explicitly enables them (see
 | Item | What it tells you |
 |---|---|
 | **BlockYard v… · build** | The version and build this tab is running. |
-| **Menus** | The bar is a menu bar in the shape of Finder's, one 28 px line at any width (since 0.1.6). **Monitor** holds Overview, Block space, Chain & Sync, Mempool and Mining; **Explore** the Explorer, Markets and Weather; **Node** Peers, Network, Events, Node & RPC and -- when accounts are enabled and you are signed in as an admin -- Admin; **Kiosk** is one click; **Diversions** holds the seven games. Click a title to open it, slide across titles to switch, Esc or a click elsewhere closes; the page you are on is named beside the titles. Keys **1–9** jump to the nine working pages (the digit shows on each item) whenever nothing is taking your typing. |
+| **Menus** | The bar is a menu bar in the shape of Finder's, one 28 px line at any width (since 0.1.6). **Monitor** holds Overview, Block space, Chain & Sync, Mempool and Mining; **Explore** the Explorer, Markets and Weather; **Node** Peers, Network, Events, Node & RPC and -- when accounts are enabled and you are signed in as an admin -- Admin; **Kiosk** is one click; **Diversions** holds the seven games. Click a title to open it, slide across titles to switch, Esc or a click elsewhere closes; the page you are on is named beside the titles. Keys **1-9** jump to the nine working pages (the digit shows on each item) whenever nothing is taking your typing. |
 | **Node badge** | The node every page shows, with a dot coloured by its state. The dot before it is the live link: green `live`, amber `reconnecting` or `stale` (no fresh data for 90 seconds), red when it has failed -- hover for the word. Hover the badge for the node's RPC round trip and how long the monitor has been up. With several nodes configured, click it: the **node picker** lives on Chain & Sync (every node with its sync percentage, so you can see which one needs attention before you pick it). On first load the monitor opens on a node that is syncing, if there is one, and otherwise on the primary node. A Bitcoin Machine Code node is listed throughout its initial sync, like any other node. |
 | **open access** | Shown when the monitor runs without accounts. Anyone who can reach it reads it as a viewer. Hover for details. |
-| **stale build — reload** | Shown when the server has been updated since you loaded the page. Reload to run the current code. |
+| **stale build - reload** | Shown when the server has been updated since you loaded the page. Reload to run the current code. |
 | **⏸ pause** | Freezes live updates so you can read a moving figure; the icon turns into a play glyph. Charts and panels stop updating and the Block space countdown shows `refresh paused`. **Shift-click** also freezes the event feed. Click again to resume. |
 | **⎋ sign out** | Only present when accounts are enabled. |
 
@@ -217,8 +217,8 @@ both modes move to their new places rather than disappearing and reappearing.
 
 ### Idle effects
 
-While the board is at rest, one effect plays every seven to thirteen seconds — the first
-about a second after the board lands — and never one that has played within the last twelve
+While the board is at rest, one effect plays every seven to thirteen seconds - the first
+about a second after the board lands - and never one that has played within the last twelve
 (**No repeats within**, 0 up to the length of that board's list). There are **34**, and each has its own switch. **Each board
 has its own list**: the Block space board's switches are the **Block Space effects** tab, the
 Markets board's are the **Market effects** tab, and each tab has its own no-repeat window, so
@@ -226,22 +226,22 @@ trimming one board's effects leaves the other's alone.
 
 | | |
 |---|---|
-| **Ripple**, **Outline sweep**, **Scan line**, **Tide** | fronts crossing the board: a spreading ring, traced edges, a curtain of light standing floor to top — a white core with soft cyan faces, raster rippling down it, a bar it hangs from, a glowing foot with a phosphor tail, motes in the beam — and a swell that lifts the cubes it passes under |
-| **X-ray** | a front sweeps the board and everything behind it goes x-ray — bodies to glass, edges and a raster lit — then develops back to solid |
+| **Ripple**, **Outline sweep**, **Scan line**, **Tide** | fronts crossing the board: a spreading ring, traced edges, a curtain of light standing floor to top - a white core with soft cyan faces, raster rippling down it, a bar it hangs from, a glowing foot with a phosphor tail, motes in the beam - and a swell that lifts the cubes it passes under |
+| **X-ray** | a front sweeps the board and everything behind it goes x-ray - bodies to glass, edges and a raster lit - then develops back to solid |
 | **Cascade**, **Twinkle**, **Sparkle** | the blocks light in fee-rate order; scattered flashes; a constellation, each block its own colour |
 | **Light cycles** | a TRON-style race in blue and orange from opposite edges, leaving light walls, until one crashes and de-rezzes |
 | **Plasma ball** | a pale plasma ball entering from off-screen, tracing the grid, the line it has travelled burning behind it, trailing electrical dust |
-| **Shockwave**, **Nova**, **Fireworks**, **Supernova** | a hard ring that throws blocks into the air; an implosion then a brighter blast; a fireworks display; a supernova — a star swells white-hot and crackles, blows out in a flash and a lens flare, a shockwave rings out, plasma is flung on every side, and a ring nebula expands and cools gold → red → violet round a white dwarf, lighting everything near it as it goes |
+| **Shockwave**, **Nova**, **Fireworks**, **Supernova** | a hard ring that throws blocks into the air; an implosion then a brighter blast; a fireworks display; a supernova - a star swells white-hot and crackles, blows out in a flash and a lens flare, a shockwave rings out, plasma is flung on every side, and a ring nebula expands and cools gold → red → violet round a white dwarf, lighting everything near it as it goes |
 | **Wave**, **Quake**, **Checkerboard**, **Combo chain** | crests rolling across; the board shaking itself out; squares flipping against each other; a chain reaction down the diagonal |
 | **Code rain**, **Radar**, **Vortex** | a drop falling down every column; a sweep hand with a phosphor tail; spiral arms draining inward |
 | **Power-up**, **Aurora**, **Plasma** | the board charging from the floor up in gold; drifting curtains of colour; the demoscene plasma |
 | **Centipede**, **Interception**, **Collapse** | a body that weaves down the board and splits in two; arcs raining down against interceptors rising to meet them; the board giving way from a point, cubes collapsing outward |
 | **Tractor beam** | a UFO that draws the tallest transaction up into its beam, flies off with it and drops it back under gravity |
-| **Ball lightning** | a plasma sphere in a nebula drifting across the whole view from off-screen to off-screen, crackling with tendrils that hold their shape, sparks in orbit round it, a hazy white light on everything it passes, its bolts — real lightning: channels that hold, fork and re-strike — electrifying the blocks they strike and lighting where they land — and half the arcs chain on from the struck block to another as a green discharge, half of those on to a third; on Markets it flies through the chart, striking candles and charging the price line where it passes |
-| **Energy pulse** | the surge that runs the neon price line on Markets: the pipe swells round its head and goes white-hot behind it, cooling back to the wire through hot gold, with a warm cloud, crackle and motes — nothing blue |
+| **Ball lightning** | a plasma sphere in a nebula drifting across the whole view from off-screen to off-screen, crackling with tendrils that hold their shape, sparks in orbit round it, a hazy white light on everything it passes, its bolts - real lightning: channels that hold, fork and re-strike - electrifying the blocks they strike and lighting where they land - and half the arcs chain on from the struck block to another as a green discharge, half of those on to a third; on Markets it flies through the chart, striking candles and charging the price line where it passes |
+| **Energy pulse** | the surge that runs the neon price line on Markets: the pipe swells round its head and goes white-hot behind it, cooling back to the wire through hot gold, with a warm cloud, crackle and motes - nothing blue |
 | **Breathe** | on Markets: the price line breathes, three slow swells from the plain wire to the pulse's white heat and back |
-| **Light saber** | on Markets: the price line ignites from its left end as a light saber — blue, green, red or purple by the run — hums, spits sparks, and retracts |
-| **Black hole** | on Markets: a point of darkness opens on the price line and grows; the line bends round it as through a lens, the candles nearest are swallowed, and an accretion disk in the chart's own colours spirals in round the shadow — brighter on the side coming toward you, its far side arched over the top and under the bottom, a photon ring hugging the horizon, starlight bent into arcs — until it shrinks away and lets everything go |
+| **Light saber** | on Markets: the price line ignites from its left end as a light saber - blue, green, red or purple by the run - hums, spits sparks, and retracts |
+| **Black hole** | on Markets: a point of darkness opens on the price line and grows; the line bends round it as through a lens, the candles nearest are swallowed, and an accretion disk in the chart's own colours spirals in round the shadow - brighter on the side coming toward you, its far side arched over the top and under the bottom, a photon ring hugging the horizon, starlight bent into arcs - until it shrinks away and lets everything go |
 | **Pipe bulge** | on Markets: a ball forced through the price line, the tube swelling around it with a stretched skin; it enters at the line's start at the tube's own size, leaves at its end, and runs quicker downhill than up |
 
 They are decoration only: they carry no data, they never play during a refresh, and they
@@ -258,7 +258,7 @@ chart, rings start on the candle row, the candles light where they stand. Nothin
 its turn: the pulse, the bulge and ball lightning are picks like any other, and how often you
 see one is the length of the list you leave switched on.
 
-The more you leave switched on, the less often you see any particular one — there is still
+The more you leave switched on, the less often you see any particular one - there is still
 only one effect every seven to thirteen seconds. The **all off** button on that tab leaves
 the board completely still without touching anything else.
 
@@ -333,7 +333,7 @@ page has its own URL, so it can be bookmarked or shared.
 Type a **block height, block hash, transaction id or address** and press Enter or
 **Search**. If nothing matches, a message says so.
 
-The home page starts with a **quick-jump and recent-searches bar** (`Tip`, `Genesis`, `Halving #4`, `Taproot`, your recent lookups, and a `/` keyboard shortcut to focus search; `Esc` blurs it). Search also accepts shortcuts (`tip`, `latest`, `genesis`, `halving` / `halving1`–`halving4`, `segwit`, `taproot`) and **mining pool names**.
+The home page starts with a **quick-jump and recent-searches bar** (`Tip`, `Genesis`, `Halving #4`, `Taproot`, your recent lookups, and a `/` keyboard shortcut to focus search; `Esc` blurs it). Search also accepts shortcuts (`tip`, `latest`, `genesis`, `halving` / `halving1`-`halving4`, `segwit`, `taproot`) and **mining pool names**.
 
 Below it is a **unified Mempool → Chain timeline**: projected mempool blocks (`+2`, `+1`) and the live **being-built** block cube sit to the left of a `⇄` divider, followed by the latest confirmed blocks as **isometric cubes coloured by median fee rate**. Each confirmed cube shows the median and fee range, size, transaction count, age, and a clickable pill for the pool that mined it. Below the strip is a table of recent blocks with height, time mined, pool, transactions, weight and fees. Click a cube, height, or pool to drill in.
 
@@ -343,13 +343,13 @@ Below it is a **unified Mempool → Chain timeline**: projected mempool blocks (
 
 ![A transaction](images/explorer-tx.jpg)
 
-- **Breadcrumbs, title and status pill**: `Explorer › Block #… › Tx …`, the txid with a copy button, an optional **compare nodes** button (when two or more nodes are configured), and the status pill (`N confirmations`, `Unconfirmed`, or `Stale — off the best chain`).
+- **Breadcrumbs, title and status pill**: `Explorer › Block #… › Tx …`, the txid with a copy button, an optional **compare nodes** button (when two or more nodes are configured), and the status pill (`N confirmations`, `Unconfirmed`, or `Stale - off the best chain`).
 - **Mempool status banner** *(unconfirmed transactions)*: projected confirmation block (`Next block (in current template)` or `Projected +N blocks`), **effective CPFP fee rate**, first-seen time, BIP125 RBF flag, ancestor/descendant package counts, clickable unconfirmed parent/child links, and automatic 10-second live refresh until confirmation.
 - **Efficiency & privacy heuristics**: SegWit weight savings %, likely change output hint (non-round amount / script-type match), batch payment indicator, address reuse warning, and dust output count.
 - **Summary panels**: status (linking to the confirming block), timestamp, feature badges, size in vB/bytes/WU, fee and fee rate (with effective CPFP rate when different), total in and out, version and interpreted locktime (e.g. anti-fee-sniping vs. UTC timestamp), block relay peer when known, and USD values in green when market polling is enabled.
 - **Feature badges**: **SegWit**, **Taproot**, **RBF**, **Consolidation**, **OP_RETURN**, and **coinbase** where it applies.
 - **Bidirectional Sankey Flow**: a diagram of where value came from and where it went, with **inline labels** on wide bands and **synchronized hover highlighting** between any SVG flow band and its corresponding input or output row below. Each input links to the spending transaction, each output links to its address, and the fee rises away in gold.
-- **Inputs & Outputs + Script/Witness Details**: two columns with arrow links to previous/spending transactions, unspent indicator dots, inline decoded UTF-8 `OP_RETURN` text badges, and change-output tags. Toggle **Details (scripts & witness)** to inspect full outpoints, `nSequence`, `scriptSig` ASM, witness stack counts and previews, Taproot spend path (`key-path` vs. `script-path`), decoded `OP_RETURN` text, and coinbase graffiti — or click **Copy JSON** to copy the decoded transaction.
+- **Inputs & Outputs + Script/Witness Details**: two columns with arrow links to previous/spending transactions, unspent indicator dots, inline decoded UTF-8 `OP_RETURN` text badges, and change-output tags. Toggle **Details (scripts & witness)** to inspect full outpoints, `nSequence`, `scriptSig` ASM, witness stack counts and previews, Taproot spend path (`key-path` vs. `script-path`), decoded `OP_RETURN` text, and coinbase graffiti - or click **Copy JSON** to copy the decoded transaction.
 
 ### Block page
 
@@ -371,11 +371,11 @@ The address hero pairs the copyable address and summary cards (type, transaction
 - **Mining Pool page (`#explorer/pool/<name>`)**: click any miner badge or search a pool name to see blocks mined in the recent window, observed share %, coinbase tags, total and average fees earned, average weight & median feerate, and a table of recent attributed blocks.
 - **Multi-Node Parity Check**: on any Block or Transaction page when two or more nodes are configured (such as Bitcoin Core alongside `bmc`), click **compare nodes** to query every node simultaneously and verify hash/confirmation/size/fee agreement alongside per-node RPC latency.
 
-**Where this comes from.** Bitcoin Core has **no address index at any setting** — the RPCs an
+**Where this comes from.** Bitcoin Core has **no address index at any setting** - the RPCs an
 explorer would ask (`getaddressbalance`, `getaddresstxids`) belong to insight-style forks, and
 Core answers `Method not found`. So BlockYard builds its own from the node's block and undo
-files, one row per (address, transaction) with the net amount — **a few hours** for the whole
-chain on the installer's default of four workers (30 minutes on 16, on NVMe) and 124 GB — and the
+files, one row per (address, transaction) with the net amount - **a few hours** for the whole
+chain on the installer's default of four workers (30 minutes on 16, on NVMe) and 124 GB - and the
 server keeps it current as blocks arrive. The server
 builds a missing index itself, in the background, the first time it starts with an index
 directory configured (`scripts/index-build.js` does the same by hand). Balances are checked
@@ -383,11 +383,11 @@ against the node's `scantxoutset` to the satoshi. See
 [Building the address index](INSTALL.md#building-the-address-index).
 
 **Received** and **sent** are sums of each transaction's *net* for the address, so a
-transaction that both paid and spent it counts once, by its net — not the gross figures an
+transaction that both paid and spent it counts once, by its net - not the gross figures an
 explorer that stores every output separately would show.
 
 The page says when the index is **behind** the node (it catches up within a poll, 30 s) or
-has **stopped following** — which happens after a reorganisation deeper than the blocks it
+has **stopped following** - which happens after a reorganisation deeper than the blocks it
 still holds in its tail, and means a rebuild.
 
 **While the index is being built** (BlockYard builds a missing one itself when it starts), the
@@ -403,7 +403,7 @@ resumes on the next start from the files it had finished, and its progress picks
 not show zero, and it does not print the node's error where a figure belongs: nothing counted,
 so nothing is claimed.
 
-Below the transactions, the address's **unspent outputs** — each output that paid it and is still
+Below the transactions, the address's **unspent outputs** - each output that paid it and is still
 in the node's UTXO set (less what the mempool already spends), with its block and value; the
 **Unspent outputs** figure in the summary is their count. The list is made for an address with
 up to 100 transactions; a longer history says `not listed` instead, and shows no count.
@@ -419,10 +419,10 @@ Core supports.
 
 The BTC/USD price from six exchanges' public APIs. **Polling is off by default**: out of
 the box the monitor makes no outbound connection but to your node, and Markets and Kiosk say
-so. Tick **Display settings → Markets & Price → Enable market polling** — one switch for
+so. Tick **Display settings → Markets & Price → Enable market polling** - one switch for
 every screen of this monitor, no restart needed. With it on, the server fetches market data
-**only while someone is reading it** — the Markets or Kiosk tab, or Overview, whose price line
-(**Display settings → Markets & Price → Price line on Overview**) reads the same feed — and
+**only while someone is reading it** - the Markets or Kiosk tab, or Overview, whose price line
+(**Display settings → Markets & Price → Price line on Overview**) reads the same feed - and
 stops about ten minutes after the last request. Switch that line off and, with no one on
 Markets or Kiosk, the monitor makes no exchange requests at all.
 
@@ -430,9 +430,9 @@ Markets or Kiosk, the monitor makes no exchange requests at all.
 
 ### The price chart
 
-The price panel draws the selected exchange's candles — **hourly** for the 24 h, 48 h and 7 d
+The price panel draws the selected exchange's candles - **hourly** for the 24 h, 48 h and 7 d
 ranges, and **1-, 5- and 15-minute bars** for the 1 h, 3 h and 12 h ranges (about sixty bars each,
-fetched only while a chart that short is open) — in one of two views,
+fetched only while a chart that short is open) - in one of two views,
 chosen with the **2D / 3D** buttons in the toolbar and remembered (**Display settings →
 Markets & Price → Price view**). **2D**, the default, is the flat candlestick chart
 described below. **3D** draws the same hours on the same 3D engine as Block space, from a
@@ -459,7 +459,7 @@ range.
   with candle data are listed. The selected exchange provides the candles, and the
   others appear on the flat chart as lines.
 - **Range**: **1 h**, **3 h**, **12 h**, **24 h**, **48 h** or **7 d**. The three short ones are
-  finer bars — sixty one-minute, thirty-six five-minute, forty-eight fifteen-minute — fetched from
+  finer bars - sixty one-minute, thirty-six five-minute, forty-eight fifteen-minute - fetched from
   the exchanges only while a chart that short is open, on both views, with minutes on the time
   axis; the note under the table says what a chart is made of.
 - **View**: **2D** or **3D**. One at a time; they draw the same hours.
@@ -477,7 +477,7 @@ left. The readout shows the latest hour when the pointer is elsewhere.
 ### The exchange table
 
 One row per exchange: pair, **last**, **bid**, **ask**, **spread** (in dollars and
-basis points), **24 h change**, 24 h low–high **range**, 24 h **volume**, and when it
+basis points), **24 h change**, 24 h low-high **range**, 24 h **volume**, and when it
 last updated, or the exchange's **error** if it did not answer.
 
 ### Order book depth
@@ -520,7 +520,7 @@ order book depth** panel, the **Block space** board and **Block flow**.
   change and how recently the data updated, and under it the **order book depth chart**:
   cumulative bids in green and asks in red against price, every exchange's book faintly
   and their total brightly, fixed at ±2.5% around the mid. The 24 h high, low, volume,
-  spread and the per-exchange table are deliberately *not* here — a wall display is read
+  spread and the per-exchange table are deliberately *not* here - a wall display is read
   from across a room, where a four-column table is unreadable and the shape of the book
   says more than a spread figure. All of that is still on the **Markets** tab.
 - **Block space** is the same viewer as everywhere else, with its countdown,
@@ -563,8 +563,8 @@ server at most every ten minutes per place, six an hour; the switch's hint names
   rivers, the built-up footprint of towns, and 7,000 place names, all shipped with the
   monitor. **Double-click a city name** to go there at the local view.
 - **Streets** are yours to add: **Build street map** in the settings row has the server cut
-  the OpenStreetMap tiles within 30–150 km of the place out of Protomaps' planet archive
-  (no account, no key; about 150–200 MB for a city, a minute or two; progress in the row,
+  the OpenStreetMap tiles within 30-150 km of the place out of Protomaps' planet archive
+  (no account, no key; about 150-200 MB for a city, a minute or two; progress in the row,
   cancel at any time) into `data/map/`, and the map then draws streets with their names,
   buildings, parks, water and districts from that file, in the monitor's own dark style,
   from zoom 9 in -- nothing fetched afterwards. **fetch streets** on the map does the same
@@ -572,7 +572,7 @@ server at most every ten minutes per place, six an hour; the switch's hint names
   seconds after the map rests on an area no map covers yet. The server keeps every extract
   and serves each tile from whichever covers it. Building needs the same right as changing
   shared settings. Data © OpenStreetMap contributors (ODbL), and the map says so.
-- **Refresh every** (10–60 minutes) and the forecast grid's span (**Local** 110 km, **Regional**
+- **Refresh every** (10-60 minutes) and the forecast grid's span (**Local** 110 km, **Regional**
   550 km) are in the same tab; `BLOCKYARD_WEATHER=0` removes the feature from a server so no
   checkbox can turn it on.
 
@@ -581,7 +581,7 @@ server at most every ten minutes per place, six an hour; the switch's hint names
 ## Tetrust
 
 A playable Tetris, built on the same 3D engine as everything else, under **Diversions** at the end
-of the nav — *trust, but verify*: every line you clear is a block you verified. The well is the block-space board, the pieces
+of the nav - *trust, but verify*: every line you clear is a block you verified. The well is the block-space board, the pieces
 are the same stones, and the sky behind them is the same turning galaxy.
 
 ![Tetrust](images/tetrust.jpg)
@@ -598,11 +598,11 @@ are the same stones, and the sky behind them is the same turning galaxy.
 | **P** or **Esc** | pause and resume |
 | **Enter** | start, or resume when paused |
 
-A wireframe on the floor of the well shows where the falling piece will land — neon blue until
+A wireframe on the floor of the well shows where the falling piece will land - neon blue until
 you change it under **Display settings → Tetrust → Landing marker**. Cleared lines fly up off the
 top of the screen.
 
-**It pauses when you look away** — another browser tab, or another tab of this monitor —
+**It pauses when you look away** - another browser tab, or another tab of this monitor -
 and waits on a **resume** button, so a game is never lost to reading the Mempool page.
 
 ### Scoring
@@ -613,7 +613,7 @@ to leave a column open and wait for the long piece. Soft drops pay a point a row
 two. Every ten lines is a level, and each level drops the pieces 65 ms a row faster, down to
 a floor of 80 ms.
 
-**High scores** are kept in your browser — top ten, with the lines, level and date. Nothing
+**High scores** are kept in your browser - top ten, with the lines, level and date. Nothing
 is sent to the server, and they are not shared between browsers or machines.
 
 ### The switches on the panel
@@ -625,7 +625,7 @@ so a change in either place shows in both:
 |---|---|
 | **★ stars** | the star field across the whole panel |
 | **🌀 galaxy** | the spiral galaxy in it, turning |
-| **♪ music** | Korobeiniki, the folk tune everyone knows as the Tetris theme, synthesised in the browser with oscillators — there is no audio file to download |
+| **♪ music** | Korobeiniki, the folk tune everyone knows as the Tetris theme, synthesised in the browser with oscillators - there is no audio file to download |
 | **♫ sound** | move, rotate, drop, lock, line clear, level up and game over |
 
 Browsers only allow sound to start after you interact with the page, so the music begins
@@ -636,7 +636,7 @@ when you press **play**, not when the tab opens.
 ## Blockout
 
 Breakout, on the same 3D engine, under **Diversions** at the end of the nav. The wall is made of
-block-space stones — one grid cell each, so a brick *is* an engine tile — and the panel behind it
+block-space stones - one grid cell each, so a brick *is* an engine tile - and the panel behind it
 is the same turning galaxy as everywhere else. The ball is drawn round rather than as a block.
 
 ### Playing
@@ -652,7 +652,7 @@ click to serve. If you would rather use the keyboard, **←** **→** or **A** *
 | **P** or **Esc** | pause and resume |
 | **Enter** | start, or resume when paused |
 
-Like Tetrust, it pauses when you look away — another browser tab, or another tab of this monitor.
+Like Tetrust, it pauses when you look away - another browser tab, or another tab of this monitor.
 
 ### Scoring
 
@@ -660,8 +660,8 @@ Where the ball lands on the bat decides where it goes: dead centre sends it stra
 fire it off at an angle. That one rule is what makes Breakout a game of aim rather than reflexes,
 and it is worth practising on purpose.
 
-The wall is six rows, cheap at the bottom and dear at the top — **1, 1, 3, 3, 5, 7** points a
-brick — so the reward for digging a channel up one side and letting the ball loose in the roof is
+The wall is six rows, cheap at the bottom and dear at the top - **1, 1, 3, 3, 5, 7** points a
+brick - so the reward for digging a channel up one side and letting the ball loose in the roof is
 the same as it was in 1976. You get **three balls**; clearing the wall starts the next level with a
 faster ball and your score kept. High scores are kept in your browser, top ten, and are not sent
 anywhere.
@@ -691,7 +691,7 @@ laser, once you have caught it, **fires itself**.
 |---|---|
 | **mouse**, **←** **→**, or **A** **D** | move Vaus |
 | **click** or **space** | serve the ball |
-| **↑**, **W**, or **right-click** | fire early — the laser fires on its own anyway |
+| **↑**, **W**, or **right-click** | fire early - the laser fires on its own anyway |
 | **P** or **Esc** | pause and resume |
 | **Enter** | start, or resume when paused |
 
@@ -703,40 +703,40 @@ Three kinds of brick, and telling them apart is most of the game:
 |---|---|
 | **Coloured** | Breaks in one hit and pays by colour, 50 for white up to 120 for yellow. |
 | **Silver** | Takes **two** hits, and one more every four levels. It starts dark and **lightens with every hit**; at its lightest, the next strike breaks it. It sinks as it wears, too, so the cue survives a screen you cannot read colour on. Pays 50 times the level. |
-| **Gold** | Never breaks and pays nothing. It is scenery — a wall is cleared when the breakable bricks are gone, so gold never traps you. |
+| **Gold** | Never breaks and pays nothing. It is scenery - a wall is cleared when the breakable bricks are gone, so gold never traps you. |
 
 Six walls ship, and past the sixth they cycle with tougher silver each time.
 
 ### Capsules
 
-A broken brick may drop one, and only **one is on the court at a time** — which is what makes
+A broken brick may drop one, and only **one is on the court at a time** - which is what makes
 taking it a decision rather than a reflex. Catch it with Vaus. Every capsule pays 1000 points.
 
 **Nothing lasts for ever.** Laser, wide, catch and slow each run for **30 seconds**, and the
-heads-up display counts each one down. Three balls and the extra life are one-shot — they have
+heads-up display counts each one down. Three balls and the extra life are one-shot - they have
 nothing to expire. Losing a ball, or a minion reaching Vaus, clears everything you were carrying.
 
 | | Capsule | What it does |
 |---|---|---|
 | **L** | Laser | Vaus turns red and can shoot. The bat itself tells you what it can do. |
 | **E** | Enlarge | A wider Vaus. |
-| **C** | Catch | The ball sticks where it lands and **rides the bat** as you move — it does not drift while the bat slides under it. Serve it again when you have aimed. When the 30 seconds run out, a ball still held is released rather than left sitting there. |
+| **C** | Catch | The ball sticks where it lands and **rides the bat** as you move - it does not drift while the bat slides under it. Serve it again when you have aimed. When the 30 seconds run out, a ball still held is released rather than left sitting there. |
 | **S** | Slow | Takes the pace off the ball already in play. |
 | **D** | Disrupt | Three balls at once, all at the same speed. |
 | **P** | Player | An extra life. |
 
 Laser and Catch put each other away: Vaus does one thing at a time. **The laser fires by itself**
-while it is up — you caught it, you should not also have to hold a key down. Losing a ball, or a
+while it is up - you caught it, you should not also have to hold a key down. Losing a ball, or a
 minion reaching Vaus, puts Vaus back to stock.
 
 ### The minions
 
-Four kinds of shape drift down the court, each with its own silhouette and its own way of moving —
+Four kinds of shape drift down the court, each with its own silhouette and its own way of moving -
 a swinging cone, a tumbling cube, a wobbling orb, a zig-zagging molecule.
 
 They **cannot pass through bricks**. On a solid wall they pace along the top hunting for a way
 down, so breaking the wall opens their path as well as yours. The ball and the laser destroy one for
-200 points, and the ball **bounces off** it rather than carrying on through — drop onto one from
+200 points, and the ball **bounces off** it rather than carrying on through - drop onto one from
 above and you come straight back up. But **a minion that reaches Vaus costs you a life**. Turn them
 off in the settings if you would rather practise.
 
@@ -749,7 +749,7 @@ kept in your browser, top ten, and are not sent anywhere.
 ### The switches on the panel
 
 **★ stars**, **🌀 galaxy**, **◉ neon** and **♫ sound**, as in Blockout. **Capsules** and **minions**
-have switches too, on **Display settings → Blockanoid** — and because those two change the rules
+have switches too, on **Display settings → Blockanoid** - and because those two change the rules
 rather than the look, flipping them reaches the game you are playing, not just the next one.
 
 ---
@@ -869,15 +869,15 @@ your own tank** and drag to turn the barrel without touching the power. **R** fi
 again, exactly.
 
 **Correcting.** Click an enemy tank to mark it (a red ring goes under it; click it again to clear).
-After your next shot the panel says how it did against that tank — *10 over*, *6 short*, *close*,
-*hit* — and **C** sets your power to what that miss says it should have been. It works from your
+After your next shot the panel says how it did against that tank - *10 over*, *6 short*, *close*,
+*hit* - and **C** sets your power to what that miss says it should have been. It works from your
 own last shot, so the wind and the hills are still yours to read; change the angle and it is only
 an estimate. Display settings → Scorched Yard → *Correction helper* turns it off.
 
 **Weapons.** **W** opens a grid of what you own, biggest blast first, with counts and the key for
-each; click one or press its number. **1–9** pick the weapons you own in the shop's order, **Q**
+each; click one or press its number. **1-9** pick the weapons you own in the shop's order, **Q**
 picks the last one you fired, **[ ]** still cycle. The **fire button names what it will send**
-(*fire · Missile × 5*), and the last of a weapon sold one at a time — a Nuke, a Death's Head —
+(*fire · Missile × 5*), and the last of a weapon sold one at a time - a Nuke, a Death's Head -
 **asks once**: the button turns red and says so, and a second press within three seconds sends it
 (*Confirm the last of a weapon* in Display settings).
 
@@ -914,12 +914,12 @@ degrees, a needle along the current angle whose length is the power, and both nu
 It is dimmed on a computer player's turn, so you can read what it is about to do before it fires.
 
 The HUD shows whose turn it is, the round, the **wind** (an arrow and its strength: it changes
-every turn, and it bends every shot; you can see it too — streaks of moving air run level across
+every turn, and it bends every shot; you can see it too - streaks of moving air run level across
 the sky behind the land, short and slow in a breeze, long and quick in a gale, in three bands of
 depth so the air has thickness; the pennant on every turret streams downwind; and the Earth sky's
 clouds go with it), your angle, power and weapon with its count, and every
 tank's health. **Fire** on the HUD does what space does. A shell that lands carves a circle out of
-the dirt; the blast itself is drawn the way the fireworks are — a white core, a shockwave, sparks
+the dirt; the blast itself is drawn the way the fireworks are - a white core, a shockwave, sparks
 that curve and trail, and smoke that rises, spreads, drifts downwind and thins; the dirt above the
 crater falls until it rests, and a tank left in the air falls with
 it and is hurt by the fall. A blast hurts every tank in reach, most at its centre. A tank at zero
@@ -936,7 +936,7 @@ game ships under the Earth, and each round takes its own hour of it, dawn to nig
 per round** is off. **Music** is a march in D minor on oscillators. **Sound** is the shot, the blast, a hit, a
 fall, a death. **Talk** is what the tanks say when they fire, are hit, or die. **Fast** flies
 shells at three times the pace. **Watch** is the attract mode: the computer takes your chair as
-well, so every seat is a computer player and the war runs on by itself — a round rolls into the
+well, so every seat is a computer player and the war runs on by itself - a round rolls into the
 next without waiting at the shop, and when one of them wins the war a fresh one begins. Nothing
 is scored in the high-score table for a war nobody played. Turn it off and the next game seats
 you again; it is also in **Display settings → Scorched Yard → Attract mode**, and it is what to
@@ -994,7 +994,7 @@ game's own way. The menus take the arrows and **Enter**:
 | **Ctrl** or left click | fire |
 | **Space** | open doors, push walls |
 | **Shift** (held) | run |
-| **1**–**4** | knife, pistol, machine gun, chain gun |
+| **1**-**4** | knife, pistol, machine gun, chain gun |
 | **Esc** | the menu |
 | **F8** / **F9** | quick save / quick load |
 
@@ -1024,7 +1024,7 @@ slop generator do you take me for?"**
 
 The shareware episode of DOOM, **Knee-Deep in the Dead**, under **Diversions**. Not a remake: it is
 id Software's own `DOOM.EXE` v1.9 and `DOOM1.WAD`, unmodified, running on a 486 PC that BlockYard
-emulates in your browser — the processor, DOS and its memory extender, the VGA card and a Sound
+emulates in your browser - the processor, DOS and its memory extender, the VGA card and a Sound
 Blaster, all written in JavaScript. It plays exactly as it did in 1993, demos, sound effects, OPL
 music and all.
 
@@ -1033,7 +1033,7 @@ demos start, and **Esc** opens DOOM's menu: **New Game** from there.
 
 ### The files
 
-The game's files live on the server, in `games/doom_dos/` beside the application — the shareware
+The game's files live on the server, in `games/doom_dos/` beside the application - the shareware
 package the operator put there. Without `DOOM.EXE` and `DOOM1.WAD` in that directory the page
 says which file is missing instead of starting. Nothing is downloaded from anywhere else.
 
@@ -1051,7 +1051,7 @@ are **WASD** by default:
 | **E** | open doors, press switches |
 | **Ctrl** or left click | fire |
 | **Shift** (held) | run |
-| **1**–**7** | choose a weapon |
+| **1**-**7** | choose a weapon |
 | **Tab** | the map |
 | **Esc** | DOOM's menu |
 | **F2** / **F3** | save / load |
@@ -1059,18 +1059,18 @@ are **WASD** by default:
 
 Turn the **⌨ WASD** switch off for DOOM's own 1993 keys: **↑** **↓** walk, **Alt** + **←** **→**
 strafe (or **,** and **.**), **Space** opens. The switch applies **at once**, in the middle of a
-game — the page rewrites the running game's key settings — and DOOM saves whichever you chose
+game - the page rewrites the running game's key settings - and DOOM saves whichever you chose
 when you quit.
 
 ### Pausing, saving, quitting
 
-**It pauses when you look away** — another browser tab, or another page of the monitor — and the
+**It pauses when you look away** - another browser tab, or another page of the monitor - and the
 emulated machine stops dead: its clock stops with it, so nothing moves while you are gone. Press
 **resume** to carry on.
 
 **Savegames and settings stay in this browser.** DOOM's six save slots, and the configuration it
 writes when you quit (volumes, screen size, detail), are kept in the browser's storage and come
-back the next time you play — on this browser only; they are never sent to the server.
+back the next time you play - on this browser only; they are never sent to the server.
 
 **Quitting** from DOOM's menu ends the program the way it ended in DOS: the text-mode ENDOOM screen,
 and a **play again** button.
@@ -1098,8 +1098,8 @@ but can crackle when the machine is busy.
 
 The shareware episode of Quake, **Dimension of the Doomed**, under **Diversions**, after DOOM and on
 the same emulated PC. Again the real thing: id Software's `QUAKE.EXE` v1.06 and `PAK0.PAK`,
-unmodified. Quake asked a lot more of a PC than DOOM did — a Pentium and a maths coprocessor — so it
-is the harder test of the machine. It plays at **forty to fifty frames a second** — better than the
+unmodified. Quake asked a lot more of a PC than DOOM did - a Pentium and a maths coprocessor - so it
+is the harder test of the machine. It plays at **forty to fifty frames a second** - better than the
 Pentium it was written for managed in 1996.
 
 Press **play**. The first start downloads the 18 MB PAK file from the server (after that the
@@ -1126,7 +1126,7 @@ game taught everyone:
 | left click or **Ctrl** | fire |
 | **Space** or right click | jump |
 | **Shift** (held) | run |
-| **1**–**8** | choose a weapon |
+| **1**-**8** | choose a weapon |
 | **Esc** | Quake's menu |
 | **−** / **=** | a smaller or bigger view |
 | **~** | the console |
@@ -1179,7 +1179,7 @@ Peer identity is not guessed from another source.
 
 ## Mining
 
-The block under construction and who has been mining. The layout follows mempool.space's mining dashboard: Block flow across the top, then two columns — reward stats and the difficulty adjustment, the pools and the hashrate, recent blocks and the adjustments — and our own panels beneath. **View more »** on the pools, hashrate, recent blocks and adjustments cards opens that card full screen (Esc, the close button or a click outside shuts it).
+The block under construction and who has been mining. The layout follows mempool.space's mining dashboard: Block flow across the top, then two columns - reward stats and the difficulty adjustment, the pools and the hashrate, recent blocks and the adjustments - and our own panels beneath. **View more »** on the pools, hashrate, recent blocks and adjustments cards opens that card full screen (Esc, the close button or a click outside shuts it).
 
 ![Mining](images/mining.jpg)
 
@@ -1230,7 +1230,7 @@ How the monitor treats your node, and where every number comes from.
 | **Monitor self-telemetry** | The monitor's own memory, CPU and client counts. |
 | **Log tail** | Whether the node's log is being followed, how far it has been read, the lag, and the share of lines matched. It also shows when new bytes last arrived, which distinguishes a quiet node from the monitor following the wrong file. **Log parsing does not currently support Bitcoin Core** -- the parsers target an experimental node's log grammar, so against Core this panel stays empty by design rather than by fault. The log source is off by default. |
 | **Panel sources** | The provenance table: each panel, the RPC method or log source behind it, and why that source was chosen. |
-| **Node connection** | Where this monitor looks for your node: RPC URL, data directory, chain and label. **test connection** probes it and reports the chain and height it got back; **save** stays disabled until a test has answered, and writes this monitor's own configuration file. There is no password field — authentication uses the node's `.cookie` from the data directory. A save takes effect on **restart**, and if the endpoint is set by an environment variable (a systemd drop-in, for example) the page says so, because the environment beats the file. |
+| **Node connection** | Where this monitor looks for your node: RPC URL, data directory, chain and label. **test connection** probes it and reports the chain and height it got back; **save** stays disabled until a test has answered, and writes this monitor's own configuration file. There is no password field - authentication uses the node's `.cookie` from the data directory. A save takes effect on **restart**, and if the endpoint is set by an environment variable (a systemd drop-in, for example) the page says so, because the environment beats the file. |
 | **RPC console** | Enter a method and, optionally, a JSON array of parameters (for example `[6]`), then press **call** or Enter. Only read-only methods on an allowlist are accepted. Mutating, wallet and peer-control methods are refused regardless of what the node would allow. |
 
 ---
@@ -1267,7 +1267,7 @@ applies elsewhere:
 - Block flow marks a template that is behind the tip as a `stale template`.
 - The Markets table shows each exchange's age, or its error.
 
-**Absent is not zero.** A dash (`–`) means *not reported* or *not measured yet*. It
+**Absent is not zero.** A dash (`-`) means *not reported* or *not measured yet*. It
 never means zero. A chart that has never had data shows a sentence explaining what it
 is waiting for, such as "need two blocks to measure an interval" or "the fee estimator
 has no data yet", rather than a flat line at zero. When the node genuinely reports
@@ -1366,19 +1366,19 @@ The colours of the layout: the page, its cards, text, lines, the accent, and the
 lines and tooltips of every chart. The 3D boards are space whatever you choose, and the
 Explorer's block and transaction pages keep their own dark cards.
 
-- **Theme mode** — Light, Dark or System. Every theme has a light face and a dark face; the mode
+- **Theme mode** - Light, Dark or System. Every theme has a light face and a dark face; the mode
   picks which. System follows the operating system's setting and changes with it.
-- **Theme** — a card per theme, each with a strip of its swatches in the face the mode picks:
-  - **BlockYard** — the shipped look, charcoal and bitcoin orange. The default; its dark face is
+- **Theme** - a card per theme, each with a strip of its swatches in the face the mode picks:
+  - **BlockYard** - the shipped look, charcoal and bitcoin orange. The default; its dark face is
     exactly what the monitor drew before this tab existed.
-  - **Mono** — clean grayscale, minimal and focused. The good, warning and bad colours stay, muted.
-  - **Nous** — GitHub's chrome with a Nous blue accent.
-  - **GitHub** — GitHub Light Default and Dark Default.
-  - **Catppuccin** — the soothing pastels, Latte (light) and Mocha (dark).
-  - **Custom** — your own nine colours, from the pickers below the cards.
-- **customise …** — the button beside the cards copies the theme on screen into the nine pickers
+  - **Mono** - clean grayscale, minimal and focused. The good, warning and bad colours stay, muted.
+  - **Nous** - GitHub's chrome with a Nous blue accent.
+  - **GitHub** - GitHub Light Default and Dark Default.
+  - **Catppuccin** - the soothing pastels, Latte (light) and Mocha (dark).
+  - **Custom** - your own nine colours, from the pickers below the cards.
+- **customise …** - the button beside the cards copies the theme on screen into the nine pickers
   and selects Custom, so you start from a look rather than from scratch.
-- **The nine pickers** — Page, Panels, Text, Muted text, Accent, Lines, Good, Warning and Bad.
+- **The nine pickers** - Page, Panels, Text, Muted text, Accent, Lines, Good, Warning and Bad.
   Everything else (a raised panel, the softer rules, the fainter text, the darker accent of a
   pressed button) is derived from them, so a custom theme hangs together whatever you pick.
   Whether Custom counts as light or dark follows from the Page colour, so a pale page gets dark
@@ -1389,7 +1389,7 @@ of this monitor; the sign-in page draws in the theme this browser last saw.
 
 Below the colours, the renderer:
 
-- **3D renderer** — **Simple** (the default since 0.1.5, below), **Software** (the 2D canvas, drawn
+- **3D renderer** - **Simple** (the default since 0.1.5, below), **Software** (the 2D canvas, drawn
   on the processor; it works everywhere) or **WebGL** (the same picture drawn on the graphics card).
   Simple is what ships because it is light on any machine, but the skies, the idle effects, the
   flights and the finishes this guide describes are all Software's and WebGL's: switch to one of
@@ -1398,7 +1398,7 @@ Below the colours, the renderer:
   compile or a lost graphics context goes back to Software by itself; a board is never blank.
   On a large or high-density display WebGL is many times faster (a resting Block space board at
   2560×1300 measured 32 ms a frame on Software and 1 ms on WebGL).
-- **Simple** — the low-fidelity board, for a machine whose graphics are not to be worked at all: a
+- **Simple** - the low-fidelity board, for a machine whose graphics are not to be worked at all: a
   laptop on battery, a thin client, a tablet on the wall. The same cubes under the same camera,
   flat, with no sky, no idle effects, no flight between layouts (a refresh lands where it is), no
   shadows and no finishes; the price line is one plain stroke. It paints one frame when the data
@@ -1408,10 +1408,10 @@ Below the colours, the renderer:
   The page's own pulses stop with it: the live dot, the block rail and meter, the overdue-block
   warning and the arriving-block slide hold still (every figure stays), because any running
   animation makes the browser composite the whole page every frame on the graphics card.
-- **Simple slide** — only for Simple. **Off** (the default): a new layout appears at once. **Slide**:
+- **Simple slide** - only for Simple. **Off** (the default): a new layout appears at once. **Slide**:
   every block eases from where it was to where it goes over one second, bottom row first, then the
   board is still again.
-- **Simple sky** — only for Simple. **Still** (the default) is a star field drawn once and left
+- **Simple sky** - only for Simple. **Still** (the default) is a star field drawn once and left
   alone, whichever sky the board chose: no galaxy, nothing turns, nothing repaints. **Slow** keeps
   the board's sky, the star field and galaxy or the Earth sky, and repaints it twice a second from a
   timer: the stars drift and the day passes at about a fiftieth of what the full sky costs the
@@ -1419,15 +1419,15 @@ Below the colours, the renderer:
   them here. Effects and the flights between layouts stay off either way. A board that must draw on
   the 2D canvas whatever the setting (Scorched Yard's sky, whose pixels the wind plane reads) paces
   its sky the same way while Simple is chosen.
-- **WebGL glow** — WebGL's own finish, 0 to 1: neon lines, stars, sparks and white-hot cores throw
+- **WebGL glow** - WebGL's own finish, 0 to 1: neon lines, stars, sparks and white-hot cores throw
   real light, and wide faint glows lose their bands. The blocks never glow, because their colour is
   the feerate. At 0 WebGL draws exactly the Software picture. Dimmed on Software and Simple.
-- **Software resolution** — how many pixels the Software renderer draws the *sky* with: every
+- **Software resolution** - how many pixels the Software renderer draws the *sky* with: every
   device pixel, one per CSS pixel, or half that, stretched up. The sky is most of what a resting
   board costs on Software; the board itself, its seams, the price line and every label are always
   drawn at full resolution, so nothing but the stars goes soft. Dimmed on WebGL, which never scales,
   and on Simple, which draws no sky.
-- **Show frame rate** — a figure top right of every 3D board: frames painted in the last second,
+- **Show frame rate** - a figure top right of every 3D board: frames painted in the last second,
   the processor's milliseconds a frame, and which renderer drew it. A resting board under a sky
   reads about 30 by design (it repaints for the stars); the graphics card's own time is not visible
   from a page, so the milliseconds are the processor's alone.
@@ -1439,7 +1439,7 @@ these are the settings that buy it back, roughly most expensive first:
 
 | setting | what it does |
 |---|---|
-| **Shadows** | Cubes casting shadows on the board and on each other. **Off by default**: it is the costliest single effect on a full board — one shadow per resting stone, more in flight — and the board is the first thing most people open. |
+| **Shadows** | Cubes casting shadows on the board and on each other. **Off by default**: it is the costliest single effect on a full board - one shadow per resting stone, more in flight - and the board is the first thing most people open. |
 | **Level of detail** | **Simple cubes by default.** *Full* draws every facet and crown. *Simple cubes* drops the crown at every size and draws far fewer facets. *Flat tiles* drops both entirely. The seam around each stone stays under **Stone edges**, in every mode. |
 | **Refresh animation** | *Full flight* is the 20-second choreography of blocks lifting, travelling and landing. *Quick* is about six seconds. *None* lands the new layout at once. |
 | **Idle effects** | The master switch for the effects that play while the board rests. Which of them may play is the **Block Space effects** tab. |
@@ -1541,15 +1541,15 @@ the moon rises at tonight's phase, and the stars come out as the sun goes down (
 density and brightness apply to them; its arms and layers do not, since a spiral over a real night
 is wrong).
 
-- **Clock** — real time, a whole day every 24 minutes (to watch it turn), or a fixed hour to
+- **Clock** - real time, a whole day every 24 minutes (to watch it turn), or a fixed hour to
   admire; **Fixed hour** is that hour.
-- **Weather** — clear, scattered cloud, overcast, or a storm with rain and lightning; **Cloud
+- **Weather** - clear, scattered cloud, overcast, or a storm with rain and lightning; **Cloud
   cover** overrides the weather's amount, and -1 leaves it to the weather.
-- **Latitude** — with one set, sunrise, sunset and the sun's height follow the real formula for
+- **Latitude** - with one set, sunrise, sunset and the sun's height follow the real formula for
   the date (short winter days, the midnight sun); left unset, the day runs six to six.
 - **Sun rays**, **Rainbow** (opposite a low sun, in scattered weather) and **Shooting stars** (now
   and then, at night) are the touches, each a switch.
-- **Moon** — up every night, highest at midnight and never thinner than a fat crescent (the
+- **Moon** - up every night, highest at midnight and never thinner than a fat crescent (the
   shipped choice), or on its real track at its real phase, which some nights means no moon at all.
 
 The sun and the moon are drawn in front of the clouds, so neither is lost behind one, and a board
@@ -1569,9 +1569,9 @@ default; 0 allows a repeat straight away).
 
 Each tab also sets **its board's cadence**: **Between effects, at least** and **Between
 effects, at most** (seconds; the board rests a random span between the two after each effect
-— 5 to 9 by default, up to ten minutes each on Block Space effects and five on Market effects; set the floor above the ceiling and they swap).
+- 5 to 9 by default, up to ten minutes each on Block Space effects and five on Market effects; set the floor above the ceiling and they swap).
 The Block Space effects tab has one more, **First effect after landing** (seconds, give or take a
-third, before the first effect once the blocks land — 1.2 by default, up to two minutes; the
+third, before the first effect once the blocks land - 1.2 by default, up to two minutes; the
 board re-lays on every refresh, so this is also how soon one follows each refresh). The candle
 board has no landing, so the Markets tab has no such slider: its first effect after a refresh
 keeps the cadence. Push both "between" sliders up for an effect only now and then; the switches
@@ -1583,7 +1583,7 @@ Markets & Price.
 
 First the feed itself: **Enable market polling**, off out of the box, is the one switch that
 lets this monitor talk to anyone but your node (see [Markets](#markets)). Then the candle board
-on Markets and Kiosk: the **star field** on or off, and **board effects** — one switch for
+on Markets and Kiosk: the **star field** on or off, and **board effects** - one switch for
 everything that moves on this board, both the idle effects and the flight when the candles
 refresh. Which idle effects may play is the **Market effects** tab.
 
@@ -1594,14 +1594,14 @@ same choice within seconds, on every screen.
 
 | setting | what it does |
 |---|---|
-| **Enable market polling** | **Off by default.** Lets the server ask six exchanges for prices, candles and order books — the only thing the monitor ever says to anyone but your node. Until it is on, Markets and Kiosk say so and the explorer shows no dollar figures. Shared by every screen; takes effect at once, and unticking parks the feed at once. (`BLOCKYARD_MARKETS=0` on the server removes the feed so that this box cannot turn it on.) |
+| **Enable market polling** | **Off by default.** Lets the server ask six exchanges for prices, candles and order books - the only thing the monitor ever says to anyone but your node. Until it is on, Markets and Kiosk say so and the explorer shows no dollar figures. Shared by every screen; takes effect at once, and unticking parks the feed at once. (`BLOCKYARD_MARKETS=0` on the server removes the feed so that this box cannot turn it on.) |
 | **Price line on Overview** | The USD median, spread, 24 h volume and how many books reported, at the top of Overview. It needs market polling (above); with that on, this monitor then contacts five exchanges whenever Overview is open, not only on Markets and Kiosk. Switch it off and the landing page talks to nothing but your node. |
 | **Price view** | Which price panel Markets draws: the *flat chart* (default) or the *3D candle board*. One at a time; the 2D / 3D buttons on the page set the same thing. |
 
 ### Blockout
 
-The Breakout court. Four of these — **star field**, **spiral galaxy**, **neon bricks** and **sound
-effects** — are the same switches that sit on the game's own panel, so a change in either place
+The Breakout court. Four of these - **star field**, **spiral galaxy**, **neon bricks** and **sound
+effects** - are the same switches that sit on the game's own panel, so a change in either place
 shows in both. The rest are here only:
 
 | setting | what it does |
@@ -1610,7 +1610,7 @@ shows in both. The rest are here only:
 | **Neon colour from** / **Neon colour** / **Neon brightness** | The tubes in each brick row's own colour, or all in one colour of your choosing, at the brightness you set. |
 | **Grid** / **Grid colour** / **Grid intensity** | The grid under the court: whether it is drawn at all, what colour it is, and how strongly it shows. Turn the intensity down for a quieter court, or the switch off for none. |
 
-What the sky is *made of* — density, brightness, nebulae, dust and the rest — comes from the
+What the sky is *made of* - density, brightness, nebulae, dust and the rest - comes from the
 **Sky** tab, which every board shares.
 
 ### Blockanoid
@@ -1628,8 +1628,8 @@ same switches that sit on the game's own panel. Two more are here only, and they
 
 ### Tetrust
 
-The game's own settings. Four of them — **star field**, **spiral galaxy**, **music** and **sound
-effects** — are the same switches that appear on the game's own panel, so a change in either place
+The game's own settings. Four of them - **star field**, **spiral galaxy**, **music** and **sound
+effects** - are the same switches that appear on the game's own panel, so a change in either place
 shows in both. The rest are here only:
 
 | setting | what it does |
@@ -1641,5 +1641,5 @@ shows in both. The rest are here only:
 | **Neon colour from** / **Neon colour** / **Neon brightness** | The tubes in each piece's own colour, or all in one colour of your choosing, at the brightness you set. |
 | **Grid** / **Grid colour** / **Grid intensity** | The grid under the well: whether it is drawn at all, what colour it is, and how strongly it shows. The well draws its grid fainter than the brick courts do, because the stack sits on top of it. |
 
-What the sky is *made of* — density, brightness, nebulae, dust and the rest — comes from the
+What the sky is *made of* - density, brightness, nebulae, dust and the rest - comes from the
 **Sky** tab, which every board shares.

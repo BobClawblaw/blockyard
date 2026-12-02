@@ -34,7 +34,7 @@ machines you choose. Every setting mentioned here is described in full in
 
 **`txindex=1` is required for the explorer's transaction pages.** A transaction page asks the node
 for `getrawtransaction <txid> 2` with no block hash, and a node without a transaction index can
-only answer that for transactions still in its mempool — so without it, looking up a confirmed
+only answer that for transactions still in its mempool - so without it, looking up a confirmed
 transaction by id fails even though the node is perfectly healthy. Set it in `bitcoin.conf`:
 
 ```
@@ -43,15 +43,15 @@ txindex=1
 
 Adding it to a node that has been running without it triggers a one-off reindex, which takes a
 while and is unavoidable; the node reports progress, and `getindexinfo` tells you when it is
-`synced`. Everything else in the monitor — the dashboard, block space, mempool, fees, peers,
-mining, the block pages — works without it.
+`synced`. Everything else in the monitor - the dashboard, block space, mempool, fees, peers,
+mining, the block pages - works without it.
 
 Two further points affect the explorer:
 
-- an **address index** — address pages (balance, received, sent, transaction history). **Bitcoin
+- an **address index** - address pages (balance, received, sent, transaction history). **Bitcoin
   Core does not have one, at any setting**, so there is no flag here to turn on: `getaddressbalance`
   and `getaddresstxids` are insight-style extensions carried by forks such as Bitcore, and stock
-  Core answers `Method not found` (measured 2026-09-13 against two Core nodes). **BlockYard builds its own** from the node's block files — see
+  Core answers `Method not found` (measured 2026-09-13 against two Core nodes). **BlockYard builds its own** from the node's block files - see
   [Building the address index](#building-the-address-index) below. Without one, the address page
   still confirms an address and its type (`validateaddress` needs no index) and marks balance and
   history as *not indexed*. Searching by transaction id or block is unaffected: that uses
@@ -68,8 +68,8 @@ Pages that need an index the node does not have say so, rather than showing empt
 `addressIndex` directory that holds no index. The build runs on worker threads inside the server
 while every page keeps working: the Overview's "What this panel cannot tell you" box shows the
 progress (phase, files done, rows so far, an ETA that settles after the first few files), the
-address page says the same in place of a history, and an event — which the browser shows as a
-notification — marks the start, the finish and a failure. When it finishes the follower starts
+address page says the same in place of a history, and an event - which the browser shows as a
+notification - marks the start, the finish and a failure. When it finishes the follower starts
 on the spot, so address pages work without a restart. Stopping BlockYard stops the build, and the
 next start resumes it: the files already scanned and the buckets already sorted are kept, and
 only what was not finished is read again (at most about a minute of scanning). Three keys on the
@@ -95,13 +95,13 @@ The index is built once from the node's own `blocks/blk*.dat` and `rev*.dat` fil
 build needs to run **on a machine that can read the node's data directory** -- the node's own
 machine, which is where BlockYard runs. After that the server keeps it current over RPC.
 
-**Expect the build to take a few hours** — about two on the installer's default of four workers on NVMe, longer on spinning disks — during which every other page works and address pages show the build's progress in place of a history.
+**Expect the build to take a few hours** - about two on the installer's default of four workers on NVMe, longer on spinning disks - during which every other page works and address pages show the build's progress in place of a history.
 
 What it costs, measured on the full chain at height 966,930 (`docs/MEASUREMENTS.md` §30):
 **29 min 45 s** with 16 workers on NVMe (7.8 CPU-hours; peak 30 GB of memory, so about 2.5 GB
 per worker), and **124 GB** of disk for 5.89 billion 21-byte rows, one per (address, transaction)
 with the net amount, so a balance is a sum and never a node call; it grows about 55 MB a day. It
-stores no transactions — `txindex` does that — which is why it is a tenth the size of
+stores no transactions - `txindex` does that - which is why it is a tenth the size of
 mempool.space's `electrs` (1.3 TB, hours to build). Put it on a different disk from the block
 files if you can; the build reads ~880 GB once.
 
@@ -129,7 +129,7 @@ takes roughly four times as long. The block files are found through the node's `
 
 One index serves every node on the same chain. The server starts a follower per directory,
 which polls every 30 s, fetches each new block with `getblock <hash> 3` (up to 50 blocks a poll
-when catching up), and writes `live.log` and `layers/` **inside the index directory — so it must
+when catching up), and writes `live.log` and `layers/` **inside the index directory - so it must
 be writable by the service user**. A restart replays the log; a reorganisation rolls the tail
 back; blocks 100 deep are folded into sorted layers. The address page says when the index is
 behind the node or has stopped following, and rows above the node's current tip are never shown
@@ -140,7 +140,7 @@ follower's log and layers included, so nothing of the old index survives it (tes
 `test/chain-index-live.test.js`).
 
 What the address page shows from it: the history, the balance, received and sent (each
-transaction's net for the address), and — for an address with up to 100 transactions — its
+transaction's net for the address), and - for an address with up to 100 transactions - its
 unspent outputs, checked one by one against the node's `gettxout`; a longer history gets a note
 instead. Not yet: an address's mempool transactions.
 
@@ -148,7 +148,7 @@ Balances are checked against the node: 40 of 40 sampled addresses equal `scantxo
 satoshi (`node scripts/index-benchmark.js` runs that check and the lookup timings against your
 own build).
 
-**Outbound network access**: none, out of the box — everything talks only to your node. The
+**Outbound network access**: none, out of the box - everything talks only to your node. The
 Markets and Kiosk tabs and the explorer's dollar figures need the exchange feed (HTTPS to five
 exchanges' public APIs), which is off until you tick **Display settings → Markets & Price → Enable market polling**
 in the browser. See [SECURITY.md](SECURITY.md#outbound-connections).
@@ -160,7 +160,7 @@ git clone https://github.com/BobClawblaw/blockyard.git
 cd blockyard
 ```
 
-There is **no `npm install`** — the project has no dependencies. Optionally confirm your
+There is **no `npm install`** - the project has no dependencies. Optionally confirm your
 runtime is good:
 
 ```bash
@@ -211,7 +211,7 @@ what each key means.
 
 Create `config/local.json` (it is git-ignored, so your settings never end up in a commit).
 
-**Same machine, cookie authentication** — the common case. The monitor finds the cookie
+**Same machine, cookie authentication** - the common case. The monitor finds the cookie
 at `<datadir>/<chainHint>/.cookie`:
 
 ```json
@@ -289,7 +289,7 @@ normal on Core -- bytes from peers that have since disconnected remain in `getne
 leave no per-peer row, so the two do not sum. **Log parsing does not support Core** (see below);
 leave the log source off, nothing in the UI depends on it.
 
-**Several nodes** — add more entries to `nodes`; a node picker appears in the header and
+**Several nodes** - add more entries to `nodes`; a node picker appears in the header and
 every chart, table and stream is per node.
 
 **The node's log.** The monitor works from RPC alone, and that is the supported mode.
@@ -309,7 +309,7 @@ npm start
 
 Watch the start-up lines. You should see `listening on https://127.0.0.1:21000` (the first start
 makes the monitor its own self-signed certificate under `data/tls/`; the browser warns once per
-address and remembers it), a line per node, and — because accounts are on by default — `created
+address and remembers it), a line per node, and - because accounts are on by default - `created
 the first admin account (admin)` with a generated password **shown once** (set
 `BLOCKYARD_ADMIN_PASSWORD` before the first start to choose it; `blockyard user` changes it
 later). If the node entry names an `addressIndex` directory with no index in it, `address index:
@@ -359,7 +359,7 @@ If a node shows as offline, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md#a-node-s
    lives, the two `ReadWritePaths=` lines to that directory's `data` and `config` (and add one for
    your address index directory; the unit makes everything else read-only to the service), and replace the `Environment=` lines that name paths with your own (or delete
    them and keep everything in `config/local.json`). Point `ExecStart` at an absolute Node
-   22 binary — `/usr/bin/env node` can resolve to an older system Node under systemd:
+   22 binary - `/usr/bin/env node` can resolve to an older system Node under systemd:
 
    ```ini
    ExecStart=/usr/local/bin/node server/main.js
@@ -390,7 +390,7 @@ Where the monitor listens is a security decision. Set `server.host` in `config/l
 
 Notes:
 
-- Binding a single LAN address means `127.0.0.1` on the host itself stops answering — test
+- Binding a single LAN address means `127.0.0.1` on the host itself stops answering - test
   with the address you bound.
 - An address the machine does not have at start-up is skipped with a warning; start-up fails
   only if none of the listed addresses exist.
@@ -411,12 +411,12 @@ Sign-in is required out of the box. The first start with an empty data directory
 blockyard`). Set your own instead with `BLOCKYARD_ADMIN_PASSWORD` for that first start.
 
 To open the monitor to readers with no account, set `"auth": { "enabled": false }` or
-`BLOCKYARD_AUTH=0` and restart: anyone who can reach the port then reads it as a `viewer` —
-charts, the explorer, the event stream, the read-only RPC console — while user
+`BLOCKYARD_AUTH=0` and restart: anyone who can reach the port then reads it as a `viewer` -
+charts, the explorer, the event stream, the read-only RPC console - while user
 administration, the audit trail and every node write stay closed. The boot log names the
 addresses that leaves readable.
 
-Manage accounts from the Admin page, or from the shell — for example, to reset the admin
+Manage accounts from the Admin page, or from the shell - for example, to reset the admin
 password:
 
 ```bash
@@ -425,14 +425,14 @@ node scripts/manage-users.js passwd admin
 
 Roles: `viewer` reads; `operator` may also run node actions that you have enabled; `admin`
 also manages users and reads the audit trail. Node actions are off unless you enable them
-explicitly — see [SECURITY.md](SECURITY.md#node-writes).
+explicitly - see [SECURITY.md](SECURITY.md#node-writes).
 
 ## 9. HTTPS (on by default)
 
 Every listener serves HTTPS out of the box. With no certificate of your own named, the first
 start makes one: a self-signed certificate and key under `<data>/tls/` (`data/tls/cert.pem` and
 `key.pem`, the key readable by the service account only), naming the addresses the monitor is
-reached on — the bound hosts, this machine's addresses and hostname, `localhost`. It is remade
+reached on - the bound hosts, this machine's addresses and hostname, `localhost`. It is remade
 by itself when it nears expiry (825 days) or stops naming a bound address. Browsers warn once
 per address about a self-signed certificate and then remember it; the start-up log prints its
 fingerprint so you can compare.
@@ -452,7 +452,7 @@ BLOCKYARD_TLS_CERT=/etc/blockyard/cert.pem BLOCKYARD_TLS_KEY=/etc/blockyard/key.
 ```
 
 or in `config/local.json`: `"server": { "tls": { "cert": "...", "key": "..." } }`. To serve plain
-HTTP — behind a reverse proxy that terminates TLS (section 10) — set `BLOCKYARD_TLS=0` or
+HTTP - behind a reverse proxy that terminates TLS (section 10) - set `BLOCKYARD_TLS=0` or
 `"server": { "tls": { "enabled": false } }`.
 
 If you would rather make the certificate with openssl yourself:
@@ -510,7 +510,7 @@ server {
 Then set `"server": { "trustProxy": true }` so the monitor uses the forwarded client
 address for rate limits and the CIDR gate, and `BLOCKYARD_SECURE_COOKIE=1` so the session
 cookie is marked `Secure` behind the proxy's TLS. **Only turn `trustProxy` on if the proxy
-in front overwrites `X-Forwarded-For` the way the snippet above does** — `docs/CONFIGURATION.md`
+in front overwrites `X-Forwarded-For` the way the snippet above does** - `docs/CONFIGURATION.md`
 says why: with an appending proxy, a client's own forged header survives as the entry the
 monitor trusts, walking straight past `allowCidrs` and every per-address rate limit.
 
@@ -545,7 +545,7 @@ install in four ways:
   0.0.9 config written by the installer names the host it chose, so a LAN bind stays; if yours
   does not, add `BLOCKYARD_BIND` or `server.hosts` (§7).
 - **Market polling is off** until someone ticks **Display settings → Markets & Price → Enable
-  market polling** — once, for every screen.
+  market polling** - once, for every screen.
 
 ## 12. Uninstalling
 
@@ -561,7 +561,7 @@ rm -rf ~/.blockyard               # local.json, data/ (history, accounts, the au
 
 **Installed from npm, without `-g`** (`npm install blockyard` into some directory): stop it, then
 delete that directory (removes `node_modules/blockyard` along with everything else there) and,
-separately, `rm -rf ~/.blockyard` — the config and data directory is outside `node_modules` and
+separately, `rm -rf ~/.blockyard` - the config and data directory is outside `node_modules` and
 survives deleting it.
 
 **A checkout** run with `npm start`: stop it and delete the checkout; `config/` and `data/`,

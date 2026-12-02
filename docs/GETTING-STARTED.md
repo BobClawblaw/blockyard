@@ -59,7 +59,7 @@ GitHub is the only place BlockYard is published; the npm package is retired (it 
 An install from npm moves to a checkout with its config and index where they are:
 [docs/INSTALL.md §2](INSTALL.md#2-get-the-code).
 
-## 4. `npm run setup` — the installer
+## 4. `npm run setup` - the installer
 
 ```bash
 npm run setup
@@ -121,28 +121,28 @@ Then, in this order:
 It writes `config/local.json` (mode 0600; a backup is kept if one was there) and shows it. The
 number of workers is written as `addressIndexWorkers`, so the background build uses the same one.
 
-**Step 6, building the index** — the default is **(b)ackground**: BlockYard builds it itself
-once it starts, on worker threads, while every page keeps working. **Expect the build to take a few hours** — about two on the installer's default of four workers on NVMe, longer on spinning disks — during which every other page works and address pages show the build's progress in place of a history. The Overview's "What this
-panel cannot tell you" box shows the progress (`the address index is being built: scan 1,234 of
-5,757 (21%), 1,204,511,033 rows so far, about 20 min left`), the address page says the same in
-place of a history, and a notification pops up at the start and when it is done (both appear in
-the events feed, as does a failure) — the address pages fill in from then on, no restart. The
-ETA settles after the first few files. The build is **paced by the node**: it holds while the
-node's RPC is failing or answering slower than the monitor's slow threshold (`rpc.slowLatencyMs`,
-5 s by default), eases off while merely slow, and says so in the progress line and the log; it
-talks to the node over its own RPC connection so the pages are not queued behind it. Reading
-every block file once took **29 min 45 s on 16 workers** on NVMe on the machine it was measured
-on; expect roughly four times that on four. **(h)ere** builds it in this terminal instead, with a
-progress bar and the same pacing; **(l)ater** writes `addressIndexBuild: "manual"` so nothing
-builds until you run this and restart BlockYard:
+**Step 6, building the index:** the default is **(b)ackground**. BlockYard builds it on worker
+threads once it starts while every other page keeps working.
+
+- **Build time:** Expect **a few hours** (about 2 hours on the default 4 workers on NVMe,
+  ~29 min 45 s on 16 workers, or longer on spinning disks).
+- **Live progress:** The Overview's "What this panel cannot tell you" box and address pages
+  report progress live (`the address index is being built: scan 1,234 of 5,757 (21%),
+  1,204,511,033 rows so far, about 20 min left`), and a notification fires at start and finish
+  (and on failure). Once done, address pages populate automatically with no restart.
+- **Node pacing:** The builder uses its own RPC connection so web pages never queue behind it,
+  and automatically pauses if the node's RPC fails or slows past `rpc.slowLatencyMs` (5 s by
+  default).
+- **Other modes:** **(h)ere** builds in the current terminal with a progress bar; **(l)ater**
+  writes `addressIndexBuild: "manual"` so nothing builds until you run:
 
 ```bash
 node scripts/index-build.js --out data/index --workers 4
 ```
 
-Last question: **start BlockYard now, in this terminal?** — yes runs it right there (Ctrl-C
-stops it, and stops a background build with it; the next start resumes the build where it
-stopped); `--start` does the same without asking.
+Last question: **start BlockYard now, in this terminal?** Answering yes runs it right there
+(Ctrl-C stops it and cleanly pauses any background build, which resumes where it left off on
+the next start). `--start` does the same without prompting.
 
 Scripted, with no questions (a fresh machine, a Makefile):
 
@@ -171,8 +171,8 @@ npm start
 
 The log says `BlockYard 0.1.3 listening on https://127.0.0.1:21000` (its own self-signed
 certificate, made on this first start; the browser warns once and remembers it), then `created the
-first admin account (admin)` with a generated password **shown once** — copy it, or set
-`BLOCKYARD_ADMIN_PASSWORD` before the first start to choose it — then `address index: building
+first admin account (admin)` with a generated password **shown once** - copy it, or set
+`BLOCKYARD_ADMIN_PASSWORD` before the first start to choose it - then `address index: building
 /Users/you/blockyard/data/index from main's block files with 4 workers -- the Overview shows the
 progress` (and `address index build: paused while the node's RPC is answering in … s` /
 `resumed` if the node struggles) and, when that is done, `address index built: … rows to block N
@@ -193,7 +193,7 @@ exits non-zero if one fails, so it can sit in a health script.
 
 ## 6. Keep it running
 
-- **Linux:** as a systemd service — [INSTALL.md §6](INSTALL.md#6-run-it-as-a-service).
+- **Linux:** as a systemd service - [INSTALL.md §6](INSTALL.md#6-run-it-as-a-service).
 - **macOS:** leave `npm start` running in a terminal (or a `tmux`/`screen` session), or write a
   `launchd` plist that runs `node server/main.js` in the checkout with `KeepAlive`.
 
@@ -207,7 +207,7 @@ npm test
 then restart it. There is nothing to
 install and no build step. If a release says the index
 format changed, delete the index directory (or rebuild it with the same `index-build.js` command
-into the same directory — the build empties the directory first) and BlockYard builds it again
+into the same directory - the build empties the directory first) and BlockYard builds it again
 on the next start.
 
 ## If something does not fill in

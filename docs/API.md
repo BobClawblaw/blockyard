@@ -286,7 +286,7 @@ The whole read model for one node: the same object the stream pushes as `snapsho
 | Query | Type | Default | Meaning |
 |---|---|---|---|
 | `node` | string | primary | Node id. |
-| `series` | `none` | — | `series=none` returns `"series": {}`: the cheap poll. |
+| `series` | `none` | - | `series=none` returns `"series": {}`: the cheap poll. |
 | `range` | duration | `1h` | Range of the "hour" chart windows. |
 | `range6` | duration | `6h` | Range of the "hours6" chart windows. |
 
@@ -343,7 +343,7 @@ Trimmed example:
 
 Notes:
 
-- `sync` always carries the node's own identity (`node`, `nodeLabel`, `endpoint`), and `strip` is the ordered list of facts the sync bar draws. `sync.state` is one of `unknown`, `ibd`, `catching_up`, `synced`, `stalled` or `reorg` (see `server/collect/sync.js`). `stalled` is claimed only when the connected peers report a tip above the node's (`computeSync` takes `peerBestHeight`, the highest `synced_headers` — `startingheight` as a fallback — over `getpeerinfo`); a long gap with the peers agreeing is `synced` with a caveat, and with no peer heights at all the state becomes `stalled` after 7200 s without a block.
+- `sync` always carries the node's own identity (`node`, `nodeLabel`, `endpoint`), and `strip` is the ordered list of facts the sync bar draws. `sync.state` is one of `unknown`, `ibd`, `catching_up`, `synced`, `stalled` or `reorg` (see `server/collect/sync.js`). `stalled` is claimed only when the connected peers report a tip above the node's (`computeSync` takes `peerBestHeight`, the highest `synced_headers` - `startingheight` as a fallback - over `getpeerinfo`); a long gap with the peers agreeing is `synced` with a caveat, and with no peer heights at all the state becomes `stalled` after 7200 s without a block.
 - `utxo` is filled only from a node whose `getindexinfo` reports a synced `coinstatsindex`; the slow tier asks `getindexinfo` first, on its own, and sends `gettxoutsetinfo` only to such a node. Otherwise `utxo` is `null` and `health.quality` carries `utxo-unindexed`.
 - `health.quality` is the list of named gaps the Overview shows. While the server is building the address index it holds `address-index-building` (phase, done of total, rows, time left, `paused while the node's RPC is slow`); a failed build leaves `address-index-build-failed`. `rpc-slow` and `rpc-timeouts` describe the measurement and name the index build when one is running rather than asserting a cause.
 - `hashrateEstEh` is the network hash rate in EH/s, estimated as difficulty x 2^32 divided by the observed mean block gap -- a difficulty-1 target expects 2^32 hashes, so leaving that factor out understates the rate by 4.29 billion (it did until 2026-09-12, and the figure reached the page as `0.0 EH/s`). The estimate agrees with the node's own `getnetworkhashps` to about one per cent. During IBD, or more than 6 blocks behind headers, it is `null` and `hashrateNote` says why.
@@ -408,7 +408,7 @@ Bucketed time series from the in-memory history rings. The rings are persisted t
 | `name` | csv | `mempool` | One or more series names (table below). |
 | `field` | csv | all fields of each series | Fields to return. Every field must exist in every named series. |
 | `range` (alias `since`) | duration | `1h` | How far back. Clamped to 1 s through 31 d. |
-| `points` | int | `240` | Target number of buckets, 20–2000. `bucketMs = round(range / points)` to whole seconds, at least 1 s. |
+| `points` | int | `240` | Target number of buckets, 20-2000. `bucketMs = round(range / points)` to whole seconds, at least 1 s. |
 | `agg` | enum | `last` | Per-bucket aggregate: `last`, `first`, `avg`, `min`, `max`, `sum`, `delta` (the sum of positive steps). |
 
 An unknown name or field is a `400` that lists the valid ones.
@@ -510,7 +510,7 @@ The mempool panel's data, including the scatter points and treemap cells that th
 
 ### `GET /api/mempool/dense`
 
-Every transaction in the next block's worth of the pool, richest feerate first: roughly 3–5k entries and about 100 KB. This feeds the dense block view and is kept out of the snapshot. It is refreshed on the pool tier.
+Every transaction in the next block's worth of the pool, richest feerate first: roughly 3-5k entries and about 100 KB. This feeds the dense block view and is kept out of the snapshot. It is refreshed on the pool tier.
 
 ```json
 {
@@ -542,7 +542,7 @@ Recent blocks with per-block statistics from `getblockstats`.
 | Query | Type | Default | Meaning |
 |---|---|---|---|
 | `node` | string | primary | Node id. |
-| `limit` | int | `90` | 1–400. The source list holds at most the newest 40 blocks, so larger values return 40. |
+| `limit` | int | `90` | 1-400. The source list holds at most the newest 40 blocks, so larger values return 40. |
 
 ```json
 {
@@ -577,7 +577,7 @@ interpolated. `gapSec` is set only when the previous height was also fetched.
 | Query | Type | Default | Meaning |
 |---|---|---|---|
 | `node` | string | primary | Node id. |
-| `points` | int | `300` | 2–600. At most this many, spread evenly from the oldest held height to the newest (both included). |
+| `points` | int | `300` | 2-600. At most this many, spread evenly from the oldest held height to the newest (both included). |
 
 ```json
 {
@@ -688,14 +688,14 @@ Conventions for all four:
 
 | Query | Meaning |
 |---|---|
-| `q` | A height, block hash, txid, address, mining pool name, or shortcut (`tip`, `latest`, `genesis`, `halving` / `halving1`–`halving4`, `segwit`, `taproot`). |
+| `q` | A height, block hash, txid, address, mining pool name, or shortcut (`tip`, `latest`, `genesis`, `halving` / `halving1`-`halving4`, `segwit`, `taproot`). |
 
 Classification:
 
-- Named shortcuts (`tip`, `latest`, `genesis`, `halving1`–`halving4`, `segwit`, `taproot`): resolved directly to the corresponding block height.
-- 1–9 digits: a block (no node call).
+- Named shortcuts (`tip`, `latest`, `genesis`, `halving1`-`halving4`, `segwit`, `taproot`): resolved directly to the corresponding block height.
+- 1-9 digits: a block (no node call).
 - 64 hex: `getblockheader` decides between `block` and `tx`.
-- 14–100 alphanumerics: `validateaddress` (if valid, `address`).
+- 14-100 alphanumerics: `validateaddress` (if valid, `address`).
 - Otherwise matched case-insensitively against recently observed mining pool labels (`pool`).
 
 ```json
@@ -802,10 +802,10 @@ Uses `getrawtransaction` verbosity 2, which carries the fee and every prevout. T
 
 | Query | Type | Meaning |
 |---|---|---|
-| `addr` | string | 14–100 alphanumerics. |
+| `addr` | string | 14-100 alphanumerics. |
 | `page` | int ≥ 0 | 25 transactions per page, newest first. |
 
-**Bitcoin Core has no address index** — `getaddressbalance` and `getaddresstxids` are insight-style
+**Bitcoin Core has no address index** - `getaddressbalance` and `getaddresstxids` are insight-style
 extensions, and a stock Core node answers `Method not found` (measured 2026-09-13 against both
 configured nodes, both Bitcoin Core). So a node configured with `addressIndex` answers
 from **BlockYard's own index**, built from the node's block files and kept current by a follower
@@ -841,7 +841,7 @@ Without an index the page still answers, but it answers *honestly*: `indexed` is
 `txCount` is **`null` rather than `0`**, `balance` is `null`, `txs` is empty and the page says the
 node keeps no address index. A count nobody can answer is not zero. `validateaddress` works
 everywhere (script parsing, no index), so the address is still confirmed and typed. Transaction and
-block lookups are unaffected — those use `txindex`.
+block lookups are unaffected - those use `txindex`.
 
 **While the server is building the index** (a configured `addressIndex` directory with no finished
 index in it), the answer is the same `indexed: false` shape plus `indexBuilding`, so the page can say
@@ -876,9 +876,9 @@ follower starts and the next request answers `indexed: true`.
   whose RPC the follower reads (one index serves every node on the same chain).
 - `balance.balance` and `balance.received` are sums of each transaction's **net** for the address
   (a transaction that both paid and spent it counts once, by its net). `utxos` lists the address's
-  unspent outputs — every transaction the index says touched it, each output paying it checked with
+  unspent outputs - every transaction the index says touched it, each output paying it checked with
   `gettxout` (the UTXO set, less what the mempool already spends), `height` from the index's own row
-  — and `balance.utxos` is their count. The walk is the whole history, so it is made for an address
+  - and `balance.utxos` is their count. The walk is the whole history, so it is made for an address
   with at most 100 transactions; a longer one gets `utxos: null` and a `utxoNote` saying so.
 - `index.tip` is the highest block the index covers (base, folded layers and the follower's live
   tail together); `behind` is how many blocks the node is ahead of it; `builtAt` is the manifest's
@@ -887,7 +887,7 @@ follower starts and the next request answers `indexed: true`.
   own tip, which are excluded from the balance and the history rather than shown.
 - `delta` is the net change to this address in satoshis: outputs to it minus inputs from it. A
   transaction the node could not return is `{ "txid": ..., "missing": true, "height": ..., "delta": ... }`
-  — the height and amount are the index's own.
+  - the height and amount are the index's own.
 - Pages are 25 rows, newest first, and a deep page costs no more than the first: the index keeps
   only `skip + limit` rows in a ring while it sums the balance.
 
@@ -952,13 +952,13 @@ Pool attribution over the observed window of recent blocks, plus the cached bloc
 
 ### `GET /api/nextblock`
 
-The block being built right now, **assembled by this server from the mempool** — it makes no RPC call of its own. Core publishes `depends`, the ancestor sizes and fees, and `fees.chunk`/`chunkweight` in `getrawmempool(true)`, which the monitor already reads every 20 s for the mempool view; `server/collect/gbt.js` selects greedily over the node's own chunk feerate, taking each transaction with its unselected ancestors. Assembly costs this process ~50–70 ms and your node nothing. The reply carries `assembledLocally: true`, `source: "getrawmempool"`, `poolSize` and `poolAgeMs` so a caller can see how fresh its input was. Measured against the node's own `getblocktemplate` on the same pool: 0.03% apart on total fees. It is a reconstruction of what a miner would choose, not the node's template — sigop limits and policy the mempool does not publish are not modelled.
+The block being built right now, **assembled by this server from the mempool** - it makes no RPC call of its own. Core publishes `depends`, the ancestor sizes and fees, and `fees.chunk`/`chunkweight` in `getrawmempool(true)`, which the monitor already reads every 20 s for the mempool view; `server/collect/gbt.js` selects greedily over the node's own chunk feerate, taking each transaction with its unselected ancestors. Assembly costs this process ~50-70 ms and your node nothing. The reply carries `assembledLocally: true`, `source: "getrawmempool"`, `poolSize` and `poolAgeMs` so a caller can see how fresh its input was. Measured against the node's own `getblocktemplate` on the same pool: 0.03% apart on total fees. It is a reconstruction of what a miner would choose, not the node's template - sigop limits and policy the mempool does not publish are not modelled.
 
 | Query | Type | Default | Meaning |
 |---|---|---|---|
 | `node` | string | primary | Node id. |
 | `stale` | ms | `15000` | Serve the cached template if it is younger than this. |
-| `refresh` | `1` | — | Force a new call. |
+| `refresh` | `1` | - | Force a new call. |
 
 ```json
 {
@@ -1029,7 +1029,7 @@ Bandwidth and disk, with every absent figure listed in words.
   "node": "main",
   "measured": { "inBps": null, "diskWriteBps": null, "netTotalLog": null, "diskTotal": null,
                 "avgRecv": null, "avgWrite": null, "floor": null, "poolMedian": null,
-                "source": "getnettotals delta rate (RPC) — reported only while that counter moves; ...",
+                "source": "getnettotals delta rate (RPC) - reported only while that counter moves; ...",
                 "downloadMeasured": false },
   "rpc": { "totalRecv": 0, "totalSent": 0, "uploadtarget": { "...": "getnettotals uploadtarget" }, "uploadMeasured": false },
   "unavailable": [ "outbound bytes / upload rate: ...", "inbound bytes / download rate: ...", "log-only figures (...)" ],
@@ -1052,11 +1052,11 @@ The monitor's own event feed: collector errors, quality flags, new tips, reorgs 
 | Query | Type | Default | Meaning |
 |---|---|---|---|
 | `since` | int | `0` | Return only rows with `seq` greater than this. |
-| `limit` | int | `200` | 1–1000. |
+| `limit` | int | `200` | 1-1000. |
 | `source` | csv | `monitor` | `monitor`, `log`, …, or `all`. Node-log lines are excluded unless asked for. |
-| `severity` | csv | — | For example `warn,error`. |
-| `kind` | csv | — | For example `collector_error`. |
-| `q` | string | — | Case-insensitive substring over `text`, `tag` and `kind`. |
+| `severity` | csv | - | For example `warn,error`. |
+| `kind` | csv | - | For example `collector_error`. |
+| `q` | string | - | Case-insensitive substring over `text`, `tag` and `kind`. |
 
 ```json
 {
@@ -1225,7 +1225,7 @@ A small, fixed set of node writes. They are off by default, each one must be lis
 | Action | RPC method | Minimum role | Args (body `args` keys) |
 |---|---|---|---|
 | `broadcast` | `sendrawtransaction` | operator | `hexstring`, `maxfeerate?` |
-| `savemempool` | `savemempool` | operator | — |
+| `savemempool` | `savemempool` | operator | - |
 | `testmempoolaccept` | `testmempoolaccept` | viewer | `rawtxs`, `maxfeerate?` |
 | `verifychain_l1` | `verifychain` | admin | fixed to `[2, 6]` (checklevel 2, depth 6) |
 
@@ -1300,7 +1300,7 @@ It also sets the `blockyard_sid` and `blockyard_csrf` cookies. Errors:
 
 | Status | `code` | Meaning |
 |---|---|---|
-| 400 | — | Username or password missing. |
+| 400 | - | Username or password missing. |
 | 401 | `bad_credentials` | Wrong password, unknown user or disabled account. The message is the same in all three cases. |
 | 403 | `accounts_disabled` | Open mode. |
 | 429 | `throttled` | The per-IP login bucket is empty. |
@@ -1367,7 +1367,7 @@ Auth `admin`.
 
 ### `POST /api/users`
 
-Auth `admin` + CSRF. Body: `{ "username", "password", "role"? }`. `role` defaults to `viewer`. Usernames are 2–31 characters of lowercase letters, digits, `.`, `-` and `_`.
+Auth `admin` + CSRF. Body: `{ "username", "password", "role"? }`. `role` defaults to `viewer`. Usernames are 2-31 characters of lowercase letters, digits, `.`, `-` and `_`.
 
 ```json
 { "ok": true, "user": { "id": "3f9a1c0b7d2e4a61", "username": "alice", "role": "operator" } }
@@ -1410,7 +1410,7 @@ Auth `admin`.
 
 | Query | Default | Meaning |
 |---|---|---|
-| `limit` | `100` | 1–500. |
+| `limit` | `100` | 1-500. |
 
 ```json
 {
@@ -1481,9 +1481,9 @@ In open mode (`BLOCKYARD_AUTH=0`), `access` is `{ "mode": "open", "anonymous": t
 
 ### `POST /api/config/node/test` and `POST /api/config/node`
 
-The Node connection form on Node & RPC. Auth `any` + CSRF; with accounts on, both need the `admin` role. Both take the same body and accept **only four fields** — `rpcUrl` (required, `http(s)://host:port`), `datadir`, `chainHint` (default: the current node's, else `main`) and `label`. `rpcUser`, `rpcPassword` and `cookieFile` are refused: authentication is the datadir cookie, and a password is not taken over an endpoint that can be run open. Without a `datadir` (given or already configured) and with no `cookieFile` configured, the answer is `400 need_datadir`; a bad URL is `400 bad_rpc_url`.
+The Node connection form on Node & RPC. Auth `any` + CSRF; with accounts on, both need the `admin` role. Both take the same body and accept **only four fields** - `rpcUrl` (required, `http(s)://host:port`), `datadir`, `chainHint` (default: the current node's, else `main`) and `label`. `rpcUser`, `rpcPassword` and `cookieFile` are refused: authentication is the datadir cookie, and a password is not taken over an endpoint that can be run open. Without a `datadir` (given or already configured) and with no `cookieFile` configured, the answer is `400 need_datadir`; a bad URL is `400 bad_rpc_url`.
 
-`/test` writes nothing. It probes `getblockchaininfo` with a throwaway client on its own lane (timeout at most 8 s). **Credentials go to one endpoint only**: the cookie is sent when `rpcUrl` equals the endpoint this monitor is already configured for, and to any other address the probe carries no `Authorization` header at all — a `401` from a new endpoint is reported as `ok: true, reachable: true, authenticated: false` with a `note`, since it proves an RPC server answered.
+`/test` writes nothing. It probes `getblockchaininfo` with a throwaway client on its own lane (timeout at most 8 s). **Credentials go to one endpoint only**: the cookie is sent when `rpcUrl` equals the endpoint this monitor is already configured for, and to any other address the probe carries no `Authorization` header at all - a `401` from a new endpoint is reported as `ok: true, reachable: true, authenticated: false` with a `note`, since it proves an RPC server answered.
 
 ```json
 { "ok": true, "ms": 41, "authenticated": true, "chain": "main", "blocks": 966546, "ibd": false }
@@ -1496,7 +1496,7 @@ A failed probe is `200` with `{ "ok": false, "ms", "authenticated", "error": { "
 ```json
 { "ok": true, "file": "/path/to/config/local.json", "restartRequired": true,
   "envOverrides": [ "BLOCKYARD_NODE_URL" ],
-  "note": "saved, but this process takes its node from BLOCKYARD_NODE_URL, which the environment sets and which beats the file — ..." }
+  "note": "saved, but this process takes its node from BLOCKYARD_NODE_URL, which the environment sets and which beats the file - ..." }
 ```
 
 `envOverrides` lists the node environment variables currently set, because the environment is applied after the file and a restart would keep the old endpoint.
@@ -1542,9 +1542,9 @@ The stream opens with the comment line `: stream open`. After that:
 | Event | `id:` | Cadence | `data` |
 |---|---|---|---|
 | `snapshot` | the global `seq` | at most 1/s per node, sent when a collector tier finishes | The same object as `GET /api/state` without `app` and `user`, and with the default series windows included. It is large: hundreds of KB with series. |
-| `series` | — | every 20 s while any client is connected | `{ "node": "main", "series": { "mempool": { "hour": [ {"t","v"} ], "...": "..." }, "...": "..." } }` (the windows in section 5) |
-| `events` | — | batched as they occur | An array of event rows, same shape as `/api/events` rows. Routine `raw`/`info` chatter is filtered out. |
-| comment `: ping` | — | every 15 s | Heartbeat. There is no payload. |
+| `series` | - | every 20 s while any client is connected | `{ "node": "main", "series": { "mempool": { "hour": [ {"t","v"} ], "...": "..." }, "...": "..." } }` (the windows in section 5) |
+| `events` | - | batched as they occur | An array of event rows, same shape as `/api/events` rows. Routine `raw`/`info` chatter is filtered out. |
+| comment `: ping` | - | every 15 s | Heartbeat. There is no payload. |
 
 Example wire format:
 

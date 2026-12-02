@@ -1,13 +1,13 @@
 BlockYard v0.1.7 is out: https://bobclawblaw.github.io/blockyard/
 
-A self-hosted Bitcoin chain & mempool data miner built to go beyond Mempool — running directly against your own node.
+A self-hosted Bitcoin chain & mempool data miner built to go beyond Mempool, running directly against your own node.
 
 One Node.js process. Zero npm dependencies. No MariaDB. No Electrum server. No CDN. Read-only & hardened by default.
 
 What's new in v0.1.7:
 
 ▸ 3D & 2D Goggles Block X-Ray
-Embedded on every block page. Filter by Taproot, SegWit, RBF, OP_RETURN, Consolidation, or Unexpected — click any stone to inspect.
+Embedded on every block page. Filter by Taproot, SegWit, RBF, OP_RETURN, Consolidation, or Unexpected, and click any stone to inspect.
 
 ▸ Local Template Match Block Audit
 Scores every mined block against your own node's mempool template: match %, fee delta, unexpected txs, and omitted high-fee txs.

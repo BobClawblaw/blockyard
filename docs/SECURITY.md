@@ -107,22 +107,22 @@ The last enabled admin cannot be demoted, disabled or deleted.
 - **Read-only allowlist, default deny.** The RPC console and every internal call go through
   an allowlist: read-shaped methods are allowed; every wallet method (reads included, since some
   return private keys), spending, peer-control, chain-mutating and very heavy methods are refused
-  by name — including `getnewaddress` and
+  by name - including `getnewaddress` and
   `getrawchangeaddress`, which start with "get" but create keys. Unknown methods are refused.
 - **The refusal does not depend on every caller remembering to check first** (audit 2026-09-22, M1).
   The allowlist above is enforced at the HTTP route; the administrative suite (which does call
-  wallet methods, deliberately, when it ships at all — see the next section) has its own separate
-  capability check. Both sit in front of `RpcClient`, the actual transport — but `RpcClient` itself
+  wallet methods, deliberately, when it ships at all - see the next section) has its own separate
+  capability check. Both sit in front of `RpcClient`, the actual transport - but `RpcClient` itself
   now refuses any wallet-classified method outright unless the caller explicitly marks the call
   `adminAuthorized: true`, which only the suite's one gated call site ever sets. So a method that
   moves funds or reveals keys cannot leave this process through any code path, present or future,
-  that skips both of those checks — the transport itself is the backstop, not just the route.
+  that skips both of those checks - the transport itself is the backstop, not just the route.
 - **A bounded lane per node.** At most `rpc.maxInFlight` requests at once (four by default, one
   for a node configured as single-threaded), their starts spaced by a minimum interval and a
   calls-per-second ceiling, with batching, priorities and a stale-drop rule. It cannot be used to
   flood your node. The one exception is the address index build,
   which makes its few cheap calls (block hashes) over a second connection so that the pages are
-  not queued behind it — and which pauses itself whenever the first lane sees the node failing
+  not queued behind it - and which pauses itself whenever the first lane sees the node failing
   or answering slowly.
 - **The block files are read directly** (`<datadir>/blocks`), once, to build the address
   index; the node is not asked for them. The index directory is written by the build and by the
@@ -136,7 +136,7 @@ Node actions (for example `savemempool`) are **off**. Enabling one requires all 
 
 1. `BLOCKYARD_ENABLE_ACTIONS=1`,
 2. the action named in `BLOCKYARD_ACTIONS` (a comma-separated list),
-3. accounts on and a role of at least `operator` — or the deliberate
+3. accounts on and a role of at least `operator` - or the deliberate
    `BLOCKYARD_ALLOW_WRITES_WITHOUT_AUTH=1`, which exists so that the combination can only ever
    be chosen on purpose,
 4. a typed confirmation that matches the action's name, per call.
@@ -155,7 +155,7 @@ Every call and every refusal is appended to the audit trail.
 - `/api/health` needs no sign-in, so an uptime probe works. It reveals the node inventory,
   version, tip and health to anyone who can reach the port.
 - Behind a reverse proxy, set `server.trustProxy` so rate limits and the CIDR gate see the
-  real client address — and only then.
+  real client address - and only then.
 
 ## Transport security
 
@@ -169,7 +169,7 @@ Every call and every refusal is appended to the audit trail.
   does encrypt the session and pins the fingerprint after that. Compare the fingerprint the
   log prints with the one the browser shows before trusting it on a network you do not own.
 - Over HTTPS the session cookie is `Secure` and `Strict-Transport-Security` is sent with a
-  two-day lifetime, without `includeSubDomains` or `preload` — a LAN address can be reissued,
+  two-day lifetime, without `includeSubDomains` or `preload` - a LAN address can be reissued,
   and HSTS cannot be withdrawn once a browser has it.
 - Plain HTTP is acceptable for a trusted LAN or behind a tunnel; the start-up log says when
   it is serving plain HTTP.
@@ -192,9 +192,9 @@ Everything in the monitor talks only to your node, **except**:
 
 | when | to | what is sent |
 |---|---|---|
-| only with **Enable market polling** ticked in Display settings (**off by default**), while someone has the **Markets**, **Kiosk** or **Overview** tab open — Overview's price line reads the same feed unless you switch it off — and for 10 minutes after the last request | `api.exchange.coinbase.com`, `api.kraken.com`, `www.bitstamp.net`, `api-pub.bitfinex.com`, `api.gemini.com`, `www.okx.com` (HTTPS) | public ticker, candle and order-book requests with a `User-Agent` naming the software — nothing about your node |
+| only with **Enable market polling** ticked in Display settings (**off by default**), while someone has the **Markets**, **Kiosk** or **Overview** tab open - Overview's price line reads the same feed unless you switch it off - and for 10 minutes after the last request | `api.exchange.coinbase.com`, `api.kraken.com`, `www.bitstamp.net`, `api-pub.bitfinex.com`, `api.gemini.com`, `www.okx.com` (HTTPS) | public ticker, candle and order-book requests with a `User-Agent` naming the software - nothing about your node |
 | with polling on, when someone opens an **explorer** page or the **Mining** tab and no fresh market price is at hand | two of the exchanges above, at most once a minute | a public ticker request |
-| only with **Enable weather** ticked in Display settings (**off by default**, the Shared settings), while the weather ribbon is on screen on **Overview** or **Kiosk**, at most once every ten minutes for a place | `api.open-meteo.com` (HTTPS) | the chosen place's latitude and longitude, rounded to two decimals (about a kilometre), the units, and a `User-Agent` naming the software — nothing about your node |
+| only with **Enable weather** ticked in Display settings (**off by default**, the Shared settings), while the weather ribbon is on screen on **Overview** or **Kiosk**, at most once every ten minutes for a place | `api.open-meteo.com` (HTTPS) | the chosen place's latitude and longitude, rounded to two decimals (about a kilometre), the units, and a `User-Agent` naming the software - nothing about your node |
 | with weather on, while someone searches for a place under **Display settings → Weather → Location** | `geocoding-api.open-meteo.com` (HTTPS) | the words typed into the search |
 | with weather on and the **globe** open on the Weather tab, its **Radar** layer | `api.rainviewer.com` (the frame list, every 5 minutes) and `tilecache.rainviewer.com` (256-px map tiles, cached here for an hour) (HTTPS) | which frame and tile: a 10-minute time step and a map square -- at the whole-globe zoom the same sixteen squares for everyone; zoomed in, the squares round the place |
 | with weather on and the globe's **Forecast** layer | `api.open-meteo.com` | 121 points of the grid round the place, at most every 30 minutes |

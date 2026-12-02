@@ -29,7 +29,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before a larger change.
 3. **Be a good guest.** The node's RPC server is single-threaded. Every call goes through the
    serialized lane in `server/rpc/client.js`; batch related calls into one request; give user-
    facing reads a priority; never add a poll without measuring its cost on a real node.
-4. **Honest data.** Show a missing value as missing (`–`), never as zero. Mark stale data as
+4. **Honest data.** Show a missing value as missing (`-`), never as zero. Mark stale data as
    stale. Label inferences. Add new figures to the provenance table on the Node & RPC page.
 5. **No inline styles.** The Content Security Policy forbids `style="…"` attributes. Put
    styles in `public/css/app.css`; for data-driven values use `data-*` attributes and set them
@@ -57,7 +57,7 @@ npm run counts:fix   # after adding or removing tests: update the documented tes
   the app in-process (`test/helpers/`); page renderers run against a DOM stub
   (`test/dom-stub.js`).
 - For a bug fix, write the test first and watch it fail.
-- The documented test count in `README.md` and `AGENTS.md` is generated —
+- The documented test count in `README.md` and `AGENTS.md` is generated -
   `npm run counts:check` fails if it drifts.
 - CI runs the suite on Ubuntu, macOS and Windows, on Node 22 and 24. BlockYard runs on the
   node's machine and a Mac is one of them, so a test must not assume Linux paths, a case-sensitive
@@ -85,7 +85,7 @@ npm run counts:fix   # after adding or removing tests: update the documented tes
 
 Open an issue with what you did, what you expected, what happened, the version (shown in the
 header), your browser, and the relevant part of the start-up log. For security problems, see
-[SECURITY.md](SECURITY.md) — please report those privately.
+[SECURITY.md](SECURITY.md) - please report those privately.
 
 ## License of contributions
 
